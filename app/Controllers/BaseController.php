@@ -1,7 +1,17 @@
 <?php
+//updated 3
 
 namespace App\Controllers;
 
+use App\Models\Login_model;
+use App\Models\Staff_model;
+use App\Models\User_model;
+use App\Models\Master_model;
+use App\Models\Data_model;
+use App\Models\TMembers_model;
+use App\Models\Admin_model;
+use App\Models\Member_model;
+use App\Models\DirectoryModel;
 use CodeIgniter\Controller;
 use CodeIgniter\HTTP\CLIRequest;
 use CodeIgniter\HTTP\IncomingRequest;
@@ -9,9 +19,8 @@ use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
 use Psr\Log\LoggerInterface;
 
-
 /**
- * Class BaseController
+ * Class BaseController - ver2
  *
  * BaseController provides a convenient place for loading components
  * and performing functions that are needed by all your controllers.
@@ -20,7 +29,7 @@ use Psr\Log\LoggerInterface;
  *
  * For security be sure to declare any new methods as protected or private.
  */
-class BaseController extends Controller
+abstract class BaseController extends Controller
 {
     /**
      * Instance of the main Request object.
@@ -34,28 +43,54 @@ class BaseController extends Controller
      * class instantiation. These helpers will be available
      * to all other controllers that extend BaseController.
      *
-     * @var array
+     * @var list<string>
      */
-    protected $helpers = [];
+    protected $helpers = ['url', 'member_date'];
+
+    /** Preloaded models (nullable to avoid uninitialized typed properties) */
+    protected ?Login_model  $login_mod  = null;
+    protected ?Staff_model  $staff_mod  = null;
+    protected ?User_model  $user_mod  = null;
+    protected ?Master_model  $master_mod  = null;
+    protected ?Data_model  $data_mod  = null;
+    protected ?TMembers_model $mems_mod = null;
+    protected ?Admin_model $admin_mod = null;
+    protected ?Member_model $mem_mod = null;
+    protected ?DirectoryModel $dir_mod = null;
+      /**
+     * Be sure to declare properties for any property fetch you initialized.
+     * The creation of dynamic property is deprecated in PHP 8.2.
+     */
+    // protected $session;
 
     /**
-     * Constructor.
+     * @return void
      */
     public function initController(RequestInterface $request, ResponseInterface $response, LoggerInterface $logger)
     {
         // Do Not Edit This Line
         parent::initController($request, $response, $logger);
 
+        // Never carry an authenticated identity between databases, including
+        // when a browser mode cookie is removed or an old tab submits a request.
+        $session = session();
+        if ($session->get('logged') && $session->get('login_database') !== \App\Libraries\BrowserMode::current()) {
+            $session->destroy();
+            $_SESSION = [];
+            $session->start();
+        }
+
         // Preload any models, libraries, etc, here.
-        $this->login_mod = new \App\Models\Login_model();
-    		$this->data_mod = new \App\Models\Data_model();
-    		$this->master_mod = new \App\Models\Master_model();
-    		$this->user_mod = new \App\Models\User_model();
-    		$this->mem_mod = new \App\Models\Member_model();
-    		$this->staff_mod = new \App\Models\Staff_model();
-    		$this->home_mod = new \App\Models\Home_model();
-    		$this->admin_mod = new \App\Models\Admin_model();
-    		$this->uri = $this->request->uri;
-        // E.g.: $this->session = \Config\Services::session();
+        $this->login_mod  = model(Login_model::class);
+        $this->staff_mod  = model(Staff_model::class);
+        $this->user_mod  = model(User_model::class);
+        $this->master_mod  = model(Master_model::class);
+        $this->data_mod  = model(Data_model::class);
+        $this->mems_mod = model(TMembers_model::class);
+        $this->admin_mod = model(Admin_model::class);
+        $this->mem_mod = model(Member_model::class);
+        $this->dir_mod = model(DirectoryModel::class);
+
+        // E.g.: $this->session = service('session');
     }
 }

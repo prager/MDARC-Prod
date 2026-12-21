@@ -1,0 +1,731 @@
+DEBUG - 2026-06-15 00:01:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:01:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:01:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:01:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:01:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:01:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:01:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:01:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:01:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:02:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:53:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:53:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:53:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:53:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:53:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:53:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:53:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:53:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:53:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:53:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-06-15 00:53:23 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Models/Member_model.php on line 266.
+ 1 APPPATH/Models/Member_model.php(266): strtoupper(null)
+ 2 APPPATH/Models/Member_model.php(244): App\Models\Member_model->get_fam_mem('5819')
+ 3 APPPATH/Controllers/Member.php(42): App\Models\Member_model->get_fam_mems('1')
+ 4 APPPATH/Controllers/Member.php(9): App\Controllers\Member->get_mem_data()
+ 5 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Member->get_member()
+ 6 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member))
+ 7 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+WARNING - 2026-06-15 00:53:23 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Models/Member_model.php on line 268.
+ 1 APPPATH/Models/Member_model.php(268): strtoupper(null)
+ 2 APPPATH/Models/Member_model.php(244): App\Models\Member_model->get_fam_mem('5819')
+ 3 APPPATH/Controllers/Member.php(42): App\Models\Member_model->get_fam_mems('1')
+ 4 APPPATH/Controllers/Member.php(9): App\Controllers\Member->get_mem_data()
+ 5 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Member->get_member()
+ 6 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member))
+ 7 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-06-15 00:53:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:53:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:53:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-06-15 00:53:36 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 83.
+ 1 APPPATH/Views/master/modal_update_mem.php(83): strtoupper(null)
+ 2 APPPATH/Views/master/search_res_view.php(32): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/search_res_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/search_res_view.php', [], true)
+ 6 APPPATH/Controllers/Master.php(306): view('master/search_res_view.php', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->search()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+WARNING - 2026-06-15 00:53:36 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 94.
+ 1 APPPATH/Views/master/modal_update_mem.php(94): strtoupper(null)
+ 2 APPPATH/Views/master/search_res_view.php(32): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/search_res_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/search_res_view.php', [], true)
+ 6 APPPATH/Controllers/Master.php(306): view('master/search_res_view.php', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->search()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+WARNING - 2026-06-15 00:53:36 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 105.
+ 1 APPPATH/Views/master/modal_update_mem.php(105): strtoupper(null)
+ 2 APPPATH/Views/master/search_res_view.php(32): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/search_res_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/search_res_view.php', [], true)
+ 6 APPPATH/Controllers/Master.php(306): view('master/search_res_view.php', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->search()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+WARNING - 2026-06-15 00:53:36 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 94.
+ 1 APPPATH/Views/master/modal_update_mem.php(94): strtoupper(null)
+ 2 APPPATH/Views/master/search_res_view.php(32): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/search_res_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/search_res_view.php', [], true)
+ 6 APPPATH/Controllers/Master.php(306): view('master/search_res_view.php', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->search()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+WARNING - 2026-06-15 00:53:36 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 105.
+ 1 APPPATH/Views/master/modal_update_mem.php(105): strtoupper(null)
+ 2 APPPATH/Views/master/search_res_view.php(32): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/search_res_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/search_res_view.php', [], true)
+ 6 APPPATH/Controllers/Master.php(306): view('master/search_res_view.php', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->search()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-06-15 00:53:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:53:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:53:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:54:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:54:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:54:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:54:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:54:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:55:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-06-15 00:55:02 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 94.
+ 1 APPPATH/Views/master/modal_update_mem.php(94): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+WARNING - 2026-06-15 00:55:02 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 105.
+ 1 APPPATH/Views/master/modal_update_mem.php(105): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-06-15 00:55:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-06-15 00:55:04 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 94.
+ 1 APPPATH/Views/master/modal_update_mem.php(94): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+WARNING - 2026-06-15 00:55:04 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 105.
+ 1 APPPATH/Views/master/modal_update_mem.php(105): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-06-15 00:55:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-06-15 00:55:11 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 94.
+ 1 APPPATH/Views/master/modal_update_mem.php(94): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+WARNING - 2026-06-15 00:55:11 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 105.
+ 1 APPPATH/Views/master/modal_update_mem.php(105): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-06-15 00:55:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-06-15 00:55:14 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 94.
+ 1 APPPATH/Views/master/modal_update_mem.php(94): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+WARNING - 2026-06-15 00:55:14 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 105.
+ 1 APPPATH/Views/master/modal_update_mem.php(105): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-06-15 00:55:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-06-15 00:55:17 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 94.
+ 1 APPPATH/Views/master/modal_update_mem.php(94): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+WARNING - 2026-06-15 00:55:17 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 105.
+ 1 APPPATH/Views/master/modal_update_mem.php(105): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-06-15 00:55:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-06-15 00:55:23 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 94.
+ 1 APPPATH/Views/master/modal_update_mem.php(94): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+WARNING - 2026-06-15 00:55:23 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 105.
+ 1 APPPATH/Views/master/modal_update_mem.php(105): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-06-15 00:55:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-06-15 00:55:25 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 94.
+ 1 APPPATH/Views/master/modal_update_mem.php(94): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+WARNING - 2026-06-15 00:55:25 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 105.
+ 1 APPPATH/Views/master/modal_update_mem.php(105): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-06-15 00:55:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-06-15 00:55:34 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 94.
+ 1 APPPATH/Views/master/modal_update_mem.php(94): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+WARNING - 2026-06-15 00:55:34 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 105.
+ 1 APPPATH/Views/master/modal_update_mem.php(105): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-06-15 00:55:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-06-15 00:55:37 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 94.
+ 1 APPPATH/Views/master/modal_update_mem.php(94): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+WARNING - 2026-06-15 00:55:37 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 105.
+ 1 APPPATH/Views/master/modal_update_mem.php(105): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-06-15 00:55:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-06-15 00:55:40 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 94.
+ 1 APPPATH/Views/master/modal_update_mem.php(94): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+WARNING - 2026-06-15 00:55:40 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 105.
+ 1 APPPATH/Views/master/modal_update_mem.php(105): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-06-15 00:55:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-06-15 00:55:42 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 94.
+ 1 APPPATH/Views/master/modal_update_mem.php(94): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+WARNING - 2026-06-15 00:55:42 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 105.
+ 1 APPPATH/Views/master/modal_update_mem.php(105): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-06-15 00:56:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:56:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-06-15 00:56:16 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 94.
+ 1 APPPATH/Views/master/modal_update_mem.php(94): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+WARNING - 2026-06-15 00:56:16 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 105.
+ 1 APPPATH/Views/master/modal_update_mem.php(105): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-06-15 00:56:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-06-15 00:56:18 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 94.
+ 1 APPPATH/Views/master/modal_update_mem.php(94): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+WARNING - 2026-06-15 00:56:18 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 105.
+ 1 APPPATH/Views/master/modal_update_mem.php(105): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-06-15 00:56:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:56:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:56:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:56:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:56:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:56:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-06-15 00:56:52 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 94.
+ 1 APPPATH/Views/master/modal_update_mem.php(94): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+WARNING - 2026-06-15 00:56:52 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 105.
+ 1 APPPATH/Views/master/modal_update_mem.php(105): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-06-15 00:57:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:57:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:57:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:57:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:57:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:57:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:57:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:57:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:57:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:57:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:57:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:58:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:58:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:58:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:58:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-06-15 00:58:15 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Models/Member_model.php on line 266.
+ 1 APPPATH/Models/Member_model.php(266): strtoupper(null)
+ 2 APPPATH/Models/Member_model.php(244): App\Models\Member_model->get_fam_mem('5819')
+ 3 APPPATH/Controllers/Member.php(42): App\Models\Member_model->get_fam_mems('1')
+ 4 APPPATH/Controllers/Member.php(9): App\Controllers\Member->get_mem_data()
+ 5 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Member->get_member()
+ 6 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member))
+ 7 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+WARNING - 2026-06-15 00:58:15 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Models/Member_model.php on line 268.
+ 1 APPPATH/Models/Member_model.php(268): strtoupper(null)
+ 2 APPPATH/Models/Member_model.php(244): App\Models\Member_model->get_fam_mem('5819')
+ 3 APPPATH/Controllers/Member.php(42): App\Models\Member_model->get_fam_mems('1')
+ 4 APPPATH/Controllers/Member.php(9): App\Controllers\Member->get_mem_data()
+ 5 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Member->get_member()
+ 6 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member))
+ 7 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-06-15 00:58:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:58:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:58:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:58:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-06-15 00:58:33 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Models/Member_model.php on line 266.
+ 1 APPPATH/Models/Member_model.php(266): strtoupper(null)
+ 2 APPPATH/Models/Member_model.php(244): App\Models\Member_model->get_fam_mem('5819')
+ 3 APPPATH/Controllers/Member.php(42): App\Models\Member_model->get_fam_mems('1')
+ 4 APPPATH/Controllers/Member.php(9): App\Controllers\Member->get_mem_data()
+ 5 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Member->get_member()
+ 6 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member))
+ 7 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+WARNING - 2026-06-15 00:58:33 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Models/Member_model.php on line 268.
+ 1 APPPATH/Models/Member_model.php(268): strtoupper(null)
+ 2 APPPATH/Models/Member_model.php(244): App\Models\Member_model->get_fam_mem('5819')
+ 3 APPPATH/Controllers/Member.php(42): App\Models\Member_model->get_fam_mems('1')
+ 4 APPPATH/Controllers/Member.php(9): App\Controllers\Member->get_mem_data()
+ 5 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Member->get_member()
+ 6 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member))
+ 7 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-06-15 00:58:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:58:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:58:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-06-15 00:58:39 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 94.
+ 1 APPPATH/Views/master/modal_update_mem.php(94): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+WARNING - 2026-06-15 00:58:39 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 105.
+ 1 APPPATH/Views/master/modal_update_mem.php(105): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-06-15 00:59:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-06-15 00:59:03 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 94.
+ 1 APPPATH/Views/master/modal_update_mem.php(94): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 APPPATH/Controllers/Master.php(382): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->edit_mem('648')
+ 9 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+10 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+WARNING - 2026-06-15 00:59:03 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Views/master/modal_update_mem.php on line 105.
+ 1 APPPATH/Views/master/modal_update_mem.php(105): strtoupper(null)
+ 2 APPPATH/Views/master/members_view.php(95): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/modal_update_mem.php')
+ 3 SYSTEMPATH/View/View.php(226): include('/homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Views/master/members_view.php')
+ 4 SYSTEMPATH/View/View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1167): CodeIgniter\View\View->render('master/members_view', [], true)
+ 6 APPPATH/Controllers/Master.php(528): view('master/members_view', [...])
+ 7 APPPATH/Controllers/Master.php(382): App\Controllers\Master->show_members()
+ 8 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->edit_mem('648')
+ 9 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master))
+10 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-06-15 00:59:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:59:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:59:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-06-15 00:59:10 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Models/Member_model.php on line 266.
+ 1 APPPATH/Models/Member_model.php(266): strtoupper(null)
+ 2 APPPATH/Models/Member_model.php(244): App\Models\Member_model->get_fam_mem('5819')
+ 3 APPPATH/Controllers/Member.php(42): App\Models\Member_model->get_fam_mems('1')
+ 4 APPPATH/Controllers/Member.php(9): App\Controllers\Member->get_mem_data()
+ 5 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Member->get_member()
+ 6 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member))
+ 7 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+WARNING - 2026-06-15 00:59:10 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Models/Member_model.php on line 268.
+ 1 APPPATH/Models/Member_model.php(268): strtoupper(null)
+ 2 APPPATH/Models/Member_model.php(244): App\Models\Member_model->get_fam_mem('5819')
+ 3 APPPATH/Controllers/Member.php(42): App\Models\Member_model->get_fam_mems('1')
+ 4 APPPATH/Controllers/Member.php(9): App\Controllers\Member->get_mem_data()
+ 5 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Member->get_member()
+ 6 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member))
+ 7 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-06-15 00:59:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:59:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:59:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:59:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 00:59:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:00:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:00:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:00:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:00:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:00:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:00:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:00:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:01:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:01:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:01:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:01:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:01:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:01:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:01:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:01:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:01:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:02:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:02:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:02:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:02:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:02:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:02:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:02:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:03:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:03:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:03:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-06-15 01:03:27 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Models/Member_model.php on line 266.
+ 1 APPPATH/Models/Member_model.php(266): strtoupper(null)
+ 2 APPPATH/Models/Member_model.php(244): App\Models\Member_model->get_fam_mem('5819')
+ 3 APPPATH/Controllers/Member.php(42): App\Models\Member_model->get_fam_mems('1')
+ 4 APPPATH/Controllers/Member.php(9): App\Controllers\Member->get_mem_data()
+ 5 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Member->get_member()
+ 6 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member))
+ 7 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+WARNING - 2026-06-15 01:03:27 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Models/Member_model.php on line 268.
+ 1 APPPATH/Models/Member_model.php(268): strtoupper(null)
+ 2 APPPATH/Models/Member_model.php(244): App\Models\Member_model->get_fam_mem('5819')
+ 3 APPPATH/Controllers/Member.php(42): App\Models\Member_model->get_fam_mems('1')
+ 4 APPPATH/Controllers/Member.php(9): App\Controllers\Member->get_mem_data()
+ 5 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Member->get_member()
+ 6 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member))
+ 7 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-06-15 01:03:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-06-15 01:03:30 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Models/Member_model.php on line 266.
+ 1 APPPATH/Models/Member_model.php(266): strtoupper(null)
+ 2 APPPATH/Models/Member_model.php(244): App\Models\Member_model->get_fam_mem('5819')
+ 3 APPPATH/Controllers/Member.php(147): App\Models\Member_model->get_fam_mems('1')
+ 4 APPPATH/Controllers/Member.php(66): App\Controllers\Member->get_pers_data()
+ 5 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Member->pers_data()
+ 6 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member))
+ 7 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+WARNING - 2026-06-15 01:03:30 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Models/Member_model.php on line 268.
+ 1 APPPATH/Models/Member_model.php(268): strtoupper(null)
+ 2 APPPATH/Models/Member_model.php(244): App\Models\Member_model->get_fam_mem('5819')
+ 3 APPPATH/Controllers/Member.php(147): App\Models\Member_model->get_fam_mems('1')
+ 4 APPPATH/Controllers/Member.php(66): App\Controllers\Member->get_pers_data()
+ 5 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Member->pers_data()
+ 6 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member))
+ 7 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-06-15 01:03:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:03:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:03:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:03:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:03:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:03:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-06-15 01:03:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

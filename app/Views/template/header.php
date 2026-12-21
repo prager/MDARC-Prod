@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <!-- Required meta tags update-->
+  <!-- Required meta tags update 0 -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -27,27 +27,29 @@
                   <a href="<?php echo base_url(); ?>" class="nav-link">Home</a>
               </li>
               <li class="nav-item">
-               <a href="https://pay-v1b.jlkconsulting.info/index.php/mdarc" class="nav-link">Renew Membership</a>
+               <a href="https://pay-mdarc.jlkconsulting.info/" class="nav-link">Renew Membership</a>
               </li>
-             <!-- <li class="nav-item">
-                <a href="<?php echo base_url() . '/index.php/add-mem/new-member'; ?>" class="nav-link">Join MDARC</a>
-              </li> -->
+              <?php if (\App\Libraries\BrowserMode::current() === 'development'): ?>
+              <li class="nav-item">
+                <a href="<?php echo base_url() . 'index.php/add-mem/new-member'; ?>" class="nav-link">Join MDARC</a>
+              </li>
+              <?php endif; ?>
               <!-- <li class="nav-item">
                 <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#goDonate">Donate to MDARC</a>
               </li> -->
               <li class="nav-item">
-                <a href="<?php echo base_url() . '/index.php/faqs'; ?>" class="nav-link">FAQs</a>
+                <a href="<?php echo base_url() . 'index.php/faqs'; ?>" class="nav-link">FAQs</a>
               </li>
               <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle" href="#" id="helpMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                   About
                 </a>
                 <ul class="dropdown-menu" aria-labelledby="helpMenu">
-                  <!-- <li class="nav-link"><a ><a href="<?php echo base_url() . '/index.php/contact'; ?>" class="dropdown-item"> &nbsp; Contact</a></li> -->
+                  <!-- <li class="nav-link"><a ><a href="<?php echo base_url() . 'index.php/contact'; ?>" class="dropdown-item"> &nbsp; Contact</a></li> -->
                   <!-- <li><hr class="dropdown-divider"></li>
-                  <li class="nav-link"><a ><a href="<?php echo base_url() . '/index.php/faqs'; ?>" class="dropdown-item"> &nbsp; FAQs</a></li>                                     -->
+                  <li class="nav-link"><a ><a href="<?php echo base_url() . 'index.php/faqs'; ?>" class="dropdown-item"> &nbsp; FAQs</a></li>                                     -->
                   <!-- <li><hr class="dropdown-divider"> </li> -->
-                  <li class="nav-link"><a ><a href="<?php echo base_url() . '/index.php/terms'; ?>" class="dropdown-item"> &nbsp; Terms of Service</a></li>
+                  <li class="nav-link"><a ><a href="<?php echo base_url() . 'index.php/terms'; ?>" class="dropdown-item"> &nbsp; Terms of Service</a></li>
                 </ul>
               </li>
           </ul>

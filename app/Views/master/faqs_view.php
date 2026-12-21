@@ -1,12 +1,10 @@
-
-<!--Learn Sections-->
+<!--Learn Sections ver1-->
 <section id="learn" class="p-5">
     <div class="container">
         <div class="row py-5">
             <div class="col-lg-8 offset-lg-1 py-1">
               <h3>FAQs Administration</h3>
               <p class="py-1"><a href="#" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#addFaq">Add FAQ</a></p>
-
 
               <div class="modal fade" id="addFaq" tabindex="-1" aria-labelledby="addFaqLabel" aria-hidden="true">
                 <div class="modal-dialog modal-lg">
@@ -15,7 +13,7 @@
                       <h5 class="modal-title" id="addFaqLabel">Add a FAQ</h5>
                       <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-                    <form action="<?php echo base_url() . '/index.php/master-edit-faq'; ?>" method="post">
+                    <form action="<?php echo base_url() . 'index.php/master-edit-faq'; ?>" method="post">
                     <div class="modal-body">
                     <section class="px-2">
                       <div class="row pt-2">
@@ -61,6 +59,7 @@
                       <th>Question</th>
                       <th>Answer</th>
                       <th>Name</th>
+                      <th>Pin to top</th>
                       <th>&nbsp;</th>
                     </tr>
                   </thead>
@@ -77,6 +76,13 @@
                       </td>
                       <td>
                         <?php echo $faq['fname'] . ' ' . $faq['lname'];?>
+                      </td>
+                      <td class="text-center">
+                        <form method="post" action="<?= site_url('master-pin-faq/' . $faq['id']) ?>">
+                          <?= csrf_field() ?>
+                          <input type="hidden" name="is_pinned" value="<?= $faq['is_pinned'] ? '0' : '1' ?>">
+                          <button type="submit" class="btn btn-sm <?= $faq['is_pinned'] ? 'btn-primary' : 'btn-outline-secondary' ?>"><?= $faq['is_pinned'] ? 'Unpin' : 'Pin to top' ?></button>
+                        </form>
                       </td>
                       <td class="text-center">
                         <a href="#" data-bs-toggle="modal" data-bs-target="#delFaq<?php echo $faq['id']; ?>"><i class="bi bi-trash"></i></a>

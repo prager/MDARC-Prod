@@ -1,6 +1,6 @@
 <section id="learn" class="p-5">
   <div class="container">
-    <form action="<?php echo base_url() . '/index.php/send-reg'; ?>" method="post">
+    <form action="<?php echo base_url() . 'index.php/send-reg'; ?>" method="post">
     <div class="row pt-5 px-5">
       <div class="col-lg p-2">
         <h5>Register to Access MDARC Membership Portal</h5>
@@ -53,17 +53,9 @@
       <div class="col-lg-2 p-2">
         <label for="callsign">State</label>
         <select class="form-select" name="state_cd" aria-label="Select State">
-          <?php
-            foreach($states as $state) {
-              if($state == $states[$state_cd]) {?>
-              <option selected value="<?php echo key($states); ?>"><?php echo $state; ?></option>
-            <?php }
-              else { ?>
-              <option value="<?php echo key($states); ?>"><?php echo $state; ?></option>
-            <?php
-                }
-            next($states);
-              }?>
+          <?php foreach($states as $code => $state) { ?>
+            <option value="<?php echo $code; ?>" <?php echo ($code == $state_cd) ? 'selected' : ''; ?>><?php echo $state; ?></option>
+          <?php } ?>
         </select>
       </div>
       <div class="col-lg-2 p-2">

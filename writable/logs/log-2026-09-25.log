@@ -1,0 +1,18 @@
+CRITICAL - 2026-09-25 00:43:50 --> TypeError: App\Controllers\Master::export_all_mems(): Return value must be of type CodeIgniter\HTTP\ResponseInterface, none returned
+[Method: GET, Route: export-all-mems]
+in APPPATH/Controllers/Master.php on line 961.
+ 1 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->export_all_mems()
+ 2 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 3 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 4 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 6 FCPATH/index.php(69): CodeIgniter\Boot::bootWeb()
+CRITICAL - 2026-09-25 00:48:53 --> TypeError: App\Controllers\Master::export_all_mems(): Return value must be of type CodeIgniter\HTTP\ResponseInterface, none returned
+[Method: GET, Route: export-all-mems]
+in APPPATH/Controllers/Master.php on line 961.
+ 1 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->export_all_mems()
+ 2 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 3 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 4 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 6 FCPATH/index.php(69): CodeIgniter\Boot::bootWeb()

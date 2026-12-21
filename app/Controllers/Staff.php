@@ -1,356 +1,375 @@
-<?php namespace App\Controllers;
+<?php
+//updated 1
+namespace App\Controllers;
 
-use CodeIgniter\Controller;
+use CodeIgniter\HTTP\RedirectResponse;
+use CodeIgniter\I18n\Time;
+use Config\Services;
 
-class Staff extends BaseController {
-	var $username;
-/**
-* Controller for MDARC Staff
-*/
-	public function index() {
-		if($this->check_staff()) {
-		  	echo view('template/header_staff');
-			echo view('staff/staff_view');
-	    }
-	    else {
-			  echo view('template/header');
-				$this->login_mod->logout();
-				$data['title'] = 'Login Error';
-				$data['msg'] = 'There was an error while checking your credentials. <br><br>';
-				echo view('status/status_view', $data);
-	    }
+class Staff extends BaseController
+{
+    public function index(): void
+    {
+        if($this->check_staff()) {
+            echo view('template/header_staff.php');
+            echo view('staff/staff_view.php');
+			echo view('template/footer_staff');
+        }
+        else {
+            $this->login_mod->logout();
+            echo view('template/header');
+            $data['title'] = 'Login Error';
+            $data['msg'] = 'There was an error while checking your credentials. Click ' . anchor('Home/reset_password', 'here') . ' to reset your password <br><br>';
+            echo view('status/status_view', $data);
 			echo view('template/footer');
-	}
+        }
+            
+    }
 
+    public function mainpg(): void {
+        echo view('template/header');
+        echo view('public/main_view', array('msg' => '', 'map_key' => getenv('GOOGLE_MAP_API_KEY')));
+        echo view('template/footer');
+    }
+    public function faqs() {
+        echo view('template/header_light');
+        $data = $this->staff_mod->get_faqs();
+        echo view('public/faqs_view', $data);
+        echo view('template/footer');
+      }
+
+  public function terms() {
+	echo view('public/terms');
+  }
+
+    private function flushMultiResults($db): void
+    {
+        // Clear any remaining result sets after CALL so subsequent queries run cleanly
+        $conn = $db->connID; // MySQLi
+        if (method_exists($conn, 'more_results')) {
+            while ($conn->more_results() && $conn->next_result()) {
+                $extra = $conn->use_result();
+                if ($extra instanceof \mysqli_result) {
+                    $extra->free();
+                }
+            }
+        }
+    }
+/* added search via codex */
 	public function search() {
 		if($this->check_staff()) {
-	  	echo view('template/header_staff.php');
-			$search_str = $this->request->getPost('search');
-			$data = $this->staff_mod->search($search_str);
-			$data['states'] = $this->data_mod->get_states_array();
-			$data['lic'] = $this->data_mod->get_lic();
-			$data['mem_types'] = $this->staff_mod->get_mem_types();
+			echo view('template/header_staff.php');
+
+			$q  = trim((string) ($this->request->getPost('search') ?? ''));
+			$db = \Config\Database::connect();
+
+			$query = $db->query('CALL Search_Members(?)', [$q]);
+			$rows  = $query->getResultArray() ?? [];
+			$query->freeResult();
+			$this->flushMultiResults($db);
+
+			$query = $db->query('CALL Get_Mem_Types()');
+			$types = $query->getResultArray();
+			$query->freeResult();
+			$this->flushMultiResults($db);
+
+			$count = count($rows);
+
+			if ($count === 0) {
+				$flash = 'No results found';
+				$flashType = 'warning';
+			} elseif ($count === 100) {
+				$flash = 'The first 100 records is shown. You need to refine your search.';
+				$flashType = 'danger';
+			} else {
+				$flash = $count . ' members found';
+				$flashType = 'success';
+			}
+
+			$data = [
+				'q'         => $q,
+				'rows'      => $rows,
+				'count'     => $count,
+				'flash'     => $flash,
+				'flashType' => $flashType,
+				'lic'       => ['SWL', 'Technician', 'General', 'Advanced', 'Amateur Extra'],
+				'types'     => $types,
+				'states'    => [
+					'AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'FL', 'GA',
+					'HI', 'ID', 'IL', 'IN', 'IA', 'KS', 'KY', 'LA', 'ME', 'MD',
+					'MA', 'MI', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NH', 'NJ',
+					'NM', 'NY', 'NC', 'ND', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC',
+					'SD', 'TN', 'TX', 'UT', 'VT', 'VA', 'WA', 'WV', 'WI', 'WY'
+				],
+			];
+
 			echo view('staff/search_res_view.php', $data);
-	    }
+			echo view('template/footer_staff');
+		}
 		else {
 			echo view('template/header');
 			$this->login_mod->logout();
 			$data['title'] = 'Login Error';
 			$data['msg'] = 'There was an error while checking your credentials.<br><br>';
 			echo view('status/status_view.php', $data);
-		}
-		echo view('template/footer.php');
-	}
-
-	public function show_mem() {
-		if($this->check_staff()) {
-	  	echo view('template/header_staff.php');
-			$this->uri->setSilent();
-			$data['mem'] = $this->staff_mod->get_mem($this->uri->getSegment(2));
-			$data['states'] = $this->data_mod->get_states_array();
-			$data['lic'] = $this->data_mod->get_lic();
-			$data['mem_types'] = $this->staff_mod->get_mem_types();
-			echo view('staff/member_view.php', $data);
-	   }
-    else {
-	  	echo view('template/header');
-			$this->login_mod->logout();
-      $data['title'] = 'Login Error';
-      $data['msg'] = 'There was an error while checking your credentials.<br><br>';
-      echo view('status/status_view.php', $data);
-    }
-		echo view('template/footer.php');
-	}
-
-	public function show_members() {
-		if($this->check_staff()) {
-			echo view('template/header_staff');
-			$this->uri->setSilent();
-			$param['page'] = $this->uri->getSegment(2);
-			$param['states'] = $this->data_mod->get_states_array();
-			$param['lic'] = $this->data_mod->get_lic();
-			echo view('staff/members_view', $this->staff_mod->get_mems($param));
-		}
-		else {
-			echo view('template/header');
-			$data['title'] = 'Authorization Error';
-			$data['msg'] = 'You may not be authorized to view this page. Go back and try again ' . anchor(base_url(), 'here'). '<br><br>';
-			echo view('status/status_view', $data);
-		}
-		echo view('template/footer');
-	}
-
-	public function add_mem() {
-		if($this->check_staff()) {
-			echo view('template/header_staff');
-			echo view('staff/add_mem_view', array('states' => $this->data_mod->get_states_array(), 'lic' => $this->data_mod->get_lic()));
-		}
-		else {
-			echo view('template/header');
-			$data['title'] = 'Login Error';
-			$data['msg'] = 'There was an error while checking your credentials. Click ' . anchor('Home/reset_password', 'here') .
-			' to reset your password or go to home page ' . anchor('Home', 'here'). '<br><br>';
-			echo view('status/status_view', $data);
-		}
-		echo view('template/footer');
-	}
-
-	private function check_staff() {
-		$retval = FALSE;
-		$user_arr = $this->login_mod->get_cur_user();
-		if($user_arr != NULL) {
-			if((($user_arr['type_code'] == 99)) || ($user_arr['type_code'] == 4) || (($user_arr['authorized'] == 1) && ($user_arr['type_code'] == 3))) {
-				$retval = TRUE;
-			}
-		}
-		return $retval;
-	}
-
-	public function download_due_emails() {
-		if($this->check_staff())
-			return $this->response->download('files/due-emails.txt', NULL);
-	}
-
-	public function download_cur_emails() {
-		if($this->check_staff())
-			return $this->response->download('files/cur-emails.txt', NULL);
-	}
-
-	public function download_address_lbls() {
-		if($this->check_staff())
-			return $this->response->download('files/address-lbls.txt', NULL);
-	}
-
-	public function download_all_mems() {
-		if($this->check_staff())
-			return $this->response->download('files/all_members.csv', NULL);
-	}
-
-	public function download_pay_due() {
-		if($this->check_staff())
-			return $this->response->download('files/pay_due.csv', NULL);
-	}
-
-	public function download_cur_mems() {
-		if($this->check_staff())
-			return $this->response->download('files/curr_mems.csv', NULL);
-	}
-
-	public function download_pay_next_mems() {
-		if($this->check_staff())
-			return $this->response->download('files/pay-next-emails.txt', NULL);
-	}
-
-	public function update_cur_yr() {
-		echo view('template/header');
-		$this->staff_mod->update_cur_yr();
-		$data['title'] = 'Good to Go';
-		$data['msg'] = 'Good to go. You can go home ' . anchor('Home', 'here'). '<br><br>';
-		$data['title'] = 'OK!';
-		$data['msg'] = 'Go home ' . anchor(base_url(), 'here'). '<br><br>';
-		echo view('status/status_view', $data);
-		echo view('template/footer');
-	}
-
-	public function edit_mem() {
-			if($this->check_staff()) {
-				echo view('template/header_staff');
-				$param['email'] =  trim($this->request->getPost('email'));
-				$param['callsign'] =  trim($this->request->getPost('callsign'));
-				$param['paym_date'] = strtotime($this->request->getPost('pay_date'));
-				$param['address'] = $this->request->getPost('address');
-				$param['city'] = $this->request->getPost('city');
-				$param['state'] = $this->request->getPost('state');
-				$param['zip'] = $this->request->getPost('zip');
-				$param['fname'] = $this->request->getPost('fname');
-				$param['lname'] = trim($this->request->getPost('lname'));
-				$param['license'] = $this->request->getPost('sel_lic');
-				$param['cur_year'] = trim($this->request->getPost('cur_year'));
-				$param['mem_since'] = trim($this->request->getPost('mem_since'));
-				$param['w_phone'] = $this->request->getPost('w_phone');
-				$param['h_phone'] = $this->request->getPost('h_phone');
-				$param['comment'] = trim($this->request->getPost('comment'));
-				$param['id_mem_types'] = 1;
-				$param['timestamp'] = time();
-				$email = $this->request->getPost('email');
-				//echo '<br><br><br>arrl: ' . $this->request->getPost('state');
-				filter_var($email, FILTER_VALIDATE_EMAIL) ? $param['email'] = $email : $param['email'] = 'none';
-				$this->request->getPost('arrl') == 'on' ? $param['arrl_mem'] = 'TRUE' : $param['arrl_mem'] = 'FALSE';
-				$this->request->getPost('hard_news') == 'on' ? $param['hard_news'] = 'TRUE' : $param['hard_news'] = 'FALSE';
-				$this->request->getPost('dir') == 'on' ? $param['hard_dir'] = 'TRUE' : $param['hard_dir'] = 'FALSE';
-				$this->request->getPost('mem_card') == 'on' ? $param['mem_card'] = 'TRUE' : $param['mem_card'] = 'FALSE';
-
-				$this->uri->setSilent();
-				$param['id'] = $this->uri->getSegment(2);
-
-				if ($this->staff_mod->edit_mem($param)) {
-					$param['states'] = $this->data_mod->get_states_array();
-					$param['lic'] = $this->data_mod->get_lic();
-					echo view('staff/members_view', $this->staff_mod->get_mems($param));
-				}
-				else {
-					$data['title'] = 'Douplicate Entry Error!';
-					$data['msg'] = 'This is duplicate entry. The member ' . $param['lname'] . ' with callsign ' . $param['callsign'] . ' is already in the database.<br><br>';
-					$data['msg'] .= 'Go back to ' . anchor('members', 'members listing');
-					echo view('status/status_view', $data);
-				}
-			}
-		else {
-			echo view('template/header');
-			$data['title'] = 'Authorization Error';
-			$data['msg'] = 'You may not be authorized to view this page. Go back and try again ' . anchor(base_url(), 'here'). '<br><br>';
-			echo view('status/status_view', $data);
-		}
-		echo view('template/footer');
-	}
-
-	public function delete_mem() {
-		if($this->check_staff()) {
-			echo view('template/header_staff');
-			$this->uri->setSilent();
-			$this->staff_mod->delete_mem($this->uri->getSegment(2));
-			$param['states'] = $this->data_mod->get_states_array();
-			$param['lic'] = $this->data_mod->get_lic();
-			echo view('staff/members_view', $this->staff_mod->get_mems($param));
-		}
-		else {
-			echo view('template/header');
-			$data['title'] = 'Authorization Error';
-			$data['msg'] = 'You may not be authorized to view this page. Go back and try again ' . anchor(base_url(), 'here'). '<br><br>';
-			echo view('status/status_view', $data);
-		}
-		echo view('template/footer');
-	}
-
-		public function un_delete_mem() {
-			if($this->check_staff()) {
-				echo view('template/header_staff');
-				$this->uri->setSilent();
-				$this->staff_mod->un_delete_mem($this->uri->getSegment(2));
-				$param['states'] = $this->data_mod->get_states_array();
-				$param['lic'] = $this->data_mod->get_lic();
-				echo view('staff/members_view', $this->staff_mod->get_mems($param));
-			}
-			else {
-				echo view('template/header');
-				$data['title'] = 'Authorization Error';
-				$data['msg'] = 'You may not be authorized to view this page. Go back and try again ' . anchor(base_url(), 'here'). '<br><br>';
-				echo view('status/status_view', $data);
-			}
 			echo view('template/footer');
 		}
-
-/**
-* Temporary routine to add silent keys to the main table
-*/
-	public function set_silents() {
-		echo view('template/header');
-		$data['title'] = 'Set Silent Keys';
-		$this->staff_mod->set_silents();
-		$data['msg'] = 'Silent keys set -> go home ' . anchor('Home', 'here'). '<br><br>';
-		echo view('status/status_view', $data);
-		echo view('template/footer');
 	}
 
-/**
-* This will be scrapped and handled by edit_mem()
-*/
-	public function set_silent() {
+/* AI gen -2 */
+	public function show_members() {
 		if($this->check_staff()) {
-			echo view('template/header_staff');
-			$this->uri->setSilent();
-			$param['id'] = $this->uri->getSegment(2);
-			$param['silent_date'] =  time();
-			$param['usr_type'] = 98;
-			$param['silent_year'] = date('Y', $param['silent_date']);
-			$this->staff_mod->set_silent($param);
-			$param['states'] = $this->data_mod->get_states_array();
-			$param['lic'] = $this->data_mod->get_lic();
-			echo view('staff/members_view', $this->staff_mod->get_mems($param));
-		}
-		else {
-			echo view('template/header');
-			$data['title'] = 'Authorization Error';
-			$data['msg'] = 'You may not be authorized to view this page. Go back and try again ' . anchor(base_url(), 'here'). '<br><br>';
-			echo view('status/status_view', $data);
-		}
-		echo view('template/footer');
-	}
+			echo view('template/header_admin');
+			$db    = \Config\Database::connect();
+			$pager = Services::pager();
 
-	public function unset_silent() {
-		if($this->check_staff()) {
-			echo view('template/header_staff');
-			$this->uri->setSilent();
-			$this->staff_mod->unset_silent($this->uri->getSegment(2));
-			$param['states'] = $this->data_mod->get_states_array();
-			$param['lic'] = $this->data_mod->get_lic();
-			echo view('staff/members_view', $this->staff_mod->get_mems($param));
-		}
-		else {
-			echo view('template/header');
-			$data['title'] = 'Authorization Error';
-			$data['msg'] = 'You may not be authorized to view this page. Go back and try again ' . anchor(base_url(), 'here'). '<br><br>';
-			echo view('status/status_view', $data);
-		}
-		echo view('template/footer');
-	}
+			// Sorting (whitelist)
+			$allowedSort = ['id_members','fname','lname','email','callsign'];
+			$sort = $this->request->getGet('sort') ?? 'lname';
+			if (!in_array($sort, $allowedSort, true)) $sort = 'lname';
 
-/**
-* Generates report for MDARC Staff
-*/
-	public function staff_report() {
-		if($this->check_staff()) {
-			echo view('template/header_staff');
-			$this->uri->setSilent();
-			if($this->uri->getSegment(2) != "") {
-				$param['date_start'] = strtotime($this->request->getPost('date_start'));
-				$param['date_stop'] = strtotime($this->request->getPost('date_stop'));
+			$dir  = strtoupper($this->request->getGet('dir') ?? 'ASC');
+			$dir  = in_array($dir, ['ASC','DESC'], true) ? $dir : 'ASC';
+
+			// Pagination
+			$perPage = 17;
+			$page    = max(1, (int)($this->request->getGet('page') ?? 1));
+			$offset  = ($page - 1) * $perPage;
+
+			// Filter: cur_year >= current year
+			$now  = Time::now('America/Los_Angeles');
+			$year = (int)$now->format('Y');
+
+			// 1) Total rows via SP
+			$total = 0;
+			$res   = $db->query('CALL CountMembers(?)', [$year]);
+			if ($res) {
+				$row = $res->getRowArray();
+				$total = (int)($row['total'] ?? 0);
+				$totalMems = $total;
+				$res->freeResult();
 			}
-			else {
-				$param['date_start'] = time() - (60 * 60 * 24 * 30);
-				//echo '<br><br><br>date start staff: ' . date('Y-m-d', $param['date_start']);
-				$param['date_stop'] = time();
+			$this->flushMultiResults($db);
+
+			// 2) Page rows via SP
+			$members = [];
+			$res2 = $db->query('CALL GetMembersPaged(?,?,?,?,?)', [$year, $sort, $dir, $perPage, $offset]);
+			if ($res2) {
+				$members = $res2->getResultArray();
+				$res2->freeResult();
 			}
-			echo view('staff/staff_report_view', $this->staff_mod->get_rep($param));
+			$this->flushMultiResults($db);	
+
+			// 3) Page rows for deactivated
+			$deact = [];
+			$res3 = $db->query('CALL GetMembers99()');
+			if ($res3) {
+				$deact = $res3->getResultArray();
+				$res3->freeResult();
+			}
+			$this->flushMultiResults($db);
+
+			// 4) Page rows for receiving the Carrier
+			$carr = [];
+			$res4 = $db->query('CALL GetHardNewsMembers()');
+			if ($res4) {
+				$carr = $res4->getResultArray();
+				$res4->freeResult();
+			}
+			$this->flushMultiResults($db);
+
+			// 5) Page rows for the silent keys
+			$silents = [];
+			$res5 = $db->query('CALL GetSilentKeys()');
+			if ($res5) {
+				$silents = $res5->getResultArray();
+				$res5->freeResult();
+			}
+			$this->flushMultiResults($db);
+			
+			// Call stored procedure directly
+			$query = $db->query('CALL Get_Mem_Types()');
+			$types = $query->getResultArray();
+	
+			// IMPORTANT: free the result set to avoid "commands out of sync"
+			$query->freeResult();
+			while ($db->connID->more_results() && $db->connID->next_result()) {
+				if ($extra = $db->connID->store_result()) {
+					$extra->free();
+				}
+			}
+			$this->flushMultiResults($db);
+
+			$licence = array('SWL', 'Technician', 'General', 'Advanced', 'Amateur Extra');
+
+			// All U.S. state abbreviations
+			$states = [
+				'AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'FL', 'GA',
+				'HI', 'ID', 'IL', 'IN', 'IA', 'KS', 'KY', 'LA', 'ME', 'MD',
+				'MA', 'MI', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NH', 'NJ',
+				'NM', 'NY', 'NC', 'ND', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC',
+				'SD', 'TN', 'TX', 'UT', 'VT', 'VA', 'WA', 'WV', 'WI', 'WY'
+			];
+
+			// Build pager HTML (we’re not using Model::paginate())
+			$data = [
+				'silents' => $silents,
+				'carr' => $carr,
+				'deact' => $deact,
+				'members'    => $members,
+				'pager'      => $pager,        // keep if you want, not used directly
+				'sort'       => $sort,
+				'dir'        => $dir,
+				'page'       => $page,
+				'total'      => $total,
+				'perPage'    => $perPage,
+				'forYear'	=> $year,
+				'numMems'	=> $totalMems,
+				'lic'	=> $licence,
+				'types' => $types, 
+				'states' => $states
+			];
+
+
+			echo view('staff/members_view', $data);
+			echo view('template/footer_staff');
 		}
 		else {
 			echo view('template/header');
 			$data['title'] = 'Authorization Error';
 			$data['msg'] = 'You may not be authorized to view this page. Go back and try again ' . anchor(base_url(), 'here'). '<br><br>';
 			echo view('status/status_view', $data);
+			echo view('template/footer');
 		}
-		echo view('template/footer');
 	}
 
-	public function load_silent() {
+	public function show_all_members() {
 		if($this->check_staff()) {
-			echo view('template/header');
-				$this->uri->setSilent();
-				$param['silent_date'] = strtotime($this->request->getPost('silent_date'));
-				$param['silent_year'] = date('Y', $param['silent_date']);
-				$param['id'] = $this->uri->getSegment(2);
-				$this->staff_mod->set_silent($param);
-				$param['states'] = $this->data_mod->get_states_array();
-				$param['lic'] = $this->data_mod->get_lic();
-				$param['page'] = 0;
-				echo view('staff/members_view', $this->staff_mod->get_mems($param));
-				$data['title'] = 'OK';
-				$data['msg'] = 'OK thank you <br><br>';
+			echo view('template/header_admin');
+			$db    = \Config\Database::connect();
+			$pager = Services::pager();
+
+			// Sorting (whitelist)
+			$allowedSort = ['id_members','fname','lname','email','callsign'];
+			$sort = $this->request->getGet('sort') ?? 'lname';
+			if (!in_array($sort, $allowedSort, true)) $sort = 'lname';
+
+			$dir  = strtoupper($this->request->getGet('dir') ?? 'ASC');
+			$dir  = in_array($dir, ['ASC','DESC'], true) ? $dir : 'ASC';
+
+			// Pagination
+			$perPage = 17;
+			$page    = max(1, (int)($this->request->getGet('page') ?? 1));
+			$offset  = ($page - 1) * $perPage;
+
+			// Filter: cur_year >= current year
+			$year = 0;
+
+			// 1) Total rows via SP
+			$total = 0;
+			$res   = $db->query('CALL CountMembers(?)', [$year]);
+			if ($res) {
+				$row = $res->getRowArray();
+				$total = (int)($row['total'] ?? 0);
+				$totalMems = $total;
+				$res->freeResult();
+			}
+			$this->flushMultiResults($db);
+
+			// 2) Page rows via SP
+			$members = [];
+			$res2 = $db->query('CALL GetMembersPaged(?,?,?,?,?)', [$year, $sort, $dir, $perPage, $offset]);
+			if ($res2) {
+				$members = $res2->getResultArray();
+				$res2->freeResult();
+			}
+			$this->flushMultiResults($db);
+
+			// 3) Page rows for deactivated
+			$deact = [];
+			$res3 = $db->query('CALL GetMembers99()');
+			if ($res3) {
+				$deact = $res3->getResultArray();
+				$res3->freeResult();
+			}
+			$this->flushMultiResults($db);
+
+			// 4) Page rows for receiving the Carrier
+			$carr = [];
+			$res4 = $db->query('CALL GetHardNewsMembers()');
+			if ($res4) {
+				$carr = $res4->getResultArray();
+				$res4->freeResult();
+			}
+			$this->flushMultiResults($db);
+
+			// 5) Page rows for the silent keys
+			$silents = [];
+			$res5 = $db->query('CALL GetSilentKeys()');
+			if ($res5) {
+				$silents = $res5->getResultArray();
+				$res5->freeResult();
+			}
+			$this->flushMultiResults($db);
+
+			// Call stored procedure directly
+			$query = $db->query('CALL Get_Mem_Types()');
+			$types = $query->getResultArray();
+	
+			// IMPORTANT: free the result set to avoid "commands out of sync"
+			$query->freeResult();
+			while ($db->connID->more_results() && $db->connID->next_result()) {
+				if ($extra = $db->connID->store_result()) {
+					$extra->free();
+				}
+			}
+			$this->flushMultiResults($db);
+
+			$licence = array('SWL', 'Technician', 'General', 'Advanced', 'Amateur Extra');
+
+			// All U.S. state abbreviations
+			$states = [
+				'AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'FL', 'GA',
+				'HI', 'ID', 'IL', 'IN', 'IA', 'KS', 'KY', 'LA', 'ME', 'MD',
+				'MA', 'MI', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NH', 'NJ',
+				'NM', 'NY', 'NC', 'ND', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC',
+				'SD', 'TN', 'TX', 'UT', 'VT', 'VA', 'WA', 'WV', 'WI', 'WY'
+			];
+
+			// Build pager HTML (we’re not using Model::paginate())
+			$data = [
+				'silents' => $silents,
+				'carr' => $carr,
+				'deact' => $deact,
+				'members'    => $members,
+				'pager'      => $pager,        // keep if you want, not used directly
+				'sort'       => $sort,
+				'dir'        => $dir,
+				'page'       => $page,
+				'total'      => $total,
+				'perPage'    => $perPage,
+				'forYear'	=> $year,
+				'numMems'	=> $totalMems,
+				'lic'	=> $licence,
+				'types' => $types, 
+				'states' => $states
+			];
+
+			echo view('staff/members_view', $data);
+			echo view('template/footer_staff');
 		}
 		else {
 			echo view('template/header');
 			$data['title'] = 'Authorization Error';
 			$data['msg'] = 'You may not be authorized to view this page. Go back and try again ' . anchor(base_url(), 'here'). '<br><br>';
 			echo view('status/status_view', $data);
+			echo view('template/footer');
 		}
-		echo view('template/footer');
 	}
 
 	public function print_dir() {
 		if($this->check_staff()) {
 			echo view('template/header_staff');
-			$param['states'] = $this->data_mod->get_states_array();
-			$param['lic'] = $this->data_mod->get_lic();
 			echo view('staff/print_dir_view', $this->staff_mod->get_dir_data(date('Y', time())));
 		}
 		else {
@@ -378,53 +397,18 @@ class Staff extends BaseController {
 		echo view('template/footer');
 	}
 
-	/**
-	* Temporary routine to verify payments
-	*/
-	public function verify_payment() {
-			echo view('template/header');
-			$retarr = $this->staff_mod->verify_payment();
-			$data['msg'] = 'Members corrected: <br>';
-			foreach($retarr as $mem) {
-				$data['msg'] .= $mem['lname'] . ' ' . $mem['fname'] . ' | ' . $mem['pay_date'] . '<br>';
-			}
-			$data['msg'] .= 'Total count: ' . count($retarr) . '<br>';
-	//for now; perhaps do some report
-			$data['title'] = 'Payment Verified';
-			$data['msg'] .= '<br>Go home ' . anchor('Home', 'here'). '<br><br>';
-			echo view('status/status_view', $data);
-			echo view('template/footer');
-	}
-
-	public function purge_mem() {
-		if($this->check_staff()) {
-			echo view('template/header_staff');
-			$this->uri->setSilent();
-			$this->staff_mod->purge_mem($this->uri->getSegment(2));
-			$param['states'] = $this->data_mod->get_states_array();
-			$param['lic'] = $this->data_mod->get_lic();
-			echo view('staff/members_view', $this->staff_mod->get_mems($param));
+  /**
+    * Checks for master user according to the type code
+    */
+    private function check_staff() {
+        $retval = FALSE;
+        $user_arr = $this->login_mod->get_cur_user();
+		if (($user_arr != NULL) && (
+			$user_arr['type_code'] == 99 ||
+			(($user_arr['type_code'] == 4 || $user_arr['type_code'] == 3) && $user_arr['authorized'] == 1)
+		)) {
+			$retval = TRUE;
 		}
-		else {
-			echo view('template/header');
-			$data['title'] = 'Authorization Error';
-			$data['msg'] = 'You may not be authorized to view this page. Go back and try again ' . anchor(base_url(), 'here'). '<br><br>';
-			echo view('status/status_view', $data);
-		}
-		echo view('template/footer');
-	}
-
-	public function new_mems() {
-		if($this->check_staff()) {
-			echo view('template/header_staff');
-			echo view('template/new_mems_view', $this->staff_mod->new_mems());
-		}
-		else {
-			echo view('template/header');
-			$data['title'] = 'Authorization Error';
-			$data['msg'] = 'You may not be authorized to view this page. Go back and try again ' . anchor(base_url(), 'here'). '<br><br>';
-			echo view('status/status_view', $data);
-		}
-		echo view('template/footer');
-	}
+        return $retval;
+    }
 }

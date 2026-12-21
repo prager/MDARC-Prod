@@ -1,32 +1,27 @@
 <?php namespace App\Models;
+//update 2
 
 use CodeIgniter\Model;
 
 class Login_model extends Model {
 
-  var $db;
-
-  public function __construct()  {
-        parent::__construct();
-        $this->db = \Config\Database::connect();
-    }
+public $db;
+public $session;
+protected function initialize()
+{
+    $this->session = session();
+}
 
 /**
 * Checks the session vars whether or not the user is logged in
 */
   public function is_logged() {
-    $retval = FALSE;
-    if (session_status() !== PHP_SESSION_ACTIVE) {
-        session_start();
-    }
+    $retval = FALSE;    
 
-    if(isset($_SESSION['logged'])) {
-        if($_SESSION['logged']) {
-          //if($this->logged_in())
-            $retval = TRUE;
-
-        }
+    if($this->session->get('logged') != null) {
+        if($this->session->get('logged') == TRUE) $retval = TRUE;
     }
+    
     return $retval;
   }
 
@@ -35,10 +30,7 @@ class Login_model extends Model {
 */
     public function get_cur_user() {
 
-      if (session_status() !== PHP_SESSION_ACTIVE) {
-        session_start();
-      }
-      if(isset($_SESSION['logged'])) {
+      if($this->session->get('logged')) {
           return $_SESSION['user'];
       }
       else {
@@ -47,10 +39,9 @@ class Login_model extends Model {
   }
 
   public function get_cur_user_id() {
-		if (session_status() !== PHP_SESSION_ACTIVE) {
-			session_start();
-		}
-		return $_SESSION['id_user'];
+		$session = session();
+		$user = $session->get('name') ?? '';
+    return $_SESSION['id_user'];
 	}
 
 /**
@@ -61,16 +52,9 @@ public function check_credentials($data) {
 
 // set the boolean return value to false and then reset to true if credentials are OK
   $retval = FALSE;
-
-// if there is no active session then restart it
-  if (session_status() !== PHP_SESSION_ACTIVE) {
-    session_start();
-    session_regenerate_id(FALSE);
-  }
-
- // connect to db and set the current table to users table 
-  $db = \Config\Database::connect();
-  $builder = $db->table('users');
+  $this->db = \Config\Database::connect();
+  
+  $builder = $this->db->table('users');
   $builder->where('username', $data['user']);
 
 // get the user data from users table in a row
@@ -85,17 +69,17 @@ public function check_credentials($data) {
       $_SESSION['user'] = $usr_arr['user'];
       $_SESSION['id_user'] = $user->id_user;
       $_SESSION['logged'] = TRUE;
+      $_SESSION['login_database'] = \App\Libraries\BrowserMode::current();
 
 //role is legacy, but leaving it to be
       $_SESSION['role'] = $user->role;
       $_SESSION['type_code'] = $usr_arr['user']['type_code'];
       $_SESSION['controller'] = $usr_arr['user']['controller'];
       $this->set_logged($usr_arr['user']);
-
+      $this->db->close();
       $retval = TRUE;
     }
   }
-  $db->close();
   return $retval;
 }
 
@@ -134,28 +118,25 @@ public function check_credentials($data) {
   }
 
   public function logout() {
-    if (session_status() !== PHP_SESSION_ACTIVE) {
-      session_start();
-    }
-
 /**
 * Destroys the session vars and logs out the user
 */
-    if(isset($_SESSION['logged'])) {
-      $db = \Config\Database::connect();
-      $builder = $db->table('ci_sessions');
-      $builder->where('logged', 1);
-      $builder->where('id_user',  $_SESSION['id_user']);
-      $builder->update(array('logged' => 0, 'date_logged_out' => time()));
-      $db->close();
-    }
-    unset($_SESSION['logged']);
-    unset($_SESSION['role']);
-    unset($_SESSION['id_user']);
-    unset($_SESSION['user']);
-    unset($_SESSION['user_type']);
-    setcookie(session_name(), session_id(), 1); // to expire the session
-    $_SESSION = [];
+    // if($this->session->get('logged')) {
+    //   $db = \Config\Database::connect();
+    //   $builder = $db->table('ci_sessions');
+    //   $builder->where('logged', 1);
+    //   $builder->where('id_user',  $_SESSION['id_user']);
+    //   $builder->update(array('logged' => 0, 'date_logged_out' => time()));
+    //   $db->close();
+    // }
+    // unset($_SESSION['logged']);
+    // unset($_SESSION['role']);
+    // unset($_SESSION['id_user']);
+    // unset($_SESSION['user']);
+    // unset($_SESSION['user_type']);
+    // setcookie(session_name(), session_id(), 1); // to expire the session
+    // $_SESSION = [];
+    $this->session->destroy();
 
 }
 
@@ -223,7 +204,7 @@ public function check_credentials($data) {
   //get the type_code and controller for the user type
       $admin_types = $this->get_admin_types();
       $retarr['type_code'] = $admin_types['type_codes'][$user->id_user_type];
-      echo 'type_code: ' . $retarr['type_code'];
+      //echo 'type_code: ' . $retarr['type_code'];
       $retarr['controller'] = $admin_types['controllers'][$user->id_user_type];
       $retarr['pos_name'] = $admin_types['descriptions'][$user->id_user_type];
 

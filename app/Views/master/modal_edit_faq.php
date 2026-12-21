@@ -5,7 +5,7 @@
         <h5 class="modal-title" id="editFaqLabel">Edit FAQ</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-      <form action="<?php echo base_url() . '/index.php/master-edit-faq/'. $faq['id']; ?>" method="post">
+      <form action="<?php echo base_url() . 'index.php/master-edit-faq/'. $faq['id']; ?>" method="post">
       <div class="modal-body">
       <section class="px-2">
         <div class="row pt-2">

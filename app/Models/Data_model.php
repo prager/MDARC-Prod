@@ -3,7 +3,14 @@
 use CodeIgniter\Model;
 
 class Data_model extends Model {
-  /**
+    public $db;
+    public $session;
+    protected function initialize()
+    {
+        $this->session = session();
+    }
+
+     /**
 	 * Get all the states
 	 *
 	 * @return array array of states
@@ -105,4 +112,5 @@ class Data_model extends Model {
 		return $retarr[$i];
 	}
 
+    
 }

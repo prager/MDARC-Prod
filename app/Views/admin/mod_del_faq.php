@@ -7,7 +7,7 @@
       </div>
       <div class="modal-body">
         <p>Delete FAQ: <strong><?php echo substr($faq['theq'], 0, 35) . '...'; ?>?</strong></p>
-        <a href="<?php echo base_url() . '/index.php/admin-delete-faq/'. $faq['id']; ?>" class="btn btn-danger"> Delete! </a>
+        <a href="<?php echo base_url() . 'index.php/delete-faq/'. $faq['id']; ?>" class="btn btn-danger"> Delete! </a>
         <br>
       </div>
       <div class="modal-footer">&nbsp;

@@ -1,6 +1,7 @@
 <div class="modal fade" id="resetUsr<?php echo $user['id']; ?>" tabindex="-1" aria-labelledby="resetUsr" aria-hidden="true">
-  <div class="modal-dialog">
-  <form action="<?php echo base_url() . '/index.php/admin-reset-user/'. $user['id']; ?>" method="post">
+  <!-- update 1 -->
+<div class="modal-dialog">
+  <form action="<?php echo base_url() . 'index.php/reset-user/'. $user['id']; ?>" method="post">
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="resetUsr">Reset Username & Password</h5>
@@ -16,13 +17,13 @@
         <div class="row p-3">
           <div class="col">
             <label for="pass">Password</label>
-            <input type="password" class="form-control" id="pass" name="pass">
+            <input type="password" class="form-control" id="pass" name="pass" minlength="12" maxlength="128" autocomplete="new-password" required>
           </div>
         </div>
         <div class="row p-3">
           <div class="col">
             <label for="pass2">Password</label>
-            <input type="password" class="form-control" id="pass2" name="pass2">
+            <input type="password" class="form-control" id="pass2" name="pass2" minlength="12" maxlength="128" autocomplete="new-password" required>
           </div>
         </div>
       </div>

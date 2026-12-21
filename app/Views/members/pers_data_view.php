@@ -1,4 +1,3 @@
-<!--Learn Sections-->
 <section id="learn" class="p-5">
   <div class="container">
     <div class="row pt-5">
@@ -10,7 +9,7 @@
           <?php }?>
       </div>
     </div>
-    <form action="<?php echo base_url() . '/index.php/update-mem/'. $mem['id_members']; ?>" method="post">
+    <form action="<?php echo base_url() . 'index.php/update-mem/'. $mem['id_members']; ?>" method="post">
       <div class="row pt-2">
         <div class="col-lg-3 offset-lg-1 pt-1">
           <div class="form-check">
@@ -134,15 +133,17 @@
       <select class="form-select" name="state" aria-label="Default select example">
         <?php
           foreach($states as $state) {
-            if($state == $states[$mem['state']]) {?>
-            <option selected value="<?php echo key($states); ?>"><?php echo $state; ?></option>
+          if(esc($mem['state']) != 'N/A') {
+            if($state == esc($mem['state'])) {?>
+            <option selected value="<?php echo $state; ?>"><?php echo $state; ?></option>
           <?php }
             else { ?>
-            <option value="<?php echo key($states); ?>"><?php echo $state; ?></option>
+            <option value="<?php echo $state; ?>"><?php echo $state; ?></option>
           <?php
               }
           next($states);
-            }?>
+            }
+          }?>
       </select>
     </div>
     <div class="col-lg-2 pt-1">
@@ -175,7 +176,7 @@
                   <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
               </form>
-                <form action="<?php echo base_url() . '/index.php/edit-fam-mem/'. $fam_mem['id_members']; ?>" method="post">
+                <form action="<?php echo base_url() . 'index.php/edit-fam-mem/'. $fam_mem['id_members']; ?>" method="post">
                 <div class="modal-body">
                 <section class="px-2">
                   <div class="row pt-2">
@@ -293,7 +294,7 @@
                     </div>
                     <div class="modal-body">
                       <p>Delete Family Member <strong><?php echo $fam_mem['fname'] . ' ' . $fam_mem['lname'] . ' ' . $fam_mem['callsign']; ?>?</strong></p>
-                      <a href="<?php echo base_url() . '/index.php/delete-fam-mem/'. $fam_mem['id_members']; ?>" class="btn btn-danger"> Delete </a>
+                      <a href="<?php echo base_url() . 'index.php/member/rem-fam/'. $fam_mem['id_members']; ?>" class="btn btn-danger"> Delete </a>
                       <br>
                     </div>
                     <div class="modal-footer">&nbsp;

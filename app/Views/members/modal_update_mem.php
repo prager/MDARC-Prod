@@ -7,7 +7,7 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
     </form>
-      <form action="<?php echo base_url() . '/index.php/add-fam-mem/'. $mem['id_members']; ?>" method="post">
+      <form action="<?php echo base_url() . 'index.php/add-fam-mem/'. $mem['id_members']; ?>" method="post">
       <div class="modal-body">
       <section class="px-2">
         <div class="row pt-2">
@@ -59,11 +59,11 @@
             <select class="form-select" name="mem_types">
               <?php
                 foreach($member_types as $type) {
-                  if($type['id'] == 3) {?>
-                    <option value="<?php echo $type['id']; ?>" selected><?php echo $type['description']; ?></option>
+                  if($type['id_mem_types'] == 3) {?>
+                    <option value="<?php echo $type['id_mem_types']; ?>" selected><?php echo $type['description']; ?></option>
                   <?php }
-                  elseif($type['id'] == 4) { ?>
-                    <option value="<?php echo $type['id']; ?>"><?php echo $type['description']; ?></option>
+                  elseif($type['id_mem_types'] == 4) { ?>
+                    <option value="<?php echo $type['id_mem_types']; ?>"><?php echo $type['description']; ?></option>
               <?php  }
                 }
               ?>

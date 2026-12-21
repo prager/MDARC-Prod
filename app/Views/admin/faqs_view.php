@@ -1,4 +1,3 @@
-
 <!--Learn Sections-->
 <section id="learn" class="p-5">
     <div class="container">
@@ -7,7 +6,6 @@
               <h3>FAQs Administration</h3>
               <p class="py-1"><a href="#" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#addFaq">Add FAQ</a></p>
 
-
               <div class="modal fade" id="addFaq" tabindex="-1" aria-labelledby="addFaqLabel" aria-hidden="true">
                 <div class="modal-dialog modal-lg">
                   <div class="modal-content">
@@ -15,7 +13,7 @@
                       <h5 class="modal-title" id="addFaqLabel">Add a FAQ</h5>
                       <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-                    <form action="<?php echo base_url() . '/index.php/admin-edit-faq'; ?>" method="post">
+                    <form action="<?php echo base_url() . 'index.php/master-edit-faq'; ?>" method="post">
                     <div class="modal-body">
                     <section class="px-2">
                       <div class="row pt-2">

@@ -1,4 +1,5 @@
 <section id="learn" class="p-5">
+  <!-- update -->
   <div class="container">
     <div class="row pt-5 px-5">
       <div class="col-lg p-2">
@@ -12,7 +13,7 @@
         </div>
       </div>
     <?php }?>
-    <form action="<?php echo base_url() . '/index.php/do-update'; ?>" method="post">
+    <form action="<?php echo base_url() . 'index.php/do-update'; ?>" method="post">
       <div class="row px-5">
         <div class="col-lg-4">
           <label for="lname">Your Username</label>
@@ -22,13 +23,13 @@
       <div class="row px-5 pt-3">
         <div class="col-lg-4">
           <label for="lname">Your Password</label>
-          <input type="password" class="form-control" id="pass" name="pass" placeholder="Enter Password" title="Passwords must contain at least: 12 characters, 2 uppercase, 2 lowercase, 2 numbers and 2 special characters such as ()!@#$%^&*()\-_+." required>
+          <input type="password" class="form-control" id="pass" name="pass" placeholder="Enter Password" minlength="12" maxlength="128" title="Use 12–128 characters. Known breached passwords are rejected." autocomplete="new-password" required>
         </div>
       </div>
       <div class="row px-5 pt-3">
         <div class="col-lg-4">
           <label for="lname">Re-Enter Password</label>
-          <input type="password" class="form-control" id="pass2" name="pass2" placeholder="Re-Enter Password" title="Passwords must contain at least: 12 characters, 2 uppercase, 2 lowercase, 2 numbers and 2 special characters such as ()!@#$%^&*()\-_+." required>
+          <input type="password" class="form-control" id="pass2" name="pass2" placeholder="Re-Enter Password" minlength="12" maxlength="128" title="Use 12–128 characters. Known breached passwords are rejected." autocomplete="new-password" required>
         </div>
       </div>
     <div class="row px-5">

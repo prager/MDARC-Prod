@@ -1,549 +1,431 @@
 <?php namespace App\Models;
 
-use CodeIgniter\Model;
+/* edited 5x*/
+
 use App\Libraries\MailService;
+use App\Libraries\PasswordPolicy;
+use CodeIgniter\Model;
 
 class User_model extends Model {
-
-  var $db;
-
-  public function __construct()  {
-        parent::__construct();
-        $this->db = \Config\Database::connect();
+    public $db;
+    public $session;
+    protected function initialize()
+    {
+        $this->session = session();
     }
 
-  public function register($param) {
-    //echo '<br><br><br><br> email: ' . $param['email'];
-    $retarr = array();
-    $retarr['flag'] = TRUE;
-    $db  = \Config\Database::connect();
-    $bldr = $db->table('users');
-//check for duplicate email
-    $bldr->resetQuery();
-    $bldr->where('email', $param['email']);
-    $cnt_email = $bldr->countAllResults();
-//check for duplicate fname and lname
-    $bldr->resetQuery();
-    $bldr = $this->db->table('users');
-    $bldr->where('fname', $param['fname']);
-    $bldr->where('lname', $param['lname']);
-    $cnt_name = $bldr->countAllResults();
-
-    if(!$this->is_member($param['email'])) {
-      $retarr['flag'] = FALSE;
-    }
-
-    if(($cnt_email == 0) && ($cnt_name == 0) && $retarr['flag']) {
-      $rand_str = bin2hex(openssl_random_pseudo_bytes(12));
-      $param['verifystr'] = base_url() . '/index.php/set-pass/' . $rand_str;
-	    $param['email_key'] = $rand_str;
-
-// as default the user type will always be the MDARC Member
-      $param['id_user_type'] = 2;
-      $param['type_code'] = 2;
-      $bldr->resetQuery();
-      $bldr->insert($param); //<--- *** for testing ***!!!!!
-      $mailarr['recipient'] = 'jkulisek.us@gmail.com';
-      $mailarr['subject'] = 'MDARC New User Registration';
-      $mailarr['message'] = $param['fname'] . ' ' . $param['lname'] . "<br><br>".
-            $param['street'] . "\n\n" .$param['city'] . ' ' . $param['state_cd'] . $param['zip_cd'] . "<br><br>".
-            ' Phone: ' . $param['phone'] . ' | Email: ' . $param['email'] . "<br><br>" . $param['verifystr'];
-
-      $this->send_email($mailarr);
-
-      $recipient = $param['email'];
-      $subject = 'MDARC Member Portal User Registration';
-
-      $message = 'To finish your registration for MDARC Membership Portal click on the following link or copy paste in the browser: ' . $param['verifystr'] . "\n\n";
-      $message .= 'You must do so within 72 hours otherwise you login information may be deactivated.
-                  Thank you for your interest in Mount Diablo Amateur Radio Club!';
-    }
-    else {
-      $retarr['flag'] = FALSE;
-      $retarr['msg'] = 'There was an error in your data: ';
-      if($cnt_email > 0 && $cnt_name == 0) {
-        $retarr['msg'] .= 'the email you entered is already in the database. Please, use a different email.';
-      }
-      elseif($cnt_email == 0 && $cnt_name > 0) {
-        $retarr['msg'] .= 'first and last name is already in the database. Please, use the lost username and password utility.';
-      }
-      elseif($cnt_email > 0 && $cnt_name > 0) {
-        $retarr['msg'] .= 'email including first and last name is already in the database. Please, use the lost username and password utility.';
-      }
-      else {
-        $retarr['msg'] .= 'most likely you are not an MDARC member or you entered a different email than you use for your MDARC membership. This portal is for MDARC members only.';
-      }
-    }
-    $db->close;
-    return $retarr;
-  }
-
-  public function send_email($param) {
-    // $email = new MyEmail();
-    // $to = $param['recipient'];
-    // $subject = $param['subject'];
-    // $body = $param['message'];
-    // if (!$email->sendMail($to, $subject, $body)) echo 'Failed to send email.';
-
-    $mail = new MailService();
-
-    $to = $param['recipient'];
-    $subject = $param['subject'];
-    $message = $param['message'];
-
-    $result = $mail->sendMail($to, $subject, $message);
-  }
-
-  public function is_member($email) {
-    $retval = FALSE;
-    $db  = \Config\Database::connect();
-    $builder = $db->table('tMembers');
-    $builder->where('email', $email);
-    if($builder->countAllResults() > 0) {
-      $retval = TRUE;
-    }
-    return $retval;
-  }
-
-/**
-* Retrieves user data per the verify string when the user clicks the user verification URL in his/her email
-* @param string $verifystr
-* @return array retarr[]
-*/
-  public function get_user_to_reg($verifystr) {
-    $db  = \Config\Database::connect();
-    $builder = $db->table('users');
-    $builder->where('email_key', $verifystr);
-    $row = $builder->get()->getRow();
-    $retarr['fname'] = $row->fname;
-    $retarr['lname'] = $row->lname;
-    $retarr['id_user'] = $row->id_user;
-    $retarr['username'] = '';
-    $retarr['msg'] = '';
-    return $retarr;
-  }
-
-/**
-* Retrieve user class properties and copy into array
-* @param class $user
-* @return array retarr[]
-*/
-  public function get_user_arr($user) {
-    $retarr = array();
-    $retarr['id_user'] = $user->id_user;
-    $retarr['fname'] = $user->fname;
-    $retarr['lname'] = $user->lname;
-    $retarr['email'] = $user->email;
-    $retarr['phone'] = $user->phone;
-    $retarr['street'] = $user->street;
-    $retarr['city'] = $user->city;
-    $retarr['state'] = $user->state_cd;
-    $retarr['zip'] = $user->zip_cd;
-    $retarr['role'] = $user->type_code;
-    $retarr['username'] = $user->username;
-    $retarr['authorized'] = $user->authorized;
-    $retarr['active'] = $user->active;
-//this is legacy
-    $retarr['level'] = $user->type_code;
-//this is current
-    $retarr['type_code'] = $this->get_user_types[$user->id_user_type];
-
-//get the controller for the user type
-    $db = \Config\Database::connect();
-    $builder = $db->table('user_types');
-    $builder->where('type_code', $retarr['type_code']);
-    $retarr['controller'] = $builder->get()->getRow()->controller;
-    $builder->resetQuery();
-
-//get the position name on staff
-    $builder = $db->table('staff');
-    $builder->where('id_user', $user->id_user);
-    if($builder->countAllResults() > 0) {
-      $retarr['pos_name'] = $builder->get()->getRow()->position_name;
-    }
-    else {
-      $retarr['pos_name'] = '';
-    }
-    $db->close();
-    return $retarr;
-  }
-
-  public function get_id_email_key($email_key) {
-    $db = \Config\Database::connect();
-    $builder = $db->table('users');
-    $builder->where('email_key', $email_key);
-    $retval = 0;
-    if($builder->countAllResults() > 0) {
-      $builder->resetQuery();
-      $builder->where('email_key', $email_key);
-      $retval = $builder->get()->getRow()->id_user;
-    }
-    $db->close();
-    return $retval;
-  }
-
-  /**
-  * Validates user and password inspired by:
-  * https://stackoverflow.com/questions/11873990/create-preg-match-for-password-validation-allowing
-  */
-  public function set_user($param) {
-
-    $retarr['pass_match'] = TRUE;
-    $retarr['pass_comp'] = TRUE;
-    $retarr['flag'] = TRUE;
-    $retarr['usr_dup'] = FALSE;
-    $retarr['flag'] = $param['flag'];
-
-//check password complexity
-    if(!preg_match('/^(?=(.*[a-z]){2,})(?=(.*[A-Z]){2,})(?=(.*[0-9]){2,})(?=(.*[!@#$%^&*()\-_+.]){2,}).{8,}$/', $param['pass'])) {
-      $retarr['pass_comp'] = FALSE;
-      $retarr['flag'] = FALSE;
-    }
-
-//check if passwords match
-    if($param['pass'] != $param['pass2']) {
-      $retarr['pass_match'] = FALSE;
-      $retarr['flag'] = FALSE;
-    }
-
-//and then also check for duplicate username
-    $db = \Config\Database::connect();
-    $builder = $db->table('users');
-    $db->close();
-    $builder->where('username', $param['username']);
-    if($builder->countAllResults() > 0) {
-      $retarr['usr_dup'] = TRUE;
-      $retarr['flag'] = FALSE;
-    }
-
-//get email key from db and compare
-    $builder->resetQuery();
-    $builder->where('email_key', $param['email_key']);
-    if ($builder->countAllResults() > 0) {
-//get id_user
-      $retarr['id_user'] = $this->get_id_email_key($param['email_key']);
-      $retarr['email_key'] = $param['email_key'];
-    }
-    else {
-      $retarr['flag'] = FALSE;
-      $retarr['id_user'] = 0;
-    }
-
-//if not flagged and all good then update username and password
-    if($retarr['flag']) {
-      $builder->resetQuery();
-      $db = \Config\Database::connect();
-      $builder = $db->table('users');
-      $db->close();
-      $param['pass'] = password_hash($param['pass'], PASSWORD_BCRYPT, array('cost' => 12));
-      $update = array('pass' => $param['pass'], 'username' => $param['username'], 'active' => 1, 'email_key' => 'key used');
-      $builder->update($update, ['id_user' => $retarr['id_user']]);
-    }
-
-    return $retarr;
-  }
-
-  public function change_user_pass($param) {
-
-    $retarr['usr_chk'] = TRUE;
-    $retarr['flag'] = TRUE;
-    $retarr['usr_dup'] = FALSE;
-    $retarr['flag'] = $param['flag'];
-    $retarr['email_key'] = $param['email_key'];
-
-    $pass_flags = $this->check_pass($param);
-    $retarr['pass_comp'] = $pass_flags['pass_comp'];
-    $retarr['pass_match'] = $pass_flags['pass_match'];
-
-    $db = \Config\Database::connect();
-    $builder = $db->table('users');
-    $builder->where('username', $param['username']);
-    $builder->where('email_key', $param['email_key']);
-
-    $retarr['id_user'] = 99999;
-    if ($builder->countAllResults() > 0) {
-//get id_user
-      $retarr['id_user'] = $this->get_id_email_key($param['email_key']);
-      $retarr['email_key'] = $param['email_key'];
-    }
-    else {
-      $retarr['flag'] = FALSE;
-      $retarr['usr_chk'] = FALSE;
-    }
-
-//if not flagged and all good then update username and password
-    if($retarr['flag']) {
-      $builder->resetQuery();
-      $builder = $db->table('users');
-      $usrname = $param['username'];
-      unset($param['username']);
-      $param['pass'] = password_hash($param['pass'], PASSWORD_BCRYPT, array('cost' => 12));
-      $update = array('pass' => $param['pass'], 'username' => $usrname, 'active' => 1, 'email_key' => 'key used');
-      $builder->update($update, ['id_user' => $retarr['id_user']]);
-    }
-    $db->close();
-    return $retarr;
-  }
-
-  public function load_password($param) {
-    $retarr['flag'] = TRUE;
-    $retarr['db_flag'] = TRUE;
-    $db = \Config\Database::connect();
-    $builder = $db->table('users');
-    $builder->where('email', $param['email']);
-
-    if($builder->countAllResults() > 0) {
-
-//generate random key for email verification
-      $rand_str = bin2hex(openssl_random_pseudo_bytes(12));
-      $param['verifystr'] = base_url() . '/index.php/change-pass/' . $rand_str;
-      $param['email_key'] = $rand_str;
-
-//update email key in db
-      $this->db->transStart();
-      $builder->resetQuery();
-      $builder = $db->table('users');
-      $builder->where('email', $param['email']);
-      $update_str = array('email_key' => $param['email_key'], 'active' => 0);
-      $builder->update($update_str, ['email' => $param['email']]);
-      $this->db->transComplete();
-
-      if ($this->db->transStatus() === FALSE) {
-          $retarr['db_flag'] = FALSE;
-      }
-
-//setup email
-
-      $email = service('email');
-
-      $config['protocol'] = 'smtp';
-      $config['SMTPHost'] = 'smtp.ionos.com';
-      $config['SMTPUser'] = 'mdarc-memberships@arrleb.org';
-      $config['SMTPPass'] = 'CKPrb56yg!4Q$vC';
-      $config['SMTPPort'] = 587;
-      $config['mailType'] = 'html';
-
-      $email->initialize($config);
-
-      $email->setFrom('mdarc-memberships@arrleb.org', 'MDARC Membership Chair');
-
-//send email to user with verification string
-      $email->setTo($param['email']);
-      $email->setSubject('MDARC Member Password Change');
-      $message = 'To change your password for MDARC Membership Portal click on the following link or copy paste in the browser: ' . $param['verifystr'] . "\n\n";
-      $message .= 'Thank you for being a loyal MDARC Member!';
-      $email->setMessage($message);
-      $email->setFrom('mdarc-memberships@arrleb.org', 'MDARC Membership Chair');
-
-      if(!$email->send()) {
-        echo 'in send to user';
-        $retarr['flag'] = FALSE;
-      }
-
-//send email to user with verification string
-      $email->setTo('jkulisek.us@gmail.com');
-      $email->setFrom('mdarc-memberships@arrleb.org', 'MDARC Membership Chair');
-      $email->setSubject('MDARC Member Password Change to Admin');
-      $message = 'From: ' . $param['email'] . "\n\n";
-      $message .= 'To change your password for MDARC Membership Portal click on the following link or copy paste in the browser: ' . $param['verifystr'] . "\n\n";
-      $email->setMessage($message);
-
-      if(!$email->send()) {
-        echo 'in send to admin';
-        $retarr['flag'] = FALSE;
-      }
-    }
-    else {
-      $retarr['flag'] = FALSE;
-    }
-    return $retarr;
-  }
-
-public function load_password2($param) {
-  $retarr['pass_match'] = TRUE;
-  $retarr['pass_comp'] = TRUE;
-  $retarr['flag'] = TRUE;
-  $retarr['usr_dup'] = FALSE;
-  $retarr['flag'] = $param['flag'];
-
-//check password complexity
-  if(!preg_match('/^(?=(.*[a-z]){2,})(?=(.*[A-Z]){2,})(?=(.*[0-9]){2,})(?=(.*[!@#$%^&*()\-_+.]){2,}).{8,}$/', $param['pass'])) {
-    $retarr['pass_comp'] = FALSE;
-    $retarr['flag'] = FALSE;
-  }
-
-//check if passwords match
-  if($param['pass'] != $param['pass2']) {
-    $retarr['pass_match'] = FALSE;
-    $retarr['flag'] = FALSE;
-  }
-
-//get id_user
-  $retarr['id_user'] = $this->get_user_id($param['username']);
-  if($retarr['id_user'] == 0) $retarr['flag'] = FALSE;
-
-
-//if not flagged and all good then update username and password
-  if($retarr['flag']) {
-
-    $rand_str = bin2hex(openssl_random_pseudo_bytes(12));
-    $ver_str = base_url() . '/index.php/set-pass/' . $rand_str;
-    $ver_email = $rand_str;
-
-    $ver_arr = array('verify_str' => $ver_str, 'email_key' => $ver_email);
-
-    $db = \Config\Database::connect();
-    $builder = $db->table('users');
-    $param['pass'] = password_hash($param['pass'], PASSWORD_BCRYPT, array('cost' => 12));
-    $update = array('pass' => $param['pass'], 'username' => $param['username'], 'active' => 1);
-    $builder->update($update, ['id_user' => $retarr['id_user']]);
-    $builder->resetQuery();
-    $builder->update($ver_arr, ['id_user' => $retarr['id_user']]);
-    $builder->resetQuery();
-    $builder->where('id_user', $retarr['id_user']);
-    $usr = $builder->get()->getRow();
-    $db->close();
-
-    $recipient = 'jank@jlkconsulting.info';
-    $subject = 'MDARC Password Reset';
-    $message = $usr->fname . ' ' . $usr->lname . "\n\n" . $ver_str;
-        $param['verifystr'];
-
-    mail($recipient, $subject, $message);
-
-    $recipient = $usr->email;
-    $subject = 'MDARC Member Portal Password Reset';
-
-    $message = 'To finish your password reset for MDARC Membership Portal click on the following link or copy paste in the browser: ' . $param['verifystr'] . "\n\n";
-    $message .= 'Thank you for your interest in Mount Diablo Amateur Radio Club!';
-    mail($recipient, $subject, $message);
-}
-
-return $retarr;
-}
-  private function get_user_id($username) {
-    $db = \Config\Database::connect();
-    $builder = $db->table('users');
-    $builder->where('username', $username);
-    $retval = 0;
-    if($builder->countAllResults() > 0) {
-      $builder->resetQuery();
-      $builder->where('username', $username);
-      $retval = $builder->get()->getRow()->id_user;
-    }
-    return $retval;
-  }
-
-  public function get_user_types() {
-    $db      = \Config\Database::connect();
-    $builder = $db->table('admin_types');
-    $res = $builder->get()->getResult();
-    $types_arr = array();
-    foreach($res as $type) {
-        if($type->id_user_types > 1) $types_arr[$type->id_user_types] = $type->description;
-      }
-      return $types_arr;
-    }
-
-    public function lost_username($email) {
-      $db = \Config\Database::connect();
-      $builder = $db->table('users');
-      $builder->where('email', $email);
-      $retval = FALSE;
-      if($builder->countAllResults() > 0) {
-        $builder->resetQuery();
-        $builder = $db->table('users');
-        $builder->where('email', $email);
-        $username = $builder->get()->getRow()->username;
-        $subject = 'MDARC Members Portal Username Recovered';
-        $message = 'Your MDARC Username: ' . $username . "\n\n";
-        $message .= 'Login to MDARC Members Portal: ' . base_url() . "\n\n" . 'Thank you!';
-        mail($email, $subject, $message);
-        $retval = TRUE;
-      }
-      return $retval;
-    }
-
-    public function get_id_by_email($email) {
-      $db = \Config\Database::connect();
-      $builder = $db->table('users');
-      $builder->where('email', $email);
-      $retval = 0;
-      if($builder->countAllResults() > 0) {
-        $builder->resetQuery();
-        $builder = $db->table('users');
-        $builder->where('email', $email);
-        $retval = $builder->get()->getRow()->id_user;
-      }
-      return $retval;
-    }
-
-    public function check_username($param) {
-      $db = \Config\Database::connect();
-      $builder = $db->table('users');
-      $builder->where('id_user !=', $param['id']);
-      $builder->where('username', $param['username']);
-      $retarr = array();
-      $retarr['usr_flag'] = TRUE;
-      $builder->countAllResults() > 0 ? $retarr['usr_flag'] = FALSE : $retarr['usr_flag'] = TRUE;
-      return $retarr;
-    }
-
-    private function check_pass($param) {
-      $retarr = array();
-      $retarr['pass_comp'] = TRUE;
-      $retarr['flag'] = TRUE;
-      $retarr['pass_match'] = TRUE;
-      if(!preg_match('/^(?=(.*[a-z]){2,})(?=(.*[A-Z]){2,})(?=(.*[0-9]){2,})(?=(.*[!@#$%^&*()\-_+.]){2,}).{12,}$/', $param['pass'])) {
-        $retarr['pass_comp'] = FALSE;
-        $retarr['flag'] = FALSE;
-      }
-  //check if passwords match
-      if($param['pass'] != $param['pass2']) {
-        $retarr['pass_match'] = FALSE;
-        $retarr['flag'] = FALSE;
-      }
-      return $retarr;
+    public function get_user_types() {
+        $db      = \Config\Database::connect();
+        $builder = $db->table('admin_types');
+        $res = $builder->get()->getResult();
+        $types_arr = array();
+        foreach($res as $type) {
+            if($type->id_user_types > 1) $types_arr[$type->id_user_types] = $type->description;
+          }
+        $db->close();
+        return $types_arr;
     }
 
     public function do_update($param) {
-      $retarr = array();
-      $pass_flags = $this->check_pass($param);
-      $retarr['username'] = TRUE;
-      $retarr['pass_comp'] = TRUE;
-      $retarr['pass_match'] = TRUE;
-      $retarr['flag'] = TRUE;
-      if(!($this->check_username($param)['usr_flag'] && $pass_flags['flag'])) {
-      //if(!(TRUE && $pass_flags['flag'])) {
-        if($param['username'] != $param['cur_username']) $retarr['username'] = FALSE;
-        $retarr['pass_comp'] = $pass_flags['pass_comp'];
-        $retarr['pass_match'] = $pass_flags['pass_match'];
-        $retarr['flag'] = FALSE;
+        $retarr = array();
+        $pass_flags = $this->check_pass($param);
+        $retarr['username'] = TRUE;
+        $retarr['pass_comp'] = TRUE;
+        $retarr['pass_match'] = TRUE;
+        $retarr['pass_breached'] = FALSE;
+        $retarr['pass_check_available'] = TRUE;
+        $retarr['flag'] = TRUE;
+        if(!($this->check_username($param)['usr_flag'] && $pass_flags['flag'])) {
+        //if(!(TRUE && $pass_flags['flag'])) {
+          if($param['username'] != $param['cur_username']) $retarr['username'] = FALSE;
+          $retarr['pass_comp'] = $pass_flags['pass_comp'];
+          $retarr['pass_match'] = $pass_flags['pass_match'];
+          $retarr['pass_breached'] = $pass_flags['pass_breached'];
+          $retarr['pass_check_available'] = $pass_flags['pass_check_available'];
+          $retarr['flag'] = FALSE;
+        }
+  
+        if($retarr['flag']) {
+          $db = \Config\Database::connect();
+          $builder = $db->table('users');
+          $builder->where('id_user', $param['id']);
+          $pass = (new PasswordPolicy())->hash($param['pass']);
+          $update = array('pass' => $pass, 'username' => $param['username']);
+          $builder->update($update, ['id_user' => $param['id']]);
+          $db->close();
+        }
+  
+        return $retarr;
       }
 
-      if($retarr['flag']) {
+      private function check_pass($param) {
+        return (new PasswordPolicy())->validate(
+          (string) ($param['pass'] ?? ''),
+          (string) ($param['pass2'] ?? '')
+        );
+      }
+      public function check_username($param) {
         $db = \Config\Database::connect();
         $builder = $db->table('users');
-        $builder->where('id_user', $param['id']);
-        $pass = password_hash($param['pass'], PASSWORD_BCRYPT, array('cost' => 12));
-        $update = array('pass' => $pass, 'username' => $param['username']);
-        $builder->update($update, ['id_user' => $param['id']]);
+        $builder->where('id_user !=', $param['id']);
+        $builder->where('username', $param['username']);
+        $retarr = array();
+        $retarr['usr_flag'] = TRUE;
+        $builder->countAllResults() > 0 ? $retarr['usr_flag'] = FALSE : $retarr['usr_flag'] = TRUE;
+        return $retarr;
+      }
+
+      public function get_user_by_registration_token(string $token): ?array {
+        if(!preg_match('/^[a-f0-9]{24}$/', $token)) {
+          return NULL;
+        }
+
+        $db = \Config\Database::connect();
+        $user = $db->table('users')
+          ->select('id_user, fname, lname, email')
+          ->where('email_key', $token)
+          ->get()
+          ->getRowArray();
         $db->close();
+
+        return $user ?: NULL;
       }
 
-      return $retarr;
-    }
+      public function complete_registration(array $param): array {
+        $retarr = array(
+          'flag' => TRUE,
+          'username' => TRUE,
+          'pass_comp' => TRUE,
+          'pass_match' => TRUE,
+          'pass_breached' => FALSE,
+          'pass_check_available' => TRUE,
+          'token' => TRUE,
+        );
 
-    public function check_email($email) {
-      $retval = false;
-      $db = \Config\Database::connect();
-      $builder = $db->table('users');
-      $builder->where('email', $email);
-      if($builder->countAllResults() > 0) {
-        $retval = true;
+        $user = $this->get_user_by_registration_token($param['token'] ?? '');
+        if($user === NULL) {
+          $retarr['flag'] = FALSE;
+          $retarr['token'] = FALSE;
+          return $retarr;
+        }
+
+        $username = strtolower(trim($param['username'] ?? ''));
+        if($username === '') {
+          $retarr['flag'] = FALSE;
+          $retarr['username'] = FALSE;
+        }
+
+        $passFlags = $this->check_pass($param);
+        $retarr['pass_comp'] = $passFlags['pass_comp'];
+        $retarr['pass_match'] = $passFlags['pass_match'];
+        $retarr['pass_breached'] = $passFlags['pass_breached'];
+        $retarr['pass_check_available'] = $passFlags['pass_check_available'];
+        if(!$passFlags['flag']) {
+          $retarr['flag'] = FALSE;
+        }
+
+        $db = \Config\Database::connect();
+        $builder = $db->table('users');
+        $builder->where('username', $username);
+        $builder->where('id_user !=', $user['id_user']);
+        if($builder->countAllResults() > 0) {
+          $retarr['flag'] = FALSE;
+          $retarr['username'] = FALSE;
+        }
+
+        if($retarr['flag']) {
+          $updated = $db->table('users')
+            ->where('id_user', $user['id_user'])
+            ->where('email_key', $param['token'])
+            ->update(array(
+              'username' => $username,
+              'pass' => (new PasswordPolicy())->hash($param['pass']),
+              'active' => 1,
+              'email_key' => NULL,
+            ));
+
+          if(!$updated || $db->affectedRows() !== 1) {
+            $retarr['flag'] = FALSE;
+            $retarr['token'] = FALSE;
+          }
+        }
+
+        $db->close();
+        return $retarr;
       }
 
-      return $retval;
-    }
+      public function request_password_reset(string $email): array {
+        $result = array('success' => TRUE);
+        if(!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+          return $result;
+        }
 
+        $db = \Config\Database::connect();
+        $user = $db->table('users')
+          ->select('id_user, fname, username, email')
+          ->where('email', strtolower(trim($email)))
+          ->get()
+          ->getRowArray();
+
+        // Return the same result for unknown addresses to prevent account discovery.
+        if(!$user) {
+          $db->close();
+          return $result;
+        }
+
+        $token = bin2hex(openssl_random_pseudo_bytes(12));
+        $expiresAt = date('Y-m-d H:i:s', time() + (20 * 60));
+        $saved = $db->table('users')
+          ->where('id_user', $user['id_user'])
+          ->update(array(
+            'password_reset_token' => $token,
+            'password_reset_expires_at' => $expiresAt,
+          ));
+
+        if(!$saved) {
+          $db->close();
+          return array('success' => FALSE);
+        }
+
+        $escape = static fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+        $firstName = $escape($user['fname']);
+        $username = $escape($user['username']);
+        $resetUrl = $escape(site_url('reset-password/' . $token));
+        $mailarr = array(
+          'recipient' => $user['email'],
+          'subject' => 'MDARC Member Portal Account Recovery',
+          'message' => <<<HTML
+            <div style="font-family: Arial, sans-serif; color: #222; line-height: 1.6; max-width: 640px; margin: 0 auto;">
+              <h2 style="color: #174f78;">MDARC Account Recovery</h2>
+              <p>Hello {$firstName},</p>
+              <p>Your MDARC Member Portal username is <strong>{$username}</strong>.</p>
+              <p>Select the button below to choose a new password.</p>
+              <p style="margin: 28px 0;"><a href="{$resetUrl}" style="background-color: #174f78; border-radius: 4px; color: #fff; display: inline-block; font-weight: bold; padding: 12px 20px; text-decoration: none;">Reset Password</a></p>
+              <p><strong>This recovery link expires in 20 minutes.</strong> If you did not request it, you can safely ignore this email.</p>
+              <p style="font-size: 14px; color: #555;">If the button does not work, copy and paste this address into your browser:<br><a href="{$resetUrl}" style="color: #174f78; word-break: break-all;">{$resetUrl}</a></p>
+            </div>
+            HTML,
+        );
+
+        $mailResult = $this->send_email($mailarr);
+        if(!($mailResult['success'] ?? FALSE)) {
+          $db->table('users')->where('id_user', $user['id_user'])->update(array(
+            'password_reset_token' => NULL,
+            'password_reset_expires_at' => NULL,
+          ));
+          $result['success'] = FALSE;
+        }
+
+        $db->close();
+        return $result;
+      }
+
+      public function get_user_by_password_reset_token(string $token): ?array {
+        if(!preg_match('/^[a-f0-9]{24}$/', $token)) {
+          return NULL;
+        }
+
+        $db = \Config\Database::connect();
+        $user = $db->table('users')
+          ->select('id_user, fname, lname, username, email')
+          ->where('password_reset_token', $token)
+          ->where('password_reset_expires_at >=', date('Y-m-d H:i:s'))
+          ->get()
+          ->getRowArray();
+        $db->close();
+
+        return $user ?: NULL;
+      }
+
+      public function complete_password_reset(array $param): array {
+        $result = array(
+          'flag' => TRUE,
+          'token' => TRUE,
+          'pass_comp' => TRUE,
+          'pass_match' => TRUE,
+          'pass_breached' => FALSE,
+          'pass_check_available' => TRUE,
+        );
+        $token = $param['token'] ?? '';
+        $user = $this->get_user_by_password_reset_token($token);
+        if($user === NULL) {
+          $result['flag'] = FALSE;
+          $result['token'] = FALSE;
+          return $result;
+        }
+
+        $passFlags = $this->check_pass($param);
+        $result['pass_comp'] = $passFlags['pass_comp'];
+        $result['pass_match'] = $passFlags['pass_match'];
+        $result['pass_breached'] = $passFlags['pass_breached'];
+        $result['pass_check_available'] = $passFlags['pass_check_available'];
+        if(!$passFlags['flag']) {
+          $result['flag'] = FALSE;
+          return $result;
+        }
+
+        $db = \Config\Database::connect();
+        $updated = $db->table('users')
+          ->where('id_user', $user['id_user'])
+          ->where('password_reset_token', $token)
+          ->where('password_reset_expires_at >=', date('Y-m-d H:i:s'))
+          ->update(array(
+            'pass' => (new PasswordPolicy())->hash($param['pass']),
+            'password_reset_token' => NULL,
+            'password_reset_expires_at' => NULL,
+          ));
+
+        if(!$updated || $db->affectedRows() !== 1) {
+          $result['flag'] = FALSE;
+          $result['token'] = FALSE;
+        }
+        $db->close();
+        return $result;
+      }
+
+      public function register($param) {
+        //echo '<br><br><br><br> email: ' . $param['email'];
+        $retarr = array();
+        $retarr['flag'] = TRUE;
+        $db  = \Config\Database::connect();
+        $bldr = $db->table('users');
+    //check for duplicate email
+        $bldr->resetQuery();
+        $bldr->where('email', $param['email']);
+        $cnt_email = $bldr->countAllResults();
+    //check for duplicate fname and lname
+        $bldr->resetQuery();
+        $bldr = $db->table('users');
+        $bldr->where('fname', $param['fname']);
+        $bldr->where('lname', $param['lname']);
+        $cnt_name = $bldr->countAllResults();
+    
+        if(!$this->is_member($param['email'])) {
+          $retarr['flag'] = FALSE;
+        }
+    
+        if(($cnt_email == 0) && ($cnt_name == 0) && $retarr['flag']) {
+          $rand_str = bin2hex(openssl_random_pseudo_bytes(12));
+          $param['verifystr'] = site_url('set-pass/' . $rand_str);
+          $param['email_key'] = $rand_str;
+    
+    // as default the user type will always be the MDARC Member
+          $param['id_user_type'] = 2;
+          $param['type_code'] = 2;
+          $bldr->resetQuery();
+          $bldr->insert($param); //<--- *** for testing ***!!!!!
+
+          $mailarr['recipient'] = 'jkulisek.us@gmail.com';
+          $mailarr['subject'] = 'MDARC New User Registration';
+          $escape = static fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+          $memberName = $escape(trim($param['fname'] . ' ' . $param['lname']));
+          $street = $escape($param['street']);
+          $cityStateZip = $escape(trim($param['city'] . ' ' . $param['state_cd'] . ' ' . $param['zip_cd']));
+          $phone = $escape($param['phone']);
+          $email = $escape($param['email']);
+          $verificationUrl = $escape($param['verifystr']);
+
+          $mailarr['message'] = <<<HTML
+            <div style="font-family: Arial, sans-serif; color: #222; line-height: 1.5; max-width: 640px; margin: 0 auto;">
+              <h2 style="color: #174f78; margin-bottom: 8px;">New Member Portal Registration</h2>
+              <p style="margin-top: 0;">A new user has registered for the MDARC Member Portal.</p>
+              <table role="presentation" style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+                <tr><th style="text-align: left; padding: 8px; border-bottom: 1px solid #ddd; width: 120px;">Name</th><td style="padding: 8px; border-bottom: 1px solid #ddd;">{$memberName}</td></tr>
+                <tr><th style="text-align: left; padding: 8px; border-bottom: 1px solid #ddd;">Address</th><td style="padding: 8px; border-bottom: 1px solid #ddd;">{$street}<br>{$cityStateZip}</td></tr>
+                <tr><th style="text-align: left; padding: 8px; border-bottom: 1px solid #ddd;">Phone</th><td style="padding: 8px; border-bottom: 1px solid #ddd;">{$phone}</td></tr>
+                <tr><th style="text-align: left; padding: 8px; border-bottom: 1px solid #ddd;">Email</th><td style="padding: 8px; border-bottom: 1px solid #ddd;"><a href="mailto:{$email}" style="color: #174f78;">{$email}</a></td></tr>
+              </table>
+              <p><a href="{$verificationUrl}" style="color: #174f78;">Open the member verification link</a></p>
+            </div>
+            HTML;
+    
+          $adminMail = $this->send_email($mailarr);
+
+          $memailarr['recipient'] = $param['email'];
+          $memailarr['subject'] = 'MDARC Member Portal User Registration';
+
+          $memailarr['message'] = <<<HTML
+            <div style="font-family: Arial, sans-serif; color: #222; line-height: 1.6; max-width: 640px; margin: 0 auto;">
+              <h2 style="color: #174f78;">Welcome to the MDARC Member Portal</h2>
+              <p>Hello {$memberName},</p>
+              <p>To finish your registration, select the button below to set your password.</p>
+              <p style="margin: 28px 0;">
+                <a href="{$verificationUrl}" style="background-color: #174f78; border-radius: 4px; color: #fff; display: inline-block; font-weight: bold; padding: 12px 20px; text-decoration: none;">Finish Registration</a>
+              </p>
+              <p>This link must be used within 72 hours. After that, your login information may be deactivated.</p>
+              <p style="font-size: 14px; color: #555;">If the button does not work, copy and paste this address into your browser:<br><a href="{$verificationUrl}" style="color: #174f78; word-break: break-all;">{$verificationUrl}</a></p>
+              <p>Thank you for your interest in the Mount Diablo Amateur Radio Club!</p>
+            </div>
+            HTML;
+
+          $memberMail = $this->send_email($memailarr);
+
+          if (!($adminMail['success'] ?? false) || !($memberMail['success'] ?? false)) {
+            $retarr['flag'] = FALSE;
+            $retarr['msg'] = 'The user registration was saved, but one or more notification emails failed to send. Check the application log for the mail error.';
+          }
+        }
+        else {
+          $retarr['flag'] = FALSE;
+          $retarr['msg'] = 'There was an error in your data: ';
+          if($cnt_email > 0 && $cnt_name == 0) {
+            $retarr['msg'] .= 'the email you entered is already in the database. Please, use a different email.';
+          }
+          elseif($cnt_email == 0 && $cnt_name > 0) {
+            $retarr['msg'] .= 'first and last name is already in the database. Please, use the lost username and password utility.';
+          }
+          elseif($cnt_email > 0 && $cnt_name > 0) {
+            $retarr['msg'] .= 'email including first and last name is already in the database. Please, use the lost username and password utility.';
+          }
+          else {
+            $retarr['msg'] .= 'most likely you are not an MDARC member or you entered a different email than you use for your MDARC membership. This portal is for MDARC members only.';
+          }
+        }
+        $db->close;
+        return $retarr;
+      }
+
+      public function send_email($param) {
+        $mail = new MailService();
+    
+        $to = $param['recipient'];
+        $subject = $param['subject'];
+        $message = $param['message'];
+    
+        $result = $mail->sendMail($to, $subject, $message);
+
+        if (!($result['success'] ?? false)) {
+          log_message('error', 'Email send failed for {recipient}: {message}', [
+            'recipient' => $to,
+            'message' => $result['message'] ?? 'Unknown mail error',
+          ]);
+        }
+
+        return $result;
+      }
+    
+      public function is_member($email) {
+        $retval = FALSE;
+        $db  = \Config\Database::connect();
+        $builder = $db->table('tMembers');
+        $builder->where('email', $email);
+        if($builder->countAllResults() > 0) {
+          $retval = TRUE;
+        }
+        return $retval;
+      }
+
+      public function check_email($email) {
+        $retval = false;
+        $db = \Config\Database::connect();
+        $builder = $db->table('users');
+        $builder->where('email', $email);
+        if($builder->countAllResults() > 0) {
+          $retval = true;
+        }
+  
+        return $retval;
+      }
+  
+    
 }

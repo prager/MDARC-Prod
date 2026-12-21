@@ -26,4 +26,3 @@ application/logs/*
 # Full database dump with member and account data. Schema-only file is docs/db_sql-no-data.sql
 docs/db_sql-data.sql
 docs/backups/
-docs/backup/

@@ -1,5 +1,17 @@
-<!--Learn Sections-->
+<?php if (empty($primary)): ?>
+  <!-- updated 1-->
+<section class="p-5">
+  <div class="container pt-5">
+    <div class="alert alert-warning" role="alert">
+      <h4>Unable to load your membership record</h4>
+      <p>You are signed in, but your membership details could not be loaded. Please contact the membership administrator to check your account and membership record in the selected database.</p>
+    </div>
+    <a href="<?= site_url('logout') ?>" class="btn btn-secondary">Sign out</a>
+  </div>
+</section>
+<?php return; endif; ?>
 <section id="learn" class="p-5">
+  <!-- Updated 1 -->
     <div class="container">
       <div class="row pt-5">
         <div class="col offset-lg-3">
@@ -10,28 +22,32 @@
         <div class="col-lg-3 offset-lg-1 bg-light pt-3 mb-3">
           <table class="table table-borderless table-hover border">
             <tr class="border-bottom">
-              <td><a href="<?php echo base_url() . '/index.php/pers-data'; ?>" class="text-decoration-none text-body nav-link"> <i class="bi bi-person"></i> Edit Your Data </a></td>
+              <td><a href="<?php echo base_url() . 'index.php/pers-data'; ?>" class="text-decoration-none text-body nav-link"> <i class="bi bi-person"></i> Edit Your Data </a></td>
             </tr>
             <tr class="border-bottom">
-              <td><a href="<?php echo base_url() . '/index.php/show-update'; ?>" class="text-decoration-none text-body nav-link"> <i class="bi bi-gear"></i> Settings</a></td>
-            </tr>
-            <tr class="border-bottom">
-              <!-- <td><a href="#" data-bs-toggle="modal" data-bs-target="#goPay" class="text-decoration-none text-body nav-link"><i class="bi bi-clipboard-check"></i> Renew Membership</a></td> -->
-              <td><a href="https://pay-v1b.jlkconsulting.info/index.php/mdarc" class="text-decoration-none text-body nav-link"><i class="bi bi-clipboard-check"></i> Renew Membership</a></td>
+              <td><a href="<?php echo base_url() . 'index.php/show-update'; ?>" class="text-decoration-none text-body nav-link"> <i class="bi bi-gear"></i> Settings</a></td>
             </tr>
             <tr class="border-bottom">
               <!-- <td><a href="#" data-bs-toggle="modal" data-bs-target="#goPay" class="text-decoration-none text-body nav-link"><i class="bi bi-clipboard-check"></i> Renew Membership</a></td> -->
-              <td><a href="<?php echo base_url() . '/index.php/mem_print-dir'; ?>" class="text-decoration-none text-body nav-link"><i class="bi bi-book"></i> Directory by Last Name</a></td>
+              <?php if (\App\Libraries\BrowserMode::current() === 'development') { ?>
+                <td><a href="https://pay-mdarc.jlkconsulting.info/" class="text-decoration-none text-body nav-link"><i class="bi bi-clipboard-check"></i> Renew Membership</a></td>
+                <?php } else { ?>
+                <td><a href="https://pay-v1b.jlkconsulting.info/index.php/mdarc" class="text-decoration-none text-body nav-link"><i class="bi bi-clipboard-check"></i> Renew Membership</a></td>
+              <?php } ?>
             </tr>
             <tr class="border-bottom">
               <!-- <td><a href="#" data-bs-toggle="modal" data-bs-target="#goPay" class="text-decoration-none text-body nav-link"><i class="bi bi-clipboard-check"></i> Renew Membership</a></td> -->
-              <td><a href="<?php echo base_url() . '/index.php/mem_print-callsigns'; ?>" class="text-decoration-none text-body nav-link"><i class="bi bi-book"></i> Directory by Callsign</a></td>
+              <td><a href="<?php echo base_url() . 'index.php/mem_print-dir/1'; ?>" class="text-decoration-none text-body nav-link"><i class="bi bi-book"></i> Directory by Last Name</a></td>
+            </tr>
+            <tr class="border-bottom">
+              <!-- <td><a href="#" data-bs-toggle="modal" data-bs-target="#goPay" class="text-decoration-none text-body nav-link"><i class="bi bi-clipboard-check"></i> Renew Membership</a></td> -->
+              <td><a href="<?php echo base_url() . 'index.php/mem_print-dir/0'; ?>" class="text-decoration-none text-body nav-link"><i class="bi bi-book"></i> Directory by Callsign</a></td>
             </tr>
 
             <!-- Renewal modal -->
             <div class="modal fade" id="goPay" tabindex="-1" aria-labelledby="goPayLabel" aria-hidden="true">
               <div class="modal-dialog">
-                <form action="<?php echo base_url() . '/index.php/go-pay/' . $primary['id_members']; ?>" method="post">
+                <form action="<?php echo base_url() . 'index.php/go-pay/' . $primary['id_members']; ?>" method="post">
                 <div class="modal-content">
                   <div class="modal-header">
                     <h5 class="modal-title" id="goPayLabel">Renew Membership for <?php echo $primary['fname'] . ' ' . $primary['lname'] . ' ' . $primary['callsign']; ?></h5>
@@ -93,7 +109,7 @@
             <!-- Donate Modal -->
             <div class="modal fade" id="goDonate" tabindex="-1" aria-labelledby="goDonateLabel" aria-hidden="true">
               <div class="modal-dialog">
-                <form action="<?php echo base_url() . '/index.php/go-pay/' . $primary['id_members']; ?>" method="post">
+                <form action="<?php echo base_url() . 'index.php/go-pay/' . $primary['id_members']; ?>" method="post">
                 <div class="modal-content">
                   <div class="modal-header">
                     <h5 class="modal-title" id="goDonateLabel">Donate to MDARC</h5>
@@ -138,7 +154,7 @@
             <?php  } ?>
             <table class="table table-borderless table-hover border">
               <tr class="border-bottom">
-                <td><a href="<?php echo base_url() . '/index.php/logout'; ?>" class="text-decoration-none text-body nav-link"><i class="bi bi-box-arrow-up-right"></i> Logout</a></td>
+                <td><a href="<?php echo base_url() . 'index.php/logout'; ?>" class="text-decoration-none text-body nav-link"><i class="bi bi-box-arrow-up-right"></i> Logout</a></td>
               </tr>
             </table>
         </div>

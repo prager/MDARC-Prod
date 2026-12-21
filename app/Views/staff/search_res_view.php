@@ -1,47 +1,86 @@
 <section id="learn" class="p-5">
-    <div class="container">
-        <div class="row align-items-center justify-content-between py-5">
-          <div class="col">
-            <h3>Search Result</h3>
-            <table class="table table-hover table-bordered">
-              <thead>
+  <div class="container pt-4">
+    <?php if (isset($flash) && $flash !== ''): ?>
+      <div class="alert alert-<?= esc($flashType) ?>"><?= esc($flash) ?></div>
+    <?php endif; ?>
+
+    <div class="card shadow-sm">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-sm table-striped align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Cur Year</th>
+                <th>Callsign</th>
+                <th>Mem Type</th>
+                <th>License</th>
+                <th>Email</th>
+                <!-- <th>Deactivate</th> -->
+              </tr>
+            </thead>
+            <tbody>
+            <?php if (!empty($rows)): ?>
+              <?php foreach ($rows as $m): ?>
                 <tr>
-                  <th>Name</th>
-                  <th>Current Year</th>
-                  <th>Mem Type</th>
-                  <th>Callsign</th>
-                  <th>License</th>
-                  <th>Pay Date</th>
-                  <th>Mem Since</th>
-                  <th>Email</th>
+                  <td><?= esc($m['id_members'] ?? $m['id_member'] ?? '') ?></td>
+                  <td>
+                    <?php if($m['id_users'] != 1) { ?>
+                      <a href="#" class="text-decoration-none" data-bs-toggle="modal" data-bs-target="#editMem<?= esc($m['id_members']) ?>"><?= esc($m['lname'] ?? '') . ', ' .  esc($m['fname'] ?? '') ?></a>
+                    <?php } else { ?>
+                      <?= esc($m['lname'] ?? '') . ', ' .  esc($m['fname'] ?? '') ?>
+                    <?php } ?>
+                  </td>
+                  <?php include 'modal_update_mem.php'; ?>
+                  <td><?= esc($m['cur_year'] ?? '') ?></td>
+                  <td><?= esc($m['callsign'] ?? '') ?></td>
+                  <td>
+                    <?php
+                    if($m['id_users'] != 1) {
+                      $parentId = 0;
+                      if ((int)($m['id_mem_types'] ?? 0) === 2) {
+                        $parentId = (int)($m['id_members'] ?? 0);
+                      } elseif (!empty($m['parent_primary'])) {
+                        $parentId = (int)$m['parent_primary'];
+                      }
+
+                      if ($parentId > 0): ?>
+                        <a href="#"
+                          class="family-link text-decoration-none"
+                          data-parent-id="<?= esc($parentId) ?>"
+                          data-bs-toggle="modal"
+                          data-bs-target="#parentModal">
+                          <?= esc($m['type_description'] ?? $m['description'] ?? '') ?>
+                        </a>
+                      <?php else: ?>
+                        <?= esc($m['type_description'] ?? $m['description'] ?? '') ?>
+                      <?php endif;
+                    } else { ?>
+                      <?= esc($m['type_description'] ?? $m['description'] ?? '') ?>
+                    <?php } ?>
+                  </td>
+                  <td><?= esc($m['license'] ?? '') ?></td>
+                  <td><?= esc($m['email'] ?? '') ?></td>
+                  <!-- <td class="text-center">
+                    <?php if($m['id_users'] != 1) { ?>
+                      <a href="#" data-bs-toggle="modal" data-bs-target="#delMem<?= esc($m['id_members']) ?>"><i class="bi bi-trash"></i></a>
+                      <?php include 'mod_del_mem.php'; ?>
+                    <?php } else { ?>
+                      <i class="bi bi-trash"></i>
+                    <?php } ?>
+                  </td> -->
                 </tr>
-              </thead>
-              <tbody>
-                <?php foreach ($mems as $key => $mem) {?>
-                <tr>
-                  <td><a href="#" class="text-decoration-none" data-bs-toggle="modal" data-bs-target="#showMem<?php echo $mem['id']; ?>"><?php echo $mem['lname'] . ', ' . $mem['fname']; ?></a></td>
-                  <?php include 'modal_show_mem.php'; ?>
-                  <td><?php echo $mem['cur_year']; ?></td>
-                   <td>
-                     <?php echo $mem['mem_type']; ?>
-                     <!-- Add modal call with family members -->
-                   </td>
-                   <td><?php echo $mem['callsign']; ?></td>
-                   <td><?php echo $mem['license']; ?></td>
-                   <td><?php echo $mem['pay_date']; ?></td>
-                   <td><?php echo $mem['mem_since']; ?></td>
-                   <td><?php
-                   if(strlen($mem['email']) > 30) {
-                     echo substr($mem['email'], 0, 30) . '...';
-                   }
-                   else {
-                     echo $mem['email'];
-                   }?>
-                 </td>
-                </tr>
-              <?php }?>
-              </tbody>
-            </table>
-          </div>
+              <?php endforeach; ?>
+            <?php else: ?>
+              <tr><td colspan="8" class="text-center py-4 text-muted">No rows to display.</td></tr>
+            <?php endif; ?>
+            </tbody>
+          </table>
+        </div>
       </div>
+    </div>
+
+    <?php include 'mod_family.php'; ?>
+  </div>
 </section>

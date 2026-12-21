@@ -1,0 +1,67 @@
+ERROR - 2026-12-21 00:31:48 --> Database backup failed: Database backup requires a MySQLi connection.
+CRITICAL - 2026-12-21 01:17:31 --> ErrorException: Trying to access array offset on null
+[Method: GET, Route: admin]
+in APPPATH/Controllers/Admin.php on line 82.
+ 1 APPPATH/Controllers/Admin.php(82): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 APPPATH/Controllers/Admin.php(12): App\Controllers\Admin->check_admin()
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Admin->index()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 6 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 8 FCPATH/index.php(69): CodeIgniter\Boot::bootWeb()
+CRITICAL - 2026-12-21 01:21:53 --> ErrorException: Trying to access array offset on null
+[Method: GET, Route: admin-db-backup]
+in APPPATH/Controllers/Admin.php on line 82.
+ 1 APPPATH/Controllers/Admin.php(82): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 APPPATH/Controllers/Admin.php(1092): App\Controllers\Admin->check_admin()
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Admin->db_backup()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 6 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 8 FCPATH/index.php(69): CodeIgniter\Boot::bootWeb()
+CRITICAL - 2026-12-21 01:21:54 --> ErrorException: Trying to access array offset on null
+[Method: GET, Route: admin]
+in APPPATH/Controllers/Admin.php on line 82.
+ 1 APPPATH/Controllers/Admin.php(82): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 APPPATH/Controllers/Admin.php(12): App\Controllers\Admin->check_admin()
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Admin->index()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 6 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 8 FCPATH/index.php(69): CodeIgniter\Boot::bootWeb()
+CRITICAL - 2026-12-21 01:22:04 --> ErrorException: Trying to access array offset on null
+[Method: GET, Route: admin]
+in APPPATH/Controllers/Admin.php on line 82.
+ 1 APPPATH/Controllers/Admin.php(82): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 APPPATH/Controllers/Admin.php(12): App\Controllers\Admin->check_admin()
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Admin->index()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 6 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 8 FCPATH/index.php(69): CodeIgniter\Boot::bootWeb()
+CRITICAL - 2026-12-21 01:22:05 --> ErrorException: Trying to access array offset on null
+[Method: GET, Route: admin-members]
+in APPPATH/Controllers/Admin.php on line 82.
+ 1 APPPATH/Controllers/Admin.php(82): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 APPPATH/Controllers/Admin.php(493): App\Controllers\Admin->check_admin()
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Admin->show_members()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 6 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 8 FCPATH/index.php(69): CodeIgniter\Boot::bootWeb()
+CRITICAL - 2026-12-21 01:22:05 --> ErrorException: Trying to access array offset on null
+[Method: GET, Route: payment-report]
+in APPPATH/Controllers/Admin.php on line 82.
+ 1 APPPATH/Controllers/Admin.php(82): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 APPPATH/Controllers/Admin.php(27): App\Controllers\Admin->check_admin()
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Admin->payment_report()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 6 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 8 FCPATH/index.php(69): CodeIgniter\Boot::bootWeb()

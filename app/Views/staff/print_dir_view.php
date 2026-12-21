@@ -1,4 +1,3 @@
-<!--Staff Section-->
 <section id="learn" class="p-5">
     <div class="container">
         <div class="row">&nbsp;</div>

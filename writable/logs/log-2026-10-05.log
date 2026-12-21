@@ -1,0 +1,93 @@
+CRITICAL - 2026-10-05 16:35:24 --> TypeError: App\Controllers\Master::export_all_mems(): Return value must be of type CodeIgniter\HTTP\ResponseInterface, none returned
+[Method: GET, Route: export-all-mems]
+in APPPATH/Controllers/Master.php on line 961.
+ 1 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->export_all_mems()
+ 2 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 3 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 4 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 6 FCPATH/index.php(69): CodeIgniter\Boot::bootWeb()
+DEBUG - 2026-10-05 16:37:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-10-05 16:37:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-10-05 16:37:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-10-05 16:37:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-10-05 16:37:43 --> TypeError: App\Controllers\Master::export_all_mems(): Return value must be of type CodeIgniter\HTTP\ResponseInterface, none returned
+[Method: GET, Route: export-all-mems]
+in APPPATH/Controllers/Master.php on line 961.
+ 1 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->export_all_mems()
+ 2 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 3 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 4 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 6 FCPATH/index.php(69): CodeIgniter\Boot::bootWeb()
+DEBUG - 2026-10-05 16:45:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-10-05 16:45:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-10-05 16:45:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-10-05 16:45:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-10-05 17:44:42 --> TypeError: App\Controllers\Admin::export_all_mems(): Return value must be of type CodeIgniter\HTTP\ResponseInterface, none returned
+[Method: GET, Route: export-all-mems]
+in APPPATH/Controllers/Admin.php on line 1024.
+ 1 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Admin->export_all_mems()
+ 2 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 3 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 4 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 6 FCPATH/index.php(69): CodeIgniter\Boot::bootWeb()
+DEBUG - 2026-10-05 17:45:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-10-05 17:45:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-10-05 17:45:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-10-05 17:45:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-10-05 17:45:17 --> TypeError: App\Controllers\Admin::export_all_mems(): Return value must be of type CodeIgniter\HTTP\ResponseInterface, none returned
+[Method: GET, Route: export-all-mems]
+in APPPATH/Controllers/Admin.php on line 1024.
+ 1 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Admin->export_all_mems()
+ 2 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 3 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 4 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 6 FCPATH/index.php(69): CodeIgniter\Boot::bootWeb()
+DEBUG - 2026-10-05 17:49:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-10-05 17:49:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-10-05 17:49:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-10-05 17:49:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-10-05 17:49:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-10-05 17:49:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-10-05 17:49:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-10-05 17:49:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-10-05 17:50:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+WARNING - 2026-10-05 17:50:01 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Models/Member_model.php on line 278.
+ 1 APPPATH/Models/Member_model.php(278): strtoupper(null)
+ 2 APPPATH/Models/Member_model.php(257): App\Models\Member_model->get_fam_mem('5413')
+ 3 APPPATH/Controllers/Member.php(42): App\Models\Member_model->get_fam_mems('2385')
+ 4 APPPATH/Controllers/Member.php(9): App\Controllers\Member->get_mem_data()
+ 5 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Member->get_member()
+ 6 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member))
+ 7 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH/index.php(69): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+WARNING - 2026-10-05 17:50:01 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Models/Member_model.php on line 279.
+ 1 APPPATH/Models/Member_model.php(279): strtoupper(null)
+ 2 APPPATH/Models/Member_model.php(257): App\Models\Member_model->get_fam_mem('5413')
+ 3 APPPATH/Controllers/Member.php(42): App\Models\Member_model->get_fam_mems('2385')
+ 4 APPPATH/Controllers/Member.php(9): App\Controllers\Member->get_mem_data()
+ 5 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Member->get_member()
+ 6 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member))
+ 7 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH/index.php(69): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+WARNING - 2026-10-05 17:50:01 --> [DEPRECATED] strtoupper(): Passing null to parameter #1 ($string) of type string is deprecated in APPPATH/Models/Member_model.php on line 281.
+ 1 APPPATH/Models/Member_model.php(281): strtoupper(null)
+ 2 APPPATH/Models/Member_model.php(257): App\Models\Member_model->get_fam_mem('5413')
+ 3 APPPATH/Controllers/Member.php(42): App\Models\Member_model->get_fam_mems('2385')
+ 4 APPPATH/Controllers/Member.php(9): App\Controllers\Member->get_mem_data()
+ 5 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Member->get_member()
+ 6 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Member))
+ 7 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH/index.php(69): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-10-05 17:50:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-10-05 17:50:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-10-05 17:50:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

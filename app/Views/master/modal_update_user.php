@@ -1,6 +1,6 @@
 <div class="modal fade" id="editUser<?php echo $user['id']; ?>" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-lg">
-  <form action="<?php echo base_url() . '/index.php/load-admin/'. $user['id']; ?>" method="post">
+  <form action="<?php echo base_url() . 'index.php/load-admin/'. $user['id']; ?>" method="post">
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="exampleModalLabel">Edit User</h5>

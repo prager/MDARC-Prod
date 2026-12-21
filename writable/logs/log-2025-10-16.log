@@ -1,0 +1,386 @@
+DEBUG - 2025-10-16 02:12:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:12:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:12:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:12:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:13:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:13:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:13:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:13:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:13:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:15:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:15:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:15:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:15:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:16:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:16:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:16:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:37:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:37:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:38:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:38:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:38:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:38:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:39:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:39:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:39:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:39:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:39:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:39:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:39:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:39:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:42:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:42:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:42:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:50:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:50:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:50:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:50:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:50:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:50:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:50:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:50:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:51:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:51:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 02:51:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 03:05:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 03:05:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 03:05:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-10-16 03:05:13 --> mysqli_sql_exception: Unknown column 'tMembers.id_members' in 'on clause' in /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Database/MySQLi/Connection.php:327
+Stack trace:
+#0 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Database/MySQLi/Connection.php(327): mysqli->query()
+#1 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute()
+#2 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery()
+#3 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Database/BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query()
+#4 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Model.php(675): CodeIgniter\Database\BaseBuilder->countAllResults()
+#5 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/BaseModel.php(1277): CodeIgniter\Model->countAllResults()
+#6 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Models/TMembers_model.php(15): CodeIgniter\BaseModel->paginate()
+#7 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Controllers/Master.php(348): App\Models\TMembers_model->getList()
+#8 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/CodeIgniter.php(933): App\Controllers\Master->show_members()
+#9 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+#10 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+#11 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#12 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#13 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/public/index.php(59): CodeIgniter\Boot::bootWeb()
+#14 {main}
+CRITICAL - 2025-10-16 03:05:13 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'tMembers.id_members' in 'on clause'
+[Method: GET, Route: members]
+in SYSTEMPATH/Database/BaseConnection.php on line 684.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query()
+ 2 SYSTEMPATH/Model.php(675): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 3 SYSTEMPATH/BaseModel.php(1277): CodeIgniter\Model->countAllResults()
+ 4 APPPATH/Models/TMembers_model.php(15): CodeIgniter\BaseModel->paginate()
+ 5 APPPATH/Controllers/Master.php(348): App\Models\TMembers_model->getList()
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+CRITICAL - 2025-10-16 03:05:13 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'tMembers.id_members' in 'on clause'
+in SYSTEMPATH/Database/MySQLi/Connection.php on line 332.
+ 1 SYSTEMPATH/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute()
+ 2 SYSTEMPATH/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery()
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query()
+ 4 SYSTEMPATH/Model.php(675): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 5 SYSTEMPATH/BaseModel.php(1277): CodeIgniter\Model->countAllResults()
+ 6 APPPATH/Models/TMembers_model.php(15): CodeIgniter\BaseModel->paginate()
+ 7 APPPATH/Controllers/Master.php(348): App\Models\TMembers_model->getList()
+ 8 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 9 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+10 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+11 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+CRITICAL - 2025-10-16 03:05:13 --> [Caused by] mysqli_sql_exception: Unknown column 'tMembers.id_members' in 'on clause'
+in SYSTEMPATH/Database/MySQLi/Connection.php on line 327.
+ 1 SYSTEMPATH/Database/MySQLi/Connection.php(327): mysqli->query()
+ 2 SYSTEMPATH/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute()
+ 3 SYSTEMPATH/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery()
+ 4 SYSTEMPATH/Database/BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query()
+ 5 SYSTEMPATH/Model.php(675): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 6 SYSTEMPATH/BaseModel.php(1277): CodeIgniter\Model->countAllResults()
+ 7 APPPATH/Models/TMembers_model.php(15): CodeIgniter\BaseModel->paginate()
+ 8 APPPATH/Controllers/Master.php(348): App\Models\TMembers_model->getList()
+ 9 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+10 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+11 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+12 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+14 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+DEBUG - 2025-10-16 03:08:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-10-16 03:08:25 --> mysqli_sql_exception: Unknown column 'tMemTypes.description' in 'field list' in /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Database/MySQLi/Connection.php:327
+Stack trace:
+#0 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Database/MySQLi/Connection.php(327): mysqli->query()
+#1 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute()
+#2 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery()
+#3 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Database/BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query()
+#4 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Model.php(675): CodeIgniter\Database\BaseBuilder->countAllResults()
+#5 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/BaseModel.php(1277): CodeIgniter\Model->countAllResults()
+#6 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Models/TMembers_model.php(15): CodeIgniter\BaseModel->paginate()
+#7 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Controllers/Master.php(348): App\Models\TMembers_model->getList()
+#8 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/CodeIgniter.php(933): App\Controllers\Master->show_members()
+#9 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+#10 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+#11 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#12 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#13 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/public/index.php(59): CodeIgniter\Boot::bootWeb()
+#14 {main}
+CRITICAL - 2025-10-16 03:08:25 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'tMemTypes.description' in 'field list'
+[Method: GET, Route: members]
+in SYSTEMPATH/Database/BaseConnection.php on line 684.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query()
+ 2 SYSTEMPATH/Model.php(675): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 3 SYSTEMPATH/BaseModel.php(1277): CodeIgniter\Model->countAllResults()
+ 4 APPPATH/Models/TMembers_model.php(15): CodeIgniter\BaseModel->paginate()
+ 5 APPPATH/Controllers/Master.php(348): App\Models\TMembers_model->getList()
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+CRITICAL - 2025-10-16 03:08:25 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'tMemTypes.description' in 'field list'
+in SYSTEMPATH/Database/MySQLi/Connection.php on line 332.
+ 1 SYSTEMPATH/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute()
+ 2 SYSTEMPATH/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery()
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query()
+ 4 SYSTEMPATH/Model.php(675): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 5 SYSTEMPATH/BaseModel.php(1277): CodeIgniter\Model->countAllResults()
+ 6 APPPATH/Models/TMembers_model.php(15): CodeIgniter\BaseModel->paginate()
+ 7 APPPATH/Controllers/Master.php(348): App\Models\TMembers_model->getList()
+ 8 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 9 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+10 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+11 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+CRITICAL - 2025-10-16 03:08:25 --> [Caused by] mysqli_sql_exception: Unknown column 'tMemTypes.description' in 'field list'
+in SYSTEMPATH/Database/MySQLi/Connection.php on line 327.
+ 1 SYSTEMPATH/Database/MySQLi/Connection.php(327): mysqli->query()
+ 2 SYSTEMPATH/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute()
+ 3 SYSTEMPATH/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery()
+ 4 SYSTEMPATH/Database/BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query()
+ 5 SYSTEMPATH/Model.php(675): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 6 SYSTEMPATH/BaseModel.php(1277): CodeIgniter\Model->countAllResults()
+ 7 APPPATH/Models/TMembers_model.php(15): CodeIgniter\BaseModel->paginate()
+ 8 APPPATH/Controllers/Master.php(348): App\Models\TMembers_model->getList()
+ 9 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+10 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+11 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+12 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+14 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+DEBUG - 2025-10-16 03:09:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-10-16 03:09:13 --> mysqli_sql_exception: Unknown column 'm.id_member_types' in 'on clause' in /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Database/MySQLi/Connection.php:327
+Stack trace:
+#0 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Database/MySQLi/Connection.php(327): mysqli->query()
+#1 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute()
+#2 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery()
+#3 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Database/BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query()
+#4 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Model.php(675): CodeIgniter\Database\BaseBuilder->countAllResults()
+#5 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/BaseModel.php(1277): CodeIgniter\Model->countAllResults()
+#6 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Models/TMembers_model.php(15): CodeIgniter\BaseModel->paginate()
+#7 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Controllers/Master.php(348): App\Models\TMembers_model->getList()
+#8 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/CodeIgniter.php(933): App\Controllers\Master->show_members()
+#9 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+#10 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+#11 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#12 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#13 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/public/index.php(59): CodeIgniter\Boot::bootWeb()
+#14 {main}
+CRITICAL - 2025-10-16 03:09:13 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'm.id_member_types' in 'on clause'
+[Method: GET, Route: members]
+in SYSTEMPATH/Database/BaseConnection.php on line 684.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query()
+ 2 SYSTEMPATH/Model.php(675): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 3 SYSTEMPATH/BaseModel.php(1277): CodeIgniter\Model->countAllResults()
+ 4 APPPATH/Models/TMembers_model.php(15): CodeIgniter\BaseModel->paginate()
+ 5 APPPATH/Controllers/Master.php(348): App\Models\TMembers_model->getList()
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+CRITICAL - 2025-10-16 03:09:13 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'm.id_member_types' in 'on clause'
+in SYSTEMPATH/Database/MySQLi/Connection.php on line 332.
+ 1 SYSTEMPATH/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute()
+ 2 SYSTEMPATH/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery()
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query()
+ 4 SYSTEMPATH/Model.php(675): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 5 SYSTEMPATH/BaseModel.php(1277): CodeIgniter\Model->countAllResults()
+ 6 APPPATH/Models/TMembers_model.php(15): CodeIgniter\BaseModel->paginate()
+ 7 APPPATH/Controllers/Master.php(348): App\Models\TMembers_model->getList()
+ 8 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 9 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+10 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+11 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+CRITICAL - 2025-10-16 03:09:13 --> [Caused by] mysqli_sql_exception: Unknown column 'm.id_member_types' in 'on clause'
+in SYSTEMPATH/Database/MySQLi/Connection.php on line 327.
+ 1 SYSTEMPATH/Database/MySQLi/Connection.php(327): mysqli->query()
+ 2 SYSTEMPATH/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute()
+ 3 SYSTEMPATH/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery()
+ 4 SYSTEMPATH/Database/BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query()
+ 5 SYSTEMPATH/Model.php(675): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 6 SYSTEMPATH/BaseModel.php(1277): CodeIgniter\Model->countAllResults()
+ 7 APPPATH/Models/TMembers_model.php(15): CodeIgniter\BaseModel->paginate()
+ 8 APPPATH/Controllers/Master.php(348): App\Models\TMembers_model->getList()
+ 9 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+10 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+11 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+12 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+14 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+DEBUG - 2025-10-16 03:10:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-10-16 03:10:09 --> mysqli_sql_exception: Unknown column 'm.id_member_types' in 'on clause' in /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Database/MySQLi/Connection.php:327
+Stack trace:
+#0 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Database/MySQLi/Connection.php(327): mysqli->query()
+#1 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute()
+#2 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery()
+#3 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Database/BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query()
+#4 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Model.php(675): CodeIgniter\Database\BaseBuilder->countAllResults()
+#5 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/BaseModel.php(1277): CodeIgniter\Model->countAllResults()
+#6 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Models/TMembers_model.php(15): CodeIgniter\BaseModel->paginate()
+#7 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Controllers/Master.php(348): App\Models\TMembers_model->getList()
+#8 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/CodeIgniter.php(933): App\Controllers\Master->show_members()
+#9 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+#10 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+#11 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#12 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#13 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/public/index.php(59): CodeIgniter\Boot::bootWeb()
+#14 {main}
+CRITICAL - 2025-10-16 03:10:09 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'm.id_member_types' in 'on clause'
+[Method: GET, Route: members]
+in SYSTEMPATH/Database/BaseConnection.php on line 684.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query()
+ 2 SYSTEMPATH/Model.php(675): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 3 SYSTEMPATH/BaseModel.php(1277): CodeIgniter\Model->countAllResults()
+ 4 APPPATH/Models/TMembers_model.php(15): CodeIgniter\BaseModel->paginate()
+ 5 APPPATH/Controllers/Master.php(348): App\Models\TMembers_model->getList()
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+CRITICAL - 2025-10-16 03:10:09 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'm.id_member_types' in 'on clause'
+in SYSTEMPATH/Database/MySQLi/Connection.php on line 332.
+ 1 SYSTEMPATH/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute()
+ 2 SYSTEMPATH/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery()
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query()
+ 4 SYSTEMPATH/Model.php(675): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 5 SYSTEMPATH/BaseModel.php(1277): CodeIgniter\Model->countAllResults()
+ 6 APPPATH/Models/TMembers_model.php(15): CodeIgniter\BaseModel->paginate()
+ 7 APPPATH/Controllers/Master.php(348): App\Models\TMembers_model->getList()
+ 8 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 9 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+10 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+11 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+CRITICAL - 2025-10-16 03:10:09 --> [Caused by] mysqli_sql_exception: Unknown column 'm.id_member_types' in 'on clause'
+in SYSTEMPATH/Database/MySQLi/Connection.php on line 327.
+ 1 SYSTEMPATH/Database/MySQLi/Connection.php(327): mysqli->query()
+ 2 SYSTEMPATH/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute()
+ 3 SYSTEMPATH/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery()
+ 4 SYSTEMPATH/Database/BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query()
+ 5 SYSTEMPATH/Model.php(675): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 6 SYSTEMPATH/BaseModel.php(1277): CodeIgniter\Model->countAllResults()
+ 7 APPPATH/Models/TMembers_model.php(15): CodeIgniter\BaseModel->paginate()
+ 8 APPPATH/Controllers/Master.php(348): App\Models\TMembers_model->getList()
+ 9 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+10 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+11 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+12 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+14 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+DEBUG - 2025-10-16 03:11:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-10-16 03:11:20 --> Error: Call to a member function where() on array
+[Method: GET, Route: members]
+in APPPATH/Controllers/Master.php on line 349.
+ 1 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 2 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 3 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 4 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 6 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+DEBUG - 2025-10-16 03:15:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-10-16 03:15:15 --> mysqli_sql_exception: Column 'cur_year' in where clause is ambiguous in /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Database/MySQLi/Connection.php:327
+Stack trace:
+#0 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Database/MySQLi/Connection.php(327): mysqli->query()
+#1 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute()
+#2 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery()
+#3 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Database/BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query()
+#4 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Model.php(675): CodeIgniter\Database\BaseBuilder->countAllResults()
+#5 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/BaseModel.php(1277): CodeIgniter\Model->countAllResults()
+#6 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Models/TMembers_model.php(33): CodeIgniter\BaseModel->paginate()
+#7 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/app/Controllers/Master.php(349): App\Models\TMembers_model->getList()
+#8 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/CodeIgniter.php(933): App\Controllers\Master->show_members()
+#9 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+#10 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+#11 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#12 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#13 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-next/public/index.php(59): CodeIgniter\Boot::bootWeb()
+#14 {main}
+CRITICAL - 2025-10-16 03:15:15 --> CodeIgniter\Database\Exceptions\DatabaseException: Column 'cur_year' in where clause is ambiguous
+[Method: GET, Route: members]
+in SYSTEMPATH/Database/BaseConnection.php on line 684.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query()
+ 2 SYSTEMPATH/Model.php(675): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 3 SYSTEMPATH/BaseModel.php(1277): CodeIgniter\Model->countAllResults()
+ 4 APPPATH/Models/TMembers_model.php(33): CodeIgniter\BaseModel->paginate()
+ 5 APPPATH/Controllers/Master.php(349): App\Models\TMembers_model->getList()
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+CRITICAL - 2025-10-16 03:15:15 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Column 'cur_year' in where clause is ambiguous
+in SYSTEMPATH/Database/MySQLi/Connection.php on line 332.
+ 1 SYSTEMPATH/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute()
+ 2 SYSTEMPATH/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery()
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query()
+ 4 SYSTEMPATH/Model.php(675): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 5 SYSTEMPATH/BaseModel.php(1277): CodeIgniter\Model->countAllResults()
+ 6 APPPATH/Models/TMembers_model.php(33): CodeIgniter\BaseModel->paginate()
+ 7 APPPATH/Controllers/Master.php(349): App\Models\TMembers_model->getList()
+ 8 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+ 9 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+10 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+11 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+CRITICAL - 2025-10-16 03:15:15 --> [Caused by] mysqli_sql_exception: Column 'cur_year' in where clause is ambiguous
+in SYSTEMPATH/Database/MySQLi/Connection.php on line 327.
+ 1 SYSTEMPATH/Database/MySQLi/Connection.php(327): mysqli->query()
+ 2 SYSTEMPATH/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute()
+ 3 SYSTEMPATH/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery()
+ 4 SYSTEMPATH/Database/BaseBuilder.php(1733): CodeIgniter\Database\BaseConnection->query()
+ 5 SYSTEMPATH/Model.php(675): CodeIgniter\Database\BaseBuilder->countAllResults()
+ 6 SYSTEMPATH/BaseModel.php(1277): CodeIgniter\Model->countAllResults()
+ 7 APPPATH/Models/TMembers_model.php(33): CodeIgniter\BaseModel->paginate()
+ 8 APPPATH/Controllers/Master.php(349): App\Models\TMembers_model->getList()
+ 9 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Master->show_members()
+10 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+11 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+12 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+14 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+DEBUG - 2025-10-16 03:15:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 03:15:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 03:15:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 03:15:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 03:15:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 03:17:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 03:18:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 03:18:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 03:18:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 03:18:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 03:18:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 03:18:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 03:18:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 17:13:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-10-16 17:13:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

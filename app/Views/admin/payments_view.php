@@ -1,4 +1,4 @@
-
+<!-- Updated 1 -->
 <section id="learn" class="py-5">
     <div class="container">
         <div class="row align-items-center justify-content-between mt-5">
@@ -17,7 +17,7 @@
 
               <!-- <p>Still to do...<?php echo $dateTimeFrom; ?></p> -->
                
-            <form action="<?php echo base_url() . '/index.php/proc-payments-report'; ?>" method="post">
+            <form action="<?php echo site_url('proc-payments-report'); ?>" method="post">
                 <div class="row">
                     <div class="col-lg-6 py-2">
                         <label for="date_from">Report Date From</label>

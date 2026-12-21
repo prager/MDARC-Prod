@@ -1,0 +1,54 @@
+ERROR - 2026-11-07 03:50:30 --> mysqli_sql_exception: Unknown column 'password_reset_token' in 'SET' in /homepages/36/d117019790/htdocs/mdarc-all/mdarc-prod_cur/system/Database/MySQLi/Connection.php:327
+Stack trace:
+#0 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-prod_cur/system/Database/MySQLi/Connection.php(327): mysqli->query()
+#1 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-prod_cur/system/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute()
+#2 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-prod_cur/system/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery()
+#3 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-prod_cur/system/Database/BaseBuilder.php(2521): CodeIgniter\Database\BaseConnection->query()
+#4 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-prod_cur/app/Models/User_model.php(180): CodeIgniter\Database\BaseBuilder->update()
+#5 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-prod_cur/app/Controllers/Home.php(276): App\Models\User_model->request_password_reset()
+#6 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-prod_cur/system/CodeIgniter.php(933): App\Controllers\Home->request_password_reset()
+#7 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-prod_cur/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+#8 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-prod_cur/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+#9 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-prod_cur/system/Boot.php(363): CodeIgniter\CodeIgniter->run()
+#10 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-prod_cur/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+#11 /homepages/36/d117019790/htdocs/mdarc-all/mdarc-prod_cur/public/index.php(69): CodeIgniter\Boot::bootWeb()
+#12 {main}
+CRITICAL - 2026-11-07 03:50:30 --> CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'password_reset_token' in 'SET'
+[Method: POST, Route: request-password-reset]
+in SYSTEMPATH/Database/BaseConnection.php on line 684.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(2521): CodeIgniter\Database\BaseConnection->query()
+ 2 APPPATH/Models/User_model.php(180): CodeIgniter\Database\BaseBuilder->update()
+ 3 APPPATH/Controllers/Home.php(276): App\Models\User_model->request_password_reset()
+ 4 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Home->request_password_reset()
+ 5 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 6 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 7 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 9 FCPATH/index.php(69): CodeIgniter\Boot::bootWeb()
+CRITICAL - 2026-11-07 03:50:30 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Unknown column 'password_reset_token' in 'SET'
+in SYSTEMPATH/Database/MySQLi/Connection.php on line 332.
+ 1 SYSTEMPATH/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute()
+ 2 SYSTEMPATH/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery()
+ 3 SYSTEMPATH/Database/BaseBuilder.php(2521): CodeIgniter\Database\BaseConnection->query()
+ 4 APPPATH/Models/User_model.php(180): CodeIgniter\Database\BaseBuilder->update()
+ 5 APPPATH/Controllers/Home.php(276): App\Models\User_model->request_password_reset()
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Home->request_password_reset()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 9 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+11 FCPATH/index.php(69): CodeIgniter\Boot::bootWeb()
+CRITICAL - 2026-11-07 03:50:30 --> [Caused by] mysqli_sql_exception: Unknown column 'password_reset_token' in 'SET'
+in SYSTEMPATH/Database/MySQLi/Connection.php on line 327.
+ 1 SYSTEMPATH/Database/MySQLi/Connection.php(327): mysqli->query()
+ 2 SYSTEMPATH/Database/BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute()
+ 3 SYSTEMPATH/Database/BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery()
+ 4 SYSTEMPATH/Database/BaseBuilder.php(2521): CodeIgniter\Database\BaseConnection->query()
+ 5 APPPATH/Models/User_model.php(180): CodeIgniter\Database\BaseBuilder->update()
+ 6 APPPATH/Controllers/Home.php(276): App\Models\User_model->request_password_reset()
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Home->request_password_reset()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+10 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+12 FCPATH/index.php(69): CodeIgniter\Boot::bootWeb()

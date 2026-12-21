@@ -1,6 +1,6 @@
 <div class="modal fade" id="editUser<?php echo $user['id']; ?>" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-lg">
-  <form action="<?php echo base_url() . '/index.php/admin-load-admin/'. $user['id']; ?>" method="post">
+  <form action="<?php echo base_url() . 'index.php/load-admin/'. $user['id']; ?>" method="post">
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="exampleModalLabel">Edit User</h5>
@@ -88,10 +88,8 @@
               <option selected value="<?php echo $user['id_user_type']; ?>"><?php echo $usr_types[$user['id_user_type']]; ?></option>
               <?php
                 //unset($usr_types[$user['id_user_type']]);
-                foreach ($usr_types as $key => $type) { 
-                  if($type == "Staff Member" || $type == "MDARC Member" || $type == "Admin") {?>                
+                foreach ($usr_types as $key => $type) { ?>
                   <option value="<?php echo $key; ?>"><?php echo $type; ?></option>
-                  <?php } ?>
                 <?php }?>
             </select>
           </div>

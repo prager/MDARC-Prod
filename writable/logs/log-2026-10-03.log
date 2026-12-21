@@ -1,0 +1,11 @@
+CRITICAL - 2026-10-03 00:56:31 --> ErrorException: Trying to access array offset on null
+[Method: GET, Route: admin]
+in APPPATH/Controllers/Admin.php on line 82.
+ 1 APPPATH/Controllers/Admin.php(82): CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 APPPATH/Controllers/Admin.php(12): App\Controllers\Admin->check_admin()
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Admin->index()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+ 6 SYSTEMPATH/Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter()
+ 8 FCPATH/index.php(69): CodeIgniter\Boot::bootWeb()

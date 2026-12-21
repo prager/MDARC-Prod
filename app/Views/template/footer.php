@@ -1,5 +1,5 @@
 <!-- Footer -->
-       <footer class="p-5 bg-dark text-white text-center position-relative">
+<footer class="p-5 bg-dark text-white text-center position-relative">
            <div class="container">
                <p class="lead">Copyright &copy; <a href="http://mdarc.org" class="text-decoration-none" target="_blank"><span class="link-warning">1947 - <script type="text/javascript">
         var today = new Date();
@@ -10,15 +10,6 @@
                </a>
            </div>
        </footer>
-
-       <!-- Modals -->
-       <?php include 'modal-login.php'; ?>
-       <?php include 'modal-tech.php'; ?>
-       <?php include 'modal-reset-pass.php'; ?>
-       <?php include 'mod-confim-mem.php'; ?>
-       <?php include 'mod-renew.php'; ?>
-       <?php include 'mod-donate.php'; ?>
-
        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
        <script>
               // Initialize and add the map

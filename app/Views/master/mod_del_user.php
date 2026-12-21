@@ -14,7 +14,7 @@
         </div>
       </div>
       <div class="modal-footer">
-        <a href="<?php echo base_url() . '/index.php/delete-user/'. $user['id']; ?>" class="btn btn-danger"><i class="bi bi-trash"></i> Delete User </a>
+        <a href="<?php echo base_url() . 'index.php/delete-user/'. $user['id']; ?>" class="btn btn-danger"><i class="bi bi-trash"></i> Delete User </a>
       </div>
     </div>
   </form>

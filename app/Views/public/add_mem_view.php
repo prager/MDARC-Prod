@@ -1,6 +1,6 @@
 <section id="learn" class="p-5">
   <div class="container">
-    <!-- updated post -->
+    <!-- updated post 1-->
     
     <div class="row mt-3">
         <div class="col-lg-8 mt-3 offset-lg-1">
@@ -64,7 +64,7 @@
         <small>Entries marked with <span style="color: red;">*</span> are required</small>
       </div>
     </div>
-    <form class="needs-validation" action="<?php echo base_url() . '/index.php/process-pub-mem'; ?>" method="post">
+    <form class="needs-validation" action="<?php echo base_url() . 'index.php/process-pub-mem'; ?>" method="post">
     <div class="row mt-3">
       <div class="col-lg-3 offset-lg-1">
           <label for="fname">First Name <span style="color: red;">*</span></label>
