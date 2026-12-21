@@ -271,4 +271,37 @@ class Master_model extends Model {
     return implode("\n", $lines) . "\n";
   }
 
+  /**
+  * Creates a SQL dump, saves it under docs/backup, and returns the dump.
+  * @return array{sql: string, filename: string}
+  */
+  public function create_database_backup() {
+    $sql = $this->get_database_backup_sql();
+    $filename = 'mdarc-backup-' . date('Ymd-His') . '.sql';
+
+    $backupDir = rtrim(APPPATH, '/\\') . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . 'docs' . DIRECTORY_SEPARATOR . 'backup';
+    if(!is_dir($backupDir) && !mkdir($backupDir, 0750, true) && !is_dir($backupDir)) {
+      throw new \RuntimeException('Unable to create the server backup directory.');
+    }
+
+    $htaccess = $backupDir . DIRECTORY_SEPARATOR . '.htaccess';
+    if(!is_file($htaccess)) {
+      @file_put_contents($htaccess, "Require all denied\n");
+    }
+
+    $backupPath = $backupDir . DIRECTORY_SEPARATOR . $filename;
+    if(is_file($backupPath)) {
+      $filename = 'mdarc-backup-' . date('Ymd-His') . '-' . bin2hex(random_bytes(3)) . '.sql';
+      $backupPath = $backupDir . DIRECTORY_SEPARATOR . $filename;
+    }
+
+    $written = file_put_contents($backupPath, $sql, LOCK_EX);
+    if($written === false || $written !== strlen($sql)) {
+      throw new \RuntimeException('Unable to save the database backup on the server.');
+    }
+    @chmod($backupPath, 0640);
+
+    return array('sql' => $sql, 'filename' => $filename);
+  }
+
 }

@@ -1029,14 +1029,13 @@ class Master extends BaseController
 		if($this->check_master()) {
 			@set_time_limit(300);
 			try {
-				$sql = $this->master_mod->get_database_backup_sql();
-				$filename = 'mdarc-backup-' . date('Ymd-His') . '.sql';
+				$backup = $this->master_mod->create_database_backup();
 				return $this->response
 					->setStatusCode(200)
 					->setHeader('Content-Type', 'application/sql; charset=UTF-8')
-					->setHeader('Content-Disposition', 'attachment; filename="' . $filename . '"')
+					->setHeader('Content-Disposition', 'attachment; filename="' . $backup['filename'] . '"')
 					->setHeader('Cache-Control', 'no-store')
-					->setBody($sql);
+					->setBody($backup['sql']);
 			}
 			catch(\Throwable $e) {
 				log_message('error', 'Database backup failed: ' . $e->getMessage());

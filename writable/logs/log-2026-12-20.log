@@ -60,3 +60,71 @@ CRITICAL - 2026-12-20 18:06:52 --> Creation of dynamic property App\Controllers\
 #4 /home/honza/github/MDARC-Prod/public/index.php(37): CodeIgniter\CodeIgniter->run()
 #5 /home/honza/github/MDARC-Prod/system/Commands/Server/rewrite.php(43): require_once('...')
 #6 {main}
+CRITICAL - 2026-12-20 19:17:31 --> Call to a member function get() on null
+#0 /home/honza/github/MDARC-Prod/system/CodeIgniter.php(705): require()
+#1 /home/honza/github/MDARC-Prod/system/CodeIgniter.php(359): CodeIgniter\CodeIgniter->tryToRouteIt()
+#2 /home/honza/github/MDARC-Prod/system/CodeIgniter.php(318): CodeIgniter\CodeIgniter->handleRequest()
+#3 /home/honza/github/MDARC-Prod/system/CLI/Console.php(48): CodeIgniter\CodeIgniter->run()
+#4 /home/honza/github/MDARC-Prod/spark(63): CodeIgniter\CLI\Console->run()
+#5 {main}
+CRITICAL - 2026-12-20 19:17:31 --> Uncaught ErrorException: fwrite(): Write of 38 bytes failed with errno=32 Broken pipe in /home/honza/github/MDARC-Prod/system/CLI/CLI.php:993
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler()
+#1 /home/honza/github/MDARC-Prod/system/CLI/CLI.php(993): fwrite()
+#2 /home/honza/github/MDARC-Prod/system/CLI/CLI.php(364): CodeIgniter\CLI\CLI::fwrite()
+#3 /home/honza/github/MDARC-Prod/app/Views/errors/cli/error_exception.php(30): CodeIgniter\CLI\CLI::write()
+#4 /home/honza/github/MDARC-Prod/system/Debug/Exceptions.php(229): include('...')
+#5 /home/honza/github/MDARC-Prod/system/Debug/Exceptions.php(232): CodeIgniter\Debug\Exceptions->CodeIgniter\Debug\{closure}()
+#6 /home/honza/github/MDARC-Prod/system/Debug/Exceptions.php(116): CodeIgniter\Debug\Exceptions->render()
+#7 [internal function]: CodeIgniter\Debug\Exceptions->exceptionHandler()
+#8 {main}
+  thrown
+#0 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+#1 {main}
+CRITICAL - 2026-12-20 19:17:34 --> Call to a member function get() on null
+#0 /home/honza/github/MDARC-Prod/system/CodeIgniter.php(705): require()
+#1 /home/honza/github/MDARC-Prod/system/CodeIgniter.php(359): CodeIgniter\CodeIgniter->tryToRouteIt()
+#2 /home/honza/github/MDARC-Prod/system/CodeIgniter.php(318): CodeIgniter\CodeIgniter->handleRequest()
+#3 /home/honza/github/MDARC-Prod/system/CLI/Console.php(48): CodeIgniter\CodeIgniter->run()
+#4 /home/honza/github/MDARC-Prod/spark(63): CodeIgniter\CLI\Console->run()
+#5 {main}
+CRITICAL - 2026-12-20 19:17:46 --> Call to a member function get() on null
+#0 /home/honza/github/MDARC-Prod/system/CodeIgniter.php(705): require()
+#1 /home/honza/github/MDARC-Prod/system/CodeIgniter.php(359): CodeIgniter\CodeIgniter->tryToRouteIt()
+#2 /home/honza/github/MDARC-Prod/system/CodeIgniter.php(318): CodeIgniter\CodeIgniter->handleRequest()
+#3 /home/honza/github/MDARC-Prod/public/index.php(37): CodeIgniter\CodeIgniter->run()
+#4 {main}
+CRITICAL - 2026-12-20 19:17:46 --> Call to a member function get() on null
+#0 /home/honza/github/MDARC-Prod/system/CodeIgniter.php(705): require()
+#1 /home/honza/github/MDARC-Prod/system/CodeIgniter.php(359): CodeIgniter\CodeIgniter->tryToRouteIt()
+#2 /home/honza/github/MDARC-Prod/system/CodeIgniter.php(318): CodeIgniter\CodeIgniter->handleRequest()
+#3 /home/honza/github/MDARC-Prod/public/index.php(37): CodeIgniter\CodeIgniter->run()
+#4 {main}
+CRITICAL - 2026-12-20 19:17:46 --> Call to a member function get() on null
+#0 /home/honza/github/MDARC-Prod/system/CodeIgniter.php(705): require()
+#1 /home/honza/github/MDARC-Prod/system/CodeIgniter.php(359): CodeIgniter\CodeIgniter->tryToRouteIt()
+#2 /home/honza/github/MDARC-Prod/system/CodeIgniter.php(318): CodeIgniter\CodeIgniter->handleRequest()
+#3 /home/honza/github/MDARC-Prod/public/index.php(37): CodeIgniter\CodeIgniter->run()
+#4 {main}
+CRITICAL - 2026-12-20 19:17:46 --> Call to a member function get() on null
+#0 /home/honza/github/MDARC-Prod/system/CodeIgniter.php(705): require()
+#1 /home/honza/github/MDARC-Prod/system/CodeIgniter.php(359): CodeIgniter\CodeIgniter->tryToRouteIt()
+#2 /home/honza/github/MDARC-Prod/system/CodeIgniter.php(318): CodeIgniter\CodeIgniter->handleRequest()
+#3 /home/honza/github/MDARC-Prod/public/index.php(37): CodeIgniter\CodeIgniter->run()
+#4 {main}
+CRITICAL - 2026-12-20 19:17:46 --> Call to a member function get() on null
+#0 /home/honza/github/MDARC-Prod/system/CodeIgniter.php(705): require()
+#1 /home/honza/github/MDARC-Prod/system/CodeIgniter.php(359): CodeIgniter\CodeIgniter->tryToRouteIt()
+#2 /home/honza/github/MDARC-Prod/system/CodeIgniter.php(318): CodeIgniter\CodeIgniter->handleRequest()
+#3 /home/honza/github/MDARC-Prod/public/index.php(37): CodeIgniter\CodeIgniter->run()
+#4 {main}
+CRITICAL - 2026-12-20 19:19:07 --> session_start(): Session cannot be started after headers have already been sent
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler()
+#1 /tmp/mdarc-admin-backup-test.php(44): session_start()
+#2 /tmp/mdarc-admin-backup-test.php(88): start_session_user()
+#3 {main}
+CRITICAL - 2026-12-20 19:19:13 --> Creation of dynamic property App\Controllers\Admin::$login_mod is deprecated
+#0 /home/honza/github/MDARC-Prod/app/Controllers/BaseController.php(50): CodeIgniter\Debug\Exceptions->errorHandler()
+#1 /tmp/mdarc-admin-backup-test.php(62): App\Controllers\BaseController->initController()
+#2 /tmp/mdarc-admin-backup-test.php(90): run_controller()
+#3 {main}

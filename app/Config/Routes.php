@@ -56,6 +56,7 @@ $routes->get('ci-ver', 'Home::index');
 $routes->get('logout', 'Login::logout');
 $routes->get('master', 'Master::index');
 $routes->get('db-backup', 'Master::db_backup');
+$routes->get('admin-db-backup', 'Admin::db_backup');
 $routes->get('admin', 'Admin::index');
 $routes->get('staff', 'Staff::index');
 $routes->get('staff-members', 'Staff::show_members');

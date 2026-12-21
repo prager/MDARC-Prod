@@ -736,4 +736,24 @@ class Admin extends BaseController {
 		echo view('status/status_view', $data);
 		echo view('template/footer');
 	}
+
+	public function db_backup() {
+		if($this->check_admin()) {
+			@set_time_limit(300);
+			try {
+				$backup = $this->master_mod->create_database_backup();
+				return $this->response
+					->setStatusCode(200)
+					->setHeader('Content-Type', 'application/sql; charset=UTF-8')
+					->setHeader('Content-Disposition', 'attachment; filename="' . $backup['filename'] . '"')
+					->setHeader('Cache-Control', 'no-store')
+					->setBody($backup['sql']);
+			}
+			catch(\Throwable $e) {
+				log_message('error', 'Database backup failed: ' . $e->getMessage());
+				return $this->response->setStatusCode(500)->setBody('Database backup failed.');
+			}
+		}
+		return $this->response->setStatusCode(403)->setBody('Authorization Error');
+	}
 }
