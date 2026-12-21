@@ -1,3 +1,4 @@
+<?php $form = $form ?? []; $msg = $msg ?? ''; ?>
 <section id="learn" class="p-5">
   <div class="container">
     <!-- updated post 1-->
@@ -59,6 +60,13 @@
       </div>
 
     </div>
+    <?php if (! empty($msg)): ?>
+    <div class="row mt-3">
+      <div class="col-lg-10 offset-lg-1">
+        <div class="alert alert-danger"><?= $msg ?></div>
+      </div>
+    </div>
+    <?php endif; ?>
     <div class="row mt-3">
       <div class="col-lg-10 offset-lg-1">
         <small>Entries marked with <span style="color: red;">*</span> are required</small>
@@ -68,18 +76,18 @@
     <div class="row mt-3">
       <div class="col-lg-3 offset-lg-1">
           <label for="fname">First Name <span style="color: red;">*</span></label>
-          <input type="text" class="form-control" id="fname" name="fname" placeholder="First Name" required>
+          <input type="text" class="form-control" id="fname" name="fname" placeholder="First Name" maxlength="24" value="<?= esc($form['fname'] ?? '') ?>" required>
           <div class="invalid-feedback">
             Please, enter First Name
           </div>
       </div>
       <div class="col-lg-3">
           <label for="lname">Last Name <span style="color: red;">*</span></label>
-          <input type="text" class="form-control" id="lname" name="lname" placeholder="Last Name" required>
+          <input type="text" class="form-control" id="lname" name="lname" placeholder="Last Name" maxlength="17" value="<?= esc($form['lname'] ?? '') ?>" required>
       </div>
       <div class="col-lg-3">
           <label for="callsign">Callsign (Enter SWL if no Callsign) <span style="color: red;">*</span></label>
-          <input type="text" class="form-control" id="callsign" name="callsign" placeholder="Callsign" required>
+          <input type="text" class="form-control" id="callsign" name="callsign" placeholder="Callsign" maxlength="8" value="<?= esc($form['callsign'] ?? '') ?>" required>
       </div>
     </div>
     <div class="row mt-3">
@@ -88,12 +96,9 @@
         <select class="form-select" name="sel_lic">
           <?php
             foreach($lic as $license) {
-              if($license == 'Technician') { ?>
-                <option value="<?php echo $license; ?>" selected><?php echo $license; ?></option>
-          <?php    }
-              else { ?>
-                <option value="<?php echo $license; ?>"><?php echo $license; ?></option>
-          <?php }
+              $selected = (($form['sel_lic'] ?? 'Technician') === $license) ? ' selected' : ''; ?>
+                <option value="<?php echo esc($license); ?>"<?= $selected ?>><?php echo esc($license); ?></option>
+          <?php
             }
           ?>
         </select>
@@ -103,11 +108,9 @@
         <select class="form-select" name="mem_types">
           <?php
             foreach($mem_types as $type) {
-              if($type['id'] == 1) {?>
-                <option value="<?php echo $type['id']; ?>" selected><?php echo $type['description']; ?></option>
-              <?php }
-              elseif($type['id'] == 5) { ?>
-                <option value="<?php echo $type['id']; ?>"><?php echo $type['description']; ?></option>
+              if($type['id'] == 1 || $type['id'] == 5) {
+                $selected = ((int) ($form['mem_types'] ?? 1) === (int) $type['id']) ? ' selected' : ''; ?>
+                <option value="<?php echo (int) $type['id']; ?>"<?= $selected ?>><?php echo esc($type['description']); ?></option>
           <?php  }
             }
           ?>
@@ -117,28 +120,28 @@
     <div class="row mt-3">
       <div class="col-lg-3 offset-lg-1">
         <label for="w_phone">Cell Phone</label>
-        <input type="text" class="form-control" id="w_phone" name="w_phone" placeholder="Cell Phone">
+        <input type="text" class="form-control" id="w_phone" name="w_phone" placeholder="Cell Phone" value="<?= esc($form['w_phone'] ?? '') ?>">
       </div>
       <div class="col-lg-3">
         <label for="h_phone">Home Phone</label>
-        <input type="text" class="form-control" id="h_phone" name="h_phone" placeholder="Home Phone">
+        <input type="text" class="form-control" id="h_phone" name="h_phone" placeholder="Home Phone" value="<?= esc($form['h_phone'] ?? '') ?>">
       </div>
       <div class="col-lg-3">
         <label for="email">Email <span style="color: red;">*</span></label>
-        <input type="email" class="form-control" id="email" name="email" placeholder="Email" required>
+        <input type="email" class="form-control" id="email" name="email" placeholder="Email" maxlength="75" value="<?= esc($form['email'] ?? '') ?>" required>
       </div>
     </div>
     <div class="row mt-3">
       <div class="col-lg-3 offset-lg-1">
         <div class="form-check">
           <label class="form-check-label" for="arrl"> ARRL Member </label>
-          <input class="form-check-input" type="checkbox" name="arrl" />
+          <input class="form-check-input" type="checkbox" name="arrl" <?= isset($form['arrl']) ? 'checked' : '' ?> />
         </div>
       </div>
       <div class="col-lg-3">
         <div class="form-check">
           <label class="form-check-label" for="mem_card" data-bs-toggle="tooltip" title="Send SASE to: Membership Chair P.O. Box 23222 Pleasant Hill, CA 94523"> Issue Member Card </label>
-          <input class="form-check-input" type="checkbox" name="mem_card" data-bs-toggle="tooltip" title="Send SASE to: Membership Chair P.O. Box 23222 Pleasant Hill, CA 94523" /><br />
+          <input class="form-check-input" type="checkbox" name="mem_card" <?= isset($form['mem_card']) ? 'checked' : '' ?> data-bs-toggle="tooltip" title="Send SASE to: Membership Chair P.O. Box 23222 Pleasant Hill, CA 94523" /><br />
           <small><em data-bs-toggle="tooltip" title="Membership Chair P.O. Box 23222 Pleasant Hill, CA 94523">Send SASE to: (hover mouse)</em></small>
         </div>
       </div>
@@ -146,40 +149,34 @@
     <div class="row mt-3">
       <div class="col-lg-6 offset-lg-1">
         <label for="address">Street Address <span style="color: red;">*</span></label>
-        <input type="text" class="form-control" name="address" required>
+        <input type="text" class="form-control" name="address" maxlength="28" value="<?= esc($form['address'] ?? '') ?>" required>
       </div>
     </div>
     <div class="row mt-3">
       <div class="col-lg-3 offset-lg-1">
         <label for="city">City <span style="color: red;">*</span></label>
-        <input type="text" class="form-control" id="city" name="city" placeholder="City" required>
+        <input type="text" class="form-control" id="city" name="city" placeholder="City" maxlength="15" value="<?= esc($form['city'] ?? '') ?>" required>
       </div>
       <div class="col-lg-3">
         <label for="callsign">State</label>
         <select class="form-select" name="state" aria-label="Default select example">
           <?php
-            foreach($states as $state) {
-              if($state == 'California') {?>
-              <option selected value="<?php echo key($states); ?>"><?php echo $state; ?></option>
-            <?php }
-              else { ?>
-              <option value="<?php echo key($states); ?>"><?php echo $state; ?></option>
-            <?php
-                }
-            next($states);
-              }?>
+            foreach($states as $code => $state) {
+              $selected = (($form['state'] ?? 'CA') === $code) ? ' selected' : ''; ?>
+              <option value="<?= esc($code) ?>"<?= $selected ?>><?= esc($state) ?></option>
+            <?php } ?>
         </select>
       </div>
       <div class="col-lg-3">
         <label for="zip">Zip</label>
-        <input type="text" class="form-control" id="zip" name="zip" placeholder="Zip" required>
+        <input type="text" class="form-control" id="zip" name="zip" placeholder="Zip" maxlength="10" value="<?= esc($form['zip'] ?? '') ?>" required>
       </div>
     </div>
     <div class="row mt-3">
       <div class="col-lg-3 offset-lg-1">
         <div class="form-check">
           <label class="form-check-label" for="carrier"> Carrier Copy ($18.00) </label>
-          <input class="form-check-input" type="checkbox" id="carrier" name="carrier" value="add_carrier" />
+          <input class="form-check-input" type="checkbox" id="carrier" name="carrier" value="add_carrier" <?= (($form['carrier'] ?? '') === 'add_carrier') ? 'checked' : '' ?> />
           <input type="hidden" name="mdarc-mem" value="new_mem">
         </div>
       </div>
@@ -189,19 +186,19 @@
           <hr>
           <h5>How did you hear about MDARC?</h5>
           <div class="form-check">
-            <input class="form-check-input" type="radio" name="howHeard" id="arrlWeb" value="arrlWeb">
+            <input class="form-check-input" type="radio" name="howHeard" id="arrlWeb" value="arrlWeb" <?= (($form['howHeard'] ?? '') === 'arrlWeb') ? 'checked' : '' ?>>
             <label class="form-check-label" for="arrlWeb">On ARRL website</label>
           </div>
           <div class="form-check">
-            <input class="form-check-input" type="radio" name="howHeard" id="mdarcTest" value="mdarcTest">
+            <input class="form-check-input" type="radio" name="howHeard" id="mdarcTest" value="mdarcTest" <?= (($form['howHeard'] ?? '') === 'mdarcTest') ? 'checked' : '' ?>>
             <label class="form-check-label" for="mdarcTest">During MDARC's license testing</label>
           </div>
           <div class="form-check">
-            <input class="form-check-input" type="radio" name="howHeard" id="otherTest" value="otherTest" value="otherTest">
+            <input class="form-check-input" type="radio" name="howHeard" id="otherTest" value="otherTest" <?= (($form['howHeard'] ?? '') === 'otherTest') ? 'checked' : '' ?>>
             <label class="form-check-label" for="otherTest">During other club's license testing</label>
           </div>
           <div class="form-check">
-            <input class="form-check-input" type="radio" name="howHeard" id="otherReasons" value="otherReason" checked>
+            <input class="form-check-input" type="radio" name="howHeard" id="otherReasons" value="otherReason" <?= (($form['howHeard'] ?? 'otherReason') === 'otherReason') ? 'checked' : '' ?>>
             <label class="form-check-label" for="otherReasons">If not above, then how did you lear about MDARC? Please, describe below:</label>
           </div>
       </div>      
@@ -210,7 +207,7 @@
       <div class="col-lg-8 offset-lg-1">
         <div class="mb-3">
           <label for="exampleFormControlTextarea1" class="form-label">How did you hear about MDARC other than above?</label>
-          <textarea class="form-control" name="txtOtherReason" id="txtOtherReason" rows="7"></textarea>
+          <textarea class="form-control" name="txtOtherReason" id="txtOtherReason" rows="7"><?= esc($form['txtOtherReason'] ?? '') ?></textarea>
         </div>
       </div>
     </div>
@@ -227,7 +224,7 @@
       </div> -->
       <div class="col-lg-4 offset-lg-1">
         <label for="mdarc_donation">MDARC</label>
-        <input type="text" class="form-control" name="mdarc_donation" value="$0.00">
+        <input type="text" class="form-control" name="mdarc_donation" value="<?= esc($form['mdarc_donation'] ?? '$0.00') ?>">
       </div>
     </div>
     <div class="row mt-5">
@@ -243,7 +240,7 @@
       </div>
       <div class="col-lg-4">
         <div class="form-check">
-          <input class="form-check-input" type="checkbox" value="add_fam" id="add_fam">
+          <input class="form-check-input" type="checkbox" name="add_fam" value="add_fam" id="add_fam" <?= (($form['add_fam'] ?? '') === 'add_fam') ? 'checked' : '' ?>>
           <label class="form-check-label" for="add_fam"> Add Family Member </label>
         </div>
       </div>

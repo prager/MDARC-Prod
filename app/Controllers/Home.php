@@ -4,6 +4,9 @@
 
 namespace App\Controllers;
 
+use App\Libraries\JoinQuote;
+use App\Libraries\MailService;
+use App\Models\Join_model;
 use CodeIgniter\HTTP\RedirectResponse;
 
 class Home extends BaseController
@@ -55,13 +58,270 @@ class Home extends BaseController
         echo view('template/footer');
     }
 
-    public function process_pub_mem(): void {
-        $data['msg'] = 'Feature Not Ready Yet';
-        $data['title'] = 'Not Ready';
+    public function process_pub_mem(): RedirectResponse|string
+    {
+        if (! $this->joinAllowed()) {
+            return redirect()->to(base_url('public'));
+        }
 
-        echo view('template/header');
-        echo view('status/status_view', $data);
+        $month = (int) date('n');
+        $year = (int) date('Y');
+        $post = $this->request->getPost() ?? [];
+        $application = JoinQuote::application($post, array_values($this->data_mod->get_lic()), $month, $year);
+
+        if (! $application['ok']) {
+            echo view('template/header_light');
+            echo view('public/add_mem_view', [
+                'states' => $this->data_mod->get_states_array(),
+                'lic' => $this->data_mod->get_lic(),
+                'mem_types' => $this->master_mod->get_member_types(),
+                'form' => $post,
+                'msg' => implode('<br>', array_map('esc', $application['errors'])),
+            ]);
+            echo view('template/footer');
+
+            return '';
+        }
+
+        $saved = model(Join_model::class)->savePending($application['member']);
+        if (! $saved['ok']) {
+            echo view('template/header_light');
+            echo view('status/status_view', [
+                'title' => 'Membership not saved',
+                'msg' => esc($saved['error']),
+            ]);
+            echo view('template/footer');
+
+            return '';
+        }
+
+        $session = session();
+        $session->set([
+            'join_member_id' => $saved['id'],
+            'join_member_name' => $application['member']['fname'] . ' ' . $application['member']['lname'],
+            'join_email' => $application['member']['email'],
+            'join_quote' => $application['quote'],
+            'join_payment_intent' => null,
+            'join_client_secret' => null,
+        ]);
+
+        return redirect()->to(site_url('join-pay'));
+    }
+
+    public function join_pay(): void
+    {
+        if (! $this->joinAllowed()) {
+            header('Location: ' . base_url('public'));
+            exit;
+        }
+
+        $session = session();
+        $quote = $session->get('join_quote');
+        $memberId = (int) $session->get('join_member_id');
+        if (! is_array($quote) || $memberId < 1) {
+            echo view('template/header_light');
+            echo view('status/status_view', [
+                'title' => 'Start your application',
+                'msg' => 'Submit the Join MDARC form before paying.',
+            ]);
+            echo view('template/footer');
+
+            return;
+        }
+
+        $secret = trim((string) env('STRIPE_SECRET_KEY'));
+        $publishable = trim((string) env('STRIPE_PUBLISHABLE_KEY'));
+        $clientSecret = (string) $session->get('join_client_secret');
+        $stripeReady = $secret !== '' && $publishable !== '';
+        $stripeError = '';
+
+        if ($stripeReady && $clientSecret === '') {
+            try {
+                require_once APPPATH . 'ThirdParty/stripe-php/init.php';
+                $intent = \Stripe\PaymentIntent::create([
+                    'amount' => (int) $quote['total_cents'],
+                    'currency' => 'usd',
+                    'automatic_payment_methods' => ['enabled' => true],
+                    'receipt_email' => (string) $session->get('join_email'),
+                    'description' => 'MDARC new membership #' . $memberId,
+                    'metadata' => [
+                        'member_id' => (string) $memberId,
+                        'for_year' => (string) $quote['for_year'],
+                        'purpose' => 'join',
+                    ],
+                ], ['api_key' => $secret]);
+                $clientSecret = (string) $intent->client_secret;
+                $session->set('join_payment_intent', (string) $intent->id);
+                $session->set('join_client_secret', $clientSecret);
+            } catch (\Throwable $e) {
+                $stripeReady = false;
+                $stripeError = 'Stripe could not start the payment. The membership record is saved; try again or contact the membership chair.';
+                log_message('error', 'Join payment intent failed: {message}', ['message' => $e->getMessage()]);
+            }
+        }
+
+        echo view('template/header_light');
+        if ($stripeError !== '') {
+            echo '<div class="container pt-4"><div class="alert alert-danger">' . esc($stripeError) . '</div></div>';
+        }
+        echo view('public/join_pay_view', [
+            'member_name' => (string) $session->get('join_member_name'),
+            'email' => (string) $session->get('join_email'),
+            'for_year' => (int) $quote['for_year'],
+            'items' => $quote['items'],
+            'total_cents' => (int) $quote['total_cents'],
+            'stripe_ready' => $stripeReady && $clientSecret !== '',
+            'publishable_key' => $publishable,
+            'client_secret' => $clientSecret,
+            'return_url' => site_url('join-complete'),
+            'confirm_url' => site_url('join-payment/confirm'),
+        ]);
         echo view('template/footer');
+    }
+
+    public function confirm_join_payment()
+    {
+        if (! $this->joinAllowed()) {
+            return $this->response->setStatusCode(403)->setJSON(['ok' => false, 'message' => 'Join is not available.']);
+        }
+
+        $payload = $this->request->getJSON(true);
+        $paymentIntentId = is_array($payload) ? (string) ($payload['payment_intent'] ?? '') : '';
+        $result = $this->finalizeJoinPayment($paymentIntentId);
+        if ($result['ok']) {
+            return $this->response->setJSON(['ok' => true, 'redirect' => site_url('join-complete')]);
+        }
+
+        return $this->response->setStatusCode(400)->setJSON(['ok' => false, 'message' => $result['message']]);
+    }
+
+    public function join_complete(): void
+    {
+        if (! $this->joinAllowed()) {
+            header('Location: ' . base_url('public'));
+            exit;
+        }
+
+        $paymentIntentId = (string) $this->request->getGet('payment_intent');
+        if ($paymentIntentId !== '' && $this->request->getGet('redirect_status') === 'succeeded') {
+            $this->finalizeJoinPayment($paymentIntentId);
+        }
+
+        $session = session();
+        $paid = $session->get('join_paid') === true;
+        $quote = $session->get('join_quote');
+        $breakout = ($paid && is_array($quote))
+            ? JoinQuote::paymentBreakout(is_array($quote['items'] ?? null) ? $quote['items'] : [])
+            : null;
+        echo view('template/header_light');
+        echo view('status/status_view', [
+            'title' => $paid ? 'Welcome to MDARC' : 'Payment not completed',
+            'msg' => $paid
+                ? 'Your membership is saved and the payment was recorded. A receipt will come from Stripe.'
+                : 'The payment was not recorded. You can return to the payment page from your browser, or contact the membership chair.',
+        ]);
+        if (is_array($breakout)) {
+            echo view('public/join_receipt_modal', [
+                'breakout' => $breakout,
+                'send_url' => site_url('join-welcome-email'),
+            ]);
+        }
+        echo view('template/footer');
+    }
+
+    public function send_join_welcome()
+    {
+        if (! $this->joinAllowed()) {
+            return $this->response->setStatusCode(403)->setJSON(['ok' => false, 'message' => 'Join is not available.']);
+        }
+
+        $session = session();
+        $email = (string) $session->get('join_email');
+        $quote = $session->get('join_quote');
+        if ($session->get('join_paid') !== true || ! is_array($quote) || ! filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            return $this->response->setStatusCode(400)->setJSON([
+                'ok' => false,
+                'message' => 'The welcome email is available after the membership payment is saved.',
+            ]);
+        }
+
+        $breakout = JoinQuote::paymentBreakout(is_array($quote['items'] ?? null) ? $quote['items'] : []);
+        $result = (new MailService())->sendMail(
+            $email,
+            'Welcome to MDARC',
+            JoinQuote::welcomeHtml((string) $session->get('join_member_name'), $breakout)
+        );
+        if (! ($result['success'] ?? false)) {
+            log_message('error', 'Join welcome email failed: {message}', ['message' => (string) ($result['message'] ?? '')]);
+
+            return $this->response->setStatusCode(502)->setJSON([
+                'ok' => false,
+                'message' => 'The welcome email could not be sent. Try again, or contact the membership chair.',
+            ]);
+        }
+
+        return $this->response->setJSON(['ok' => true, 'message' => 'Welcome email sent to ' . $email]);
+    }
+
+    /**
+     * @return array{ok: bool, message: string}
+     */
+    private function finalizeJoinPayment(string $paymentIntentId): array
+    {
+        $session = session();
+        $expectedId = (string) $session->get('join_payment_intent');
+        $quote = $session->get('join_quote');
+        $memberId = (int) $session->get('join_member_id');
+        if ($paymentIntentId === '' || $paymentIntentId !== $expectedId || ! is_array($quote) || $memberId < 1) {
+            return ['ok' => false, 'message' => 'This payment does not match the membership application in this browser.'];
+        }
+        if ($session->get('join_paid') === true) {
+            return ['ok' => true, 'message' => ''];
+        }
+
+        try {
+            require_once APPPATH . 'ThirdParty/stripe-php/init.php';
+            $intent = \Stripe\PaymentIntent::retrieve([
+                'id' => $paymentIntentId,
+                'expand' => ['latest_charge.balance_transaction'],
+            ], ['api_key' => trim((string) env('STRIPE_SECRET_KEY'))]);
+        } catch (\Throwable $e) {
+            log_message('error', 'Join payment verify failed: {message}', ['message' => $e->getMessage()]);
+
+            return ['ok' => false, 'message' => 'Stripe could not be reached to verify the payment.'];
+        }
+
+        $metadataMember = (string) ($intent->metadata->member_id ?? '');
+        $paidCents = (int) $intent->amount_received;
+        if ($intent->status !== 'succeeded' || $metadataMember !== (string) $memberId || $paidCents !== (int) $quote['total_cents']) {
+            return ['ok' => false, 'message' => 'Stripe has not confirmed this payment for the quoted membership amount.'];
+        }
+
+        $fee = 0.0;
+        $balance = $intent->latest_charge->balance_transaction ?? null;
+        if (is_object($balance) && isset($balance->fee)) {
+            $fee = ((int) $balance->fee) / 100;
+        }
+
+        $recorded = model(Join_model::class)->recordPayment(
+            $memberId,
+            $paymentIntentId,
+            $quote['items'],
+            (int) $quote['for_year'],
+            $fee
+        );
+        if (! $recorded) {
+            return ['ok' => false, 'message' => 'Payment succeeded, but it could not be written to the membership ledger.'];
+        }
+
+        $session->set('join_paid', true);
+
+        return ['ok' => true, 'message' => ''];
+    }
+
+    private function joinAllowed(): bool
+    {
+        return \App\Libraries\BrowserMode::current() === 'development';
     }
 
     public function faqs() {
