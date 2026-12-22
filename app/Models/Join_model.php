@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Libraries\JoinQuote;
 use CodeIgniter\Model;
 
 class Join_model extends Model
@@ -66,6 +67,103 @@ class Join_model extends Model
     }
 
     /**
+     * Save a family member at the primary member's address.
+     *
+     * @param array<string, mixed> $member
+     * @return array{ok: bool, error: string}
+     */
+    public function saveFamily(int $parentId, array $member): array
+    {
+        $db = \Config\Database::connect();
+        $members = $db->table('tMembers');
+        $parent = $members->where('id_members', $parentId)->get()->getRowArray();
+        if (! is_array($parent)) {
+            $db->close();
+
+            return ['ok' => false, 'error' => 'Submit the primary membership before adding a family member.'];
+        }
+
+        $callsign = (string) $member['callsign'];
+        $email = (string) $member['email'];
+        $typeId = (int) $member['id_mem_types'];
+        if ($typeId === JoinQuote::TYPE_SPOUSE) {
+            $members->resetQuery();
+            $spouse = $members->where('parent_primary', $parentId)->where('id_mem_types', JoinQuote::TYPE_SPOUSE)->countAllResults();
+            if ($spouse > 0) {
+                $db->close();
+
+                return ['ok' => false, 'error' => 'Only one spouse can be added.'];
+            }
+        }
+
+        if (! in_array(strtoupper($callsign), ['', 'NONE', 'SWL'], true)) {
+            $members->resetQuery();
+            $taken = $members->where('callsign', $callsign)->countAllResults();
+            if ($taken > 0) {
+                $db->close();
+
+                return ['ok' => false, 'error' => 'This callsign is already on file.'];
+            }
+        }
+
+        if ($email !== '') {
+            $members->resetQuery();
+            $emailTaken = $members->where('email', $email)->countAllResults();
+            if ($emailTaken > 0) {
+                $db->close();
+
+                return ['ok' => false, 'error' => 'This email is already on file.'];
+            }
+        }
+
+        if ((int) $parent['id_mem_types'] === JoinQuote::TYPE_INDIVIDUAL) {
+            $members->resetQuery();
+            $members->where('id_members', $parentId)->update([
+                'id_mem_types' => JoinQuote::TYPE_PRIMARY,
+                'mem_type' => 'Primary',
+            ]);
+        }
+
+        $now = time();
+        $members->resetQuery();
+        $members->insert([
+            'fname' => $member['fname'],
+            'lname' => $member['lname'],
+            'callsign' => $callsign,
+            'email' => $email === '' ? 'none' : $email,
+            'address' => $parent['address'],
+            'city' => $parent['city'],
+            'state' => $parent['state'],
+            'zip' => $parent['zip'],
+            'license' => $member['license'],
+            'id_mem_types' => $typeId,
+            'mem_type' => $member['mem_type'],
+            'w_phone' => $member['w_phone'],
+            'h_phone' => $member['h_phone'],
+            'arrl_mem' => $member['arrl_mem'],
+            'mem_card' => 'FALSE',
+            'hard_news' => 'FALSE',
+            'hard_dir' => 'FALSE',
+            'ok_mem_dir' => 'TRUE',
+            'comment' => $member['comment'],
+            'cur_year' => 0,
+            'paym_date' => 0,
+            'pay_date' => (string) ($parent['pay_date'] ?? ''),
+            'mem_since' => (string) ($parent['mem_since'] ?? date('Y')),
+            'mem_date' => $now,
+            'timestamp' => $now,
+            'update_type' => 'Public join',
+            'id_users' => 0,
+            'usr_type' => 0,
+            'parent_primary' => $parentId,
+        ]);
+        $id = (int) $db->insertID();
+        $db->close();
+
+        return ['ok' => $id > 0, 'error' => $id > 0 ? '' : 'The family member could not be saved.'];
+    }
+
+    /**
      * Record a verified Stripe payment and activate the member for the quoted year.
      *
      * @param list<array{id_payaction: int, amount_cents: int, label: string}> $items
@@ -86,11 +184,19 @@ class Join_model extends Model
         }
 
         $members = $db->table('tMembers');
+        $paidAt = date('Y-m-d H:i:s', $now);
         $members->where('id_members', $memberId)->update([
             'cur_year' => $forYear,
             'paym_date' => $now,
-            'pay_date' => date('Y-m-d H:i:s', $now),
+            'pay_date' => $paidAt,
             'hard_news' => $carrier ? 'TRUE' : 'FALSE',
+            'update_type' => 'Public join paid',
+        ]);
+        $members->resetQuery();
+        $members->where('parent_primary', $memberId)->update([
+            'cur_year' => $forYear,
+            'paym_date' => $now,
+            'pay_date' => $paidAt,
             'update_type' => 'Public join paid',
         ]);
 

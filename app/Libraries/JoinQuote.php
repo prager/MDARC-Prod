@@ -9,6 +9,9 @@ namespace App\Libraries;
 final class JoinQuote
 {
     public const TYPE_INDIVIDUAL = 1;
+    public const TYPE_PRIMARY = 2;
+    public const TYPE_SPOUSE = 3;
+    public const TYPE_ADDITIONAL = 4;
     public const TYPE_STUDENT = 5;
 
     /**
@@ -58,11 +61,8 @@ final class JoinQuote
             $errors[] = 'Home phone must be a 10-digit number, or left blank.';
         }
 
-        $donation = self::parseMoney((string) ($post['mdarc_donation'] ?? '0'));
-        if ($donation === null || $donation > 10000) {
-            $errors[] = 'MDARC donation must be a dollar amount, or $0.00.';
-            $donation = 0.0;
-        }
+        $donation = self::donationAmount((string) ($post['donamnt'] ?? $post['mdarc_donation'] ?? '0'), 'MDARC donation', $errors);
+        $repeaterDonation = self::donationAmount((string) ($post['repamnt'] ?? $post['repeater'] ?? '0'), 'Repeater donation', $errors);
 
         $carrier = ($post['carrier'] ?? '') === 'add_carrier';
         $comment = self::comment($post);
@@ -70,7 +70,7 @@ final class JoinQuote
             $errors[] = 'The "how did you hear about MDARC" note is too long.';
         }
 
-        $quote = self::quote($typeId, $month, $carrier, (float) $donation, $year);
+        $quote = self::quote($typeId, $month, $carrier, $donation, $year, $repeaterDonation);
 
         return [
             'ok' => $errors === [],
@@ -111,9 +111,72 @@ final class JoinQuote
     }
 
     /**
+     * One family member living at the primary member's address.
+     *
+     * @param array<string, mixed> $post
+     * @param list<string> $licenses
+     * @return array{ok: bool, errors: list<string>, add_another: bool, member: array<string, mixed>}
+     */
+    public static function family(array $post, array $licenses): array
+    {
+        $errors = [];
+        $fname = self::text($post['fname'] ?? '');
+        $lname = self::text($post['lname'] ?? '');
+        $callsign = strtoupper(self::text($post['callsign'] ?? ''));
+        $email = strtolower(self::text($post['email'] ?? ''));
+        $license = self::text($post['sel_lic'] ?? '');
+        $typeId = (int) ($post['mem_types'] ?? 0);
+        $comment = self::text($post['comment'] ?? '');
+
+        self::requireLength($errors, 'First name', $fname, 1, 24);
+        self::requireLength($errors, 'Last name', $lname, 1, 17);
+        self::requireLength($errors, 'Callsign', $callsign, 1, 8);
+        if (! in_array($license, $licenses, true) || strlen($license) > 13) {
+            $errors[] = 'Choose a license type.';
+        }
+        if (! in_array($typeId, [self::TYPE_SPOUSE, self::TYPE_ADDITIONAL], true)) {
+            $errors[] = 'Choose spouse or additional for the family member.';
+        }
+        if ($email !== '' && (! filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 75)) {
+            $errors[] = 'Enter a valid email address, or leave it blank.';
+        }
+        if (strlen($comment) > 248) {
+            $errors[] = 'The comment is too long.';
+        }
+
+        $cell = self::phone($post['w_phone'] ?? '', 17);
+        $home = self::phone($post['h_phone'] ?? '', 12);
+        if ($cell === false) {
+            $errors[] = 'Cell phone must be a 10-digit number, or left blank.';
+        }
+        if ($home === false) {
+            $errors[] = 'Home phone must be a 10-digit number, or left blank.';
+        }
+
+        return [
+            'ok' => $errors === [],
+            'errors' => $errors,
+            'add_another' => ($post['add_fam'] ?? '') === 'add_fam',
+            'member' => [
+                'fname' => $fname,
+                'lname' => $lname,
+                'callsign' => $callsign,
+                'email' => $email,
+                'license' => $license,
+                'id_mem_types' => $typeId,
+                'mem_type' => $typeId === self::TYPE_SPOUSE ? 'Spouse' : 'Additional',
+                'w_phone' => $cell === false ? '' : $cell,
+                'h_phone' => $home === false ? '' : $home,
+                'arrl_mem' => isset($post['arrl']) ? 'TRUE' : 'FALSE',
+                'comment' => $comment,
+            ],
+        ];
+    }
+
+    /**
      * @return array{total_cents: int, for_year: int, items: list<array{id_payaction: int, amount_cents: int, label: string}>}
      */
-    public static function quote(int $memberTypeId, int $month, bool $carrier, float $donation, int $year): array
+    public static function quote(int $memberTypeId, int $month, bool $carrier, float $donation, int $year, float $repeaterDonation = 0): array
     {
         $items = [];
         if ($memberTypeId === self::TYPE_STUDENT) {
@@ -136,6 +199,11 @@ final class JoinQuote
             $items[] = ['id_payaction' => 7, 'amount_cents' => $donationCents, 'label' => 'MDARC donation'];
         }
 
+        $repeaterCents = (int) round($repeaterDonation * 100);
+        if ($repeaterCents > 0) {
+            $items[] = ['id_payaction' => 5, 'amount_cents' => $repeaterCents, 'label' => 'Repeater donation'];
+        }
+
         return [
             'total_cents' => array_sum(array_column($items, 'amount_cents')),
             'for_year' => $forYear,
@@ -147,12 +215,13 @@ final class JoinQuote
      * Split a saved quote into the three amounts shown on the receipt.
      *
      * @param list<array{id_payaction?: int, amount_cents?: int}> $items
-     * @return array{dues_cents: int, donation_cents: int, carrier_cents: int, total_cents: int}
+     * @return array{dues_cents: int, donation_cents: int, repeater_cents: int, carrier_cents: int, total_cents: int}
      */
     public static function paymentBreakout(array $items): array
     {
         $dues = 0;
         $donation = 0;
+        $repeater = 0;
         $carrier = 0;
         foreach ($items as $item) {
             if (! is_array($item)) {
@@ -162,6 +231,8 @@ final class JoinQuote
             $action = (int) ($item['id_payaction'] ?? 0);
             if ($action === 7) {
                 $donation += $cents;
+            } elseif ($action === 5) {
+                $repeater += $cents;
             } elseif ($action === 10) {
                 $carrier += $cents;
             } else {
@@ -172,8 +243,9 @@ final class JoinQuote
         return [
             'dues_cents' => $dues,
             'donation_cents' => $donation,
+            'repeater_cents' => $repeater,
             'carrier_cents' => $carrier,
-            'total_cents' => $dues + $donation + $carrier,
+            'total_cents' => $dues + $donation + $repeater + $carrier,
         ];
     }
 
@@ -183,13 +255,14 @@ final class JoinQuote
     }
 
     /**
-     * @param array{dues_cents: int, donation_cents: int, carrier_cents: int, total_cents: int} $breakout
+     * @param array{dues_cents: int, donation_cents: int, repeater_cents?: int, carrier_cents: int, total_cents: int} $breakout
      */
     public static function welcomeHtml(string $name, array $breakout): string
     {
         $safeName = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
         $dues = self::money((int) $breakout['dues_cents']);
         $donation = self::money((int) $breakout['donation_cents']);
+        $repeater = self::money((int) ($breakout['repeater_cents'] ?? 0));
         $carrier = self::money((int) $breakout['carrier_cents']);
         $total = self::money((int) $breakout['total_cents']);
 
@@ -201,13 +274,34 @@ final class JoinQuote
               <p>Your payment:</p>
               <ul>
                 <li>Dues: {$dues}</li>
-                <li>Donation: {$donation}</li>
                 <li>The Carrier: {$carrier}</li>
+                <li>MDARC Donation: {$donation}</li>
+                <li>Repeater Donation: {$repeater}</li>
                 <li><strong>Total: {$total}</strong></li>
               </ul>
               <p>73,<br>MDARC Membership Chair</p>
             </div>
             HTML;
+    }
+
+    /**
+     * @param list<string> $errors
+     */
+    private static function donationAmount(string $raw, string $label, array &$errors): float
+    {
+        $amount = self::parseMoney($raw);
+        if ($amount === null || $amount > 10000) {
+            $errors[] = $label . ' must be a dollar amount, or $0.00.';
+
+            return 0.0;
+        }
+        if ($amount > 0 && $amount < 5) {
+            $errors[] = $label . ' must be at least $5.00.';
+
+            return 0.0;
+        }
+
+        return $amount;
     }
 
     public static function parseMoney(string $raw): ?float

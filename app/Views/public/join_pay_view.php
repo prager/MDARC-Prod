@@ -71,7 +71,7 @@
           </script>
         <?php else: ?>
           <div class="alert alert-warning">
-            The membership record was saved, but card payment is unavailable until <code>STRIPE_SECRET_KEY</code> and <code>STRIPE_PUBLISHABLE_KEY</code> are set.
+            The membership record was saved, but card payment is unavailable until <code>mdarc_test_key</code> and <code>mdarc_test_secret</code> are set.
           </div>
         <?php endif; ?>
       </div>

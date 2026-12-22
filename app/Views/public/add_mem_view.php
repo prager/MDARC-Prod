@@ -218,13 +218,13 @@
       </div>
     </div>
     <div class="row mt-1">
-      <!-- <div class="col-lg-4 offset-lg-1">
-        <label for="repeater">Repeater</label>
-        <input type="text" class="form-control" name="repeater" value="$0.00">
-      </div> -->
       <div class="col-lg-4 offset-lg-1">
-        <label for="mdarc_donation">MDARC</label>
-        <input type="text" class="form-control" name="mdarc_donation" value="<?= esc($form['mdarc_donation'] ?? '$0.00') ?>">
+        <label for="donamnt">Donation MDARC</label>
+        <input type="text" class="form-control" id="donamnt" name="donamnt" value="<?= esc($form['donamnt'] ?? '$0.00') ?>">
+      </div>
+      <div class="col-lg-4">
+        <label for="repamnt">Donation Repeater</label>
+        <input type="text" class="form-control" id="repamnt" name="repamnt" value="<?= esc($form['repamnt'] ?? '$0.00') ?>">
       </div>
     </div>
     <div class="row mt-5">

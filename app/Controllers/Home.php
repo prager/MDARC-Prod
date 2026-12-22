@@ -48,10 +48,12 @@ class Home extends BaseController
 
         echo view('template/header_light');
 
+        $savedForm = session()->get('join_form');
         $data = [
             'states' => $this->data_mod->get_states_array(),
             'lic' => $this->data_mod->get_lic(),
             'mem_types' => $this->master_mod->get_member_types(),
+            'form' => ($this->request->getGet('restore') === '1' && is_array($savedForm)) ? $savedForm : [],
         ];
 
         echo view('public/add_mem_view', $data);
@@ -103,9 +105,107 @@ class Home extends BaseController
             'join_quote' => $application['quote'],
             'join_payment_intent' => null,
             'join_client_secret' => null,
+            'join_family_names' => [],
+            'join_form' => $this->registrationForm($post),
         ]);
 
+        if (($post['add_fam'] ?? '') === 'add_fam') {
+            return redirect()->to(site_url('join-family'));
+        }
+
         return redirect()->to(site_url('join-pay'));
+    }
+
+    public function join_family(): void
+    {
+        if (! $this->joinAllowed()) {
+            header('Location: ' . base_url('public'));
+            exit;
+        }
+
+        if ((int) session()->get('join_member_id') < 1) {
+            header('Location: ' . site_url('add-mem/new-member'));
+            exit;
+        }
+
+        $this->showFamilyForm();
+    }
+
+    public function process_pub_fam(): RedirectResponse|string
+    {
+        if (! $this->joinAllowed()) {
+            return redirect()->to(base_url('public'));
+        }
+
+        $parentId = (int) session()->get('join_member_id');
+        if ($parentId < 1) {
+            return redirect()->to(site_url('add-mem/new-member'));
+        }
+
+        $post = $this->request->getPost() ?? [];
+        $family = JoinQuote::family($post, array_values($this->data_mod->get_lic()));
+        if (! $family['ok']) {
+            $this->showFamilyForm($post, implode('<br>', array_map('esc', $family['errors'])));
+
+            return '';
+        }
+
+        $saved = model(Join_model::class)->saveFamily($parentId, $family['member']);
+        if (! $saved['ok']) {
+            $this->showFamilyForm($post, esc($saved['error']));
+
+            return '';
+        }
+
+        $names = session()->get('join_family_names');
+        $names = is_array($names) ? $names : [];
+        $names[] = $family['member']['fname'] . ' ' . $family['member']['lname'];
+        session()->set('join_family_names', $names);
+
+        if ($family['add_another']) {
+            return redirect()->to(site_url('join-family'));
+        }
+
+        return redirect()->to(site_url('join-pay'));
+    }
+
+    /**
+     * @param array<string, mixed> $post
+     * @return array<string, string>
+     */
+    private function registrationForm(array $post): array
+    {
+        $keys = [
+            'fname', 'lname', 'callsign', 'sel_lic', 'mem_types', 'w_phone', 'h_phone', 'email',
+            'arrl', 'mem_card', 'address', 'city', 'state', 'zip', 'carrier', 'howHeard',
+            'txtOtherReason', 'mdarc_donation', 'donamnt', 'repamnt', 'repeater', 'add_fam',
+        ];
+        $form = [];
+        foreach ($keys as $key) {
+            if (! isset($post[$key]) || is_array($post[$key])) {
+                continue;
+            }
+            $form[$key] = (string) $post[$key];
+        }
+
+        return $form;
+    }
+
+    /**
+     * @param array<string, mixed> $form
+     */
+    private function showFamilyForm(array $form = [], string $msg = ''): void
+    {
+        $names = session()->get('join_family_names');
+        echo view('template/header_light');
+        echo view('public/add_fam_view', [
+            'lic' => $this->data_mod->get_lic(),
+            'form' => $form,
+            'msg' => $msg,
+            'added' => is_array($names) ? $names : [],
+            'primary_name' => (string) session()->get('join_member_name'),
+        ]);
+        echo view('template/footer');
     }
 
     public function join_pay(): void
@@ -129,8 +229,9 @@ class Home extends BaseController
             return;
         }
 
-        $secret = trim((string) env('STRIPE_SECRET_KEY'));
-        $publishable = trim((string) env('STRIPE_PUBLISHABLE_KEY'));
+        $keys = $this->developmentStripeKeys();
+        $secret = $keys['secret'];
+        $publishable = $keys['publishable'];
         $clientSecret = (string) $session->get('join_client_secret');
         $stripeReady = $secret !== '' && $publishable !== '';
         $stripeError = '';
@@ -284,7 +385,7 @@ class Home extends BaseController
             $intent = \Stripe\PaymentIntent::retrieve([
                 'id' => $paymentIntentId,
                 'expand' => ['latest_charge.balance_transaction'],
-            ], ['api_key' => trim((string) env('STRIPE_SECRET_KEY'))]);
+            ], ['api_key' => $this->developmentStripeKeys()['secret']]);
         } catch (\Throwable $e) {
             log_message('error', 'Join payment verify failed: {message}', ['message' => $e->getMessage()]);
 
@@ -322,6 +423,19 @@ class Home extends BaseController
     private function joinAllowed(): bool
     {
         return \App\Libraries\BrowserMode::current() === 'development';
+    }
+
+    /**
+     * Test-mode Stripe keys for the development database. Values stay in .env.
+     *
+     * @return array{secret: string, publishable: string}
+     */
+    private function developmentStripeKeys(): array
+    {
+        return [
+            'secret' => trim((string) env('mdarc_test_secret')),
+            'publishable' => trim((string) env('mdarc_test_key')),
+        ];
     }
 
     public function faqs() {

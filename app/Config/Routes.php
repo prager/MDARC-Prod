@@ -71,6 +71,8 @@ $routes->get('authorize/(:num)', 'Master::authorize/$1');
 $routes->get('add-mem', 'Master::add_mem');
 $routes->get('add-mem/new-member', 'Home::new_member');
 $routes->post('process-pub-mem', 'Home::process_pub_mem');
+$routes->get('join-family', 'Home::join_family');
+$routes->post('process-pub-fam', 'Home::process_pub_fam');
 $routes->get('join-pay', 'Home::join_pay');
 $routes->post('join-payment/confirm', 'Home::confirm_join_payment');
 $routes->get('join-complete', 'Home::join_complete');

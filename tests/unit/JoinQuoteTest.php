@@ -32,6 +32,7 @@ final class JoinQuoteTest extends CIUnitTestCase
 
         $this->assertSame(4500, $breakout['dues_cents']);
         $this->assertSame(550, $breakout['donation_cents']);
+        $this->assertSame(0, $breakout['repeater_cents']);
         $this->assertSame(1800, $breakout['carrier_cents']);
         $this->assertSame(4500 + 1800 + 550, $breakout['total_cents']);
     }
@@ -43,6 +44,7 @@ final class JoinQuoteTest extends CIUnitTestCase
 
         $this->assertSame(1500, $breakout['dues_cents']);
         $this->assertSame(0, $breakout['donation_cents']);
+        $this->assertSame(0, $breakout['repeater_cents']);
         $this->assertSame(0, $breakout['carrier_cents']);
         $this->assertSame('$0.00', JoinQuote::money(0));
     }
@@ -51,9 +53,10 @@ final class JoinQuoteTest extends CIUnitTestCase
     {
         $html = JoinQuote::welcomeHtml('Ada Lovelace', [
             'dues_cents' => 3000,
-            'donation_cents' => 0,
+            'donation_cents' => 500,
+            'repeater_cents' => 1000,
             'carrier_cents' => 1800,
-            'total_cents' => 4800,
+            'total_cents' => 6300,
         ]);
 
         $this->assertStringContainsString('Thank you', $html);
@@ -61,7 +64,29 @@ final class JoinQuoteTest extends CIUnitTestCase
         $this->assertStringContainsString('Ada Lovelace', $html);
         $this->assertStringContainsString('Dues: $30.00', $html);
         $this->assertStringContainsString('The Carrier: $18.00', $html);
-        $this->assertStringContainsString('Total: $48.00', $html);
+        $this->assertStringContainsString('MDARC Donation: $5.00', $html);
+        $this->assertStringContainsString('Repeater Donation: $10.00', $html);
+        $this->assertStringContainsString('Total: $63.00', $html);
+    }
+
+    public function testDonationsAreSeparateAndEachMustBeAtLeastFiveDollars(): void
+    {
+        $quote = JoinQuote::quote(JoinQuote::TYPE_INDIVIDUAL, 3, false, 5, 2026, 10);
+        $breakout = JoinQuote::paymentBreakout($quote['items']);
+
+        $this->assertSame([11, 7, 5], array_column($quote['items'], 'id_payaction'));
+        $this->assertSame(500, $breakout['donation_cents']);
+        $this->assertSame(1000, $breakout['repeater_cents']);
+        $this->assertSame(4500, $breakout['total_cents']);
+
+        $tooSmall = JoinQuote::application($this->post([
+            'donamnt' => '$4.00',
+            'repamnt' => '$1.00',
+        ]), $this->licenses, 3, 2026);
+
+        $this->assertFalse($tooSmall['ok']);
+        $this->assertStringContainsString('MDARC donation must be at least $5.00.', implode(' ', $tooSmall['errors']));
+        $this->assertStringContainsString('Repeater donation must be at least $5.00.', implode(' ', $tooSmall['errors']));
     }
 
     public function testStudentDuesStayFifteenDollarsAfterSeptember(): void
@@ -83,6 +108,52 @@ final class JoinQuoteTest extends CIUnitTestCase
 
         $this->assertFalse($application['ok']);
         $this->assertNotEmpty($application['errors']);
+    }
+
+    public function testFamilyMemberCanAskForAnotherPerson(): void
+    {
+        $family = JoinQuote::family([
+            'fname' => 'Grace',
+            'lname' => 'Hopper',
+            'callsign' => 'n6xyz',
+            'email' => '',
+            'sel_lic' => 'General',
+            'mem_types' => '3',
+            'add_fam' => 'add_fam',
+        ], $this->licenses);
+
+        $this->assertTrue($family['ok'], implode('; ', $family['errors']));
+        $this->assertTrue($family['add_another']);
+        $this->assertSame('Spouse', $family['member']['mem_type']);
+        $this->assertSame('N6XYZ', $family['member']['callsign']);
+    }
+
+    public function testFamilyMemberWithoutTheCheckboxContinuesOn(): void
+    {
+        $family = JoinQuote::family([
+            'fname' => 'Grace',
+            'lname' => 'Hopper',
+            'callsign' => 'SWL',
+            'sel_lic' => 'SWL',
+            'mem_types' => '4',
+        ], $this->licenses);
+
+        $this->assertTrue($family['ok'], implode('; ', $family['errors']));
+        $this->assertFalse($family['add_another']);
+        $this->assertSame('Additional', $family['member']['mem_type']);
+    }
+
+    public function testFamilyMemberRejectsAnIndividualMembershipType(): void
+    {
+        $family = JoinQuote::family([
+            'fname' => 'Grace',
+            'lname' => 'Hopper',
+            'callsign' => 'N6XYZ',
+            'sel_lic' => 'General',
+            'mem_types' => '1',
+        ], $this->licenses);
+
+        $this->assertFalse($family['ok']);
     }
 
     public function testApplicationBuildsAnUnpaidMemberRow(): void

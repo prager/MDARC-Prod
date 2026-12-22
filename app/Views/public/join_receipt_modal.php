@@ -1,6 +1,7 @@
 <?php
 $dues = \App\Libraries\JoinQuote::money((int) $breakout['dues_cents']);
 $donation = \App\Libraries\JoinQuote::money((int) $breakout['donation_cents']);
+$repeater = \App\Libraries\JoinQuote::money((int) ($breakout['repeater_cents'] ?? 0));
 $carrier = \App\Libraries\JoinQuote::money((int) $breakout['carrier_cents']);
 $total = \App\Libraries\JoinQuote::money((int) $breakout['total_cents']);
 ?>
@@ -19,12 +20,16 @@ $total = \App\Libraries\JoinQuote::money((int) $breakout['total_cents']);
             <span><?= esc($dues) ?></span>
           </li>
           <li class="list-group-item d-flex justify-content-between">
-            <span>Donation</span>
+            <span>The Carrier</span>
+            <span><?= esc($carrier) ?></span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between">
+            <span>MDARC Donation</span>
             <span><?= esc($donation) ?></span>
           </li>
           <li class="list-group-item d-flex justify-content-between">
-            <span>The Carrier</span>
-            <span><?= esc($carrier) ?></span>
+            <span>Repeater Donation</span>
+            <span><?= esc($repeater) ?></span>
           </li>
           <li class="list-group-item d-flex justify-content-between fw-bold">
             <span>Total</span>
