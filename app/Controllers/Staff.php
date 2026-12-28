@@ -397,6 +397,51 @@ class Staff extends BaseController
 		echo view('template/footer');
 	}
 
+	public function mem_rep() {
+		if($this->check_staff()) {
+			echo view('template/header_staff');
+			$data = $this->staff_mod->get_membership_report();
+			$data['report_saved'] = (bool) session()->getFlashdata('mem_report_saved');
+			echo view('staff/memrep_view', $data);
+			echo view('template/footer_staff');
+		}
+		else {
+			echo view('template/header');
+			$data['title'] = 'Authorization Error';
+			$data['msg'] = 'You may not be authorized to view this page. Go back and try again ' . anchor(base_url(), 'here'). '<br><br>';
+			echo view('status/status_view', $data);
+			echo view('template/footer');
+		}
+	}
+
+	public function save_mem_rep() {
+		if($this->check_staff()) {
+			$saved = $this->staff_mod->save_membership_report([
+				'pay_mems' => (int) $this->request->getPost('paying_members'),
+				'curr_mems' => (int) $this->request->getPost('all_current_members'),
+				'new_mems30' => (int) $this->request->getPost('new_members_30'),
+				'new_mems_curyr' => (int) $this->request->getPost('new_members_year'),
+				'mems_past' => (int) $this->request->getPost('past_due_members'),
+				'hon_mems' => (int) $this->request->getPost('honorary_members'),
+			]);
+			if($saved) {
+				return redirect()->to(site_url('staff-mem-rep'))->with('mem_report_saved', true);
+			}
+			echo view('template/header_staff');
+			$data = $this->staff_mod->get_membership_report();
+			$data['report_saved'] = false;
+			echo view('staff/memrep_view', $data);
+			echo view('template/footer_staff');
+		}
+		else {
+			echo view('template/header');
+			$data['title'] = 'Authorization Error';
+			$data['msg'] = 'You may not be authorized to view this page. Go back and try again ' . anchor(base_url(), 'here'). '<br><br>';
+			echo view('status/status_view', $data);
+			echo view('template/footer');
+		}
+	}
+
   /**
     * Checks for master user according to the type code
     */

@@ -10,6 +10,7 @@
               <p>Staff page: <a href="<?php echo base_url() . 'index.php/staff'; ?>" class="text-decoration-none">Staff Page</a></p>
               <p>Member page: <a href="<?php echo base_url() . 'index.php/member'; ?>" class="text-decoration-none">Member Page</a></p>
               <p>Payment Report: <a href="<?php echo site_url('payment-report'); ?>" class="text-decoration-none">Payment Report</a></p>
+              <p>Membership Report: <a href="<?php echo site_url('admin-mem-rep'); ?>" class="text-decoration-none">Membership Report</a></p>
               <p>Edit Members: <a href="<?php echo site_url('admin-members'); ?>" class="text-decoration-none">MDARC Members</a></p>
               <p>Add MDARC Member: <a href="<?php echo site_url('admin-members') . '?action=add'; ?>" class="text-decoration-none">Add a Member</a></p>
               <p>FAQs: <a href="<?php echo site_url('admin-faqs'); ?>" class="text-decoration-none">FAQs Editing</a></p>

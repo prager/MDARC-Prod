@@ -236,13 +236,17 @@ class Home extends BaseController
         $stripeReady = $secret !== '' && $publishable !== '';
         $stripeError = '';
 
+        if ($stripeReady && $clientSecret !== '') {
+            $clientSecret = $this->cardOnlyClientSecret($session, $secret, $clientSecret);
+        }
+
         if ($stripeReady && $clientSecret === '') {
             try {
                 require_once APPPATH . 'ThirdParty/stripe-php/init.php';
                 $intent = \Stripe\PaymentIntent::create([
                     'amount' => (int) $quote['total_cents'],
                     'currency' => 'usd',
-                    'automatic_payment_methods' => ['enabled' => true],
+                    'payment_method_types' => ['card'],
                     'receipt_email' => (string) $session->get('join_email'),
                     'description' => 'MDARC new membership #' . $memberId,
                     'metadata' => [
@@ -423,6 +427,39 @@ class Home extends BaseController
     private function joinAllowed(): bool
     {
         return \App\Libraries\BrowserMode::current() === 'development';
+    }
+
+    /**
+     * Drop a stored intent that could offer a saved payment method.
+     */
+    private function cardOnlyClientSecret($session, string $secret, string $clientSecret): string
+    {
+        $intentId = (string) $session->get('join_payment_intent');
+        if ($intentId === '') {
+            return '';
+        }
+
+        try {
+            require_once APPPATH . 'ThirdParty/stripe-php/init.php';
+            $intent = \Stripe\PaymentIntent::retrieve($intentId, ['api_key' => $secret]);
+        } catch (\Throwable $e) {
+            log_message('error', 'Join payment intent check failed: {message}', ['message' => $e->getMessage()]);
+
+            return '';
+        }
+
+        $types = [];
+        foreach ($intent->payment_method_types ?? [] as $type) {
+            $types[] = (string) $type;
+        }
+        if ($types === ['card'] && empty($intent->setup_future_usage) && empty($intent->customer)) {
+            return $clientSecret;
+        }
+
+        $session->set('join_payment_intent', null);
+        $session->set('join_client_secret', null);
+
+        return '';
     }
 
     /**

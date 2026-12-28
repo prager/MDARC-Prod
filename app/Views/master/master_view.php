@@ -9,6 +9,7 @@
               <p>Staff page: <a href="<?php echo base_url() . 'index.php/staff'; ?>" class="text-decoration-none">Staff Page</a></p>
               <p>Admin page: <a href="<?php echo base_url() . 'index.php/admin'; ?>" class="text-decoration-none">Admin Page</a></p>
               <p>Member page: <a href="<?php echo base_url() . 'index.php/member'; ?>" class="text-decoration-none">Member Page</a></p>
+              <p>Membership Report: <a href="<?php echo base_url() . 'index.php/master-mem-rep'; ?>" class="text-decoration-none">Membership Report</a></p>
               <p>Add / Edit Members: <a href="<?php echo base_url() . 'index.php/members'; ?>" class="text-decoration-none">MDARC Members</a></p>
               <p>Add MDARC Member: <a href="<?php echo base_url() . 'index.php/add-mem'; ?>" class="text-decoration-none">Add a Member</a></p>
               <p>FAQs: <a href="<?php echo base_url() . 'index.php/master-faqs'; ?>" class="text-decoration-none">FAQs Editing</a></p>

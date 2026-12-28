@@ -31,7 +31,9 @@
           <script>
             const stripe = Stripe(<?= json_encode($publishable_key) ?>);
             const elements = stripe.elements({ clientSecret: <?= json_encode($client_secret) ?> });
-            elements.create('payment').mount('#payment-element');
+            elements.create('payment', {
+              wallets: { link: 'never', applePay: 'never', googlePay: 'never' }
+            }).mount('#payment-element');
             const message = document.getElementById('payment-message');
             const button = document.getElementById('pay-button');
             document.getElementById('join-payment-form').addEventListener('submit', async (event) => {

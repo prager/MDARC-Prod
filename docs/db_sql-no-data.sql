@@ -1183,6 +1183,25 @@ CREATE TABLE IF NOT EXISTS `mem_payments` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `mem_report`
+--
+
+DROP TABLE IF EXISTS `mem_report`;
+CREATE TABLE IF NOT EXISTS `mem_report` (
+  `id_mem_report` int(11) NOT NULL AUTO_INCREMENT,
+  `rep_date` int(11) NOT NULL DEFAULT 0,
+  `pay_mems` smallint(6) NOT NULL DEFAULT 0,
+  `curr_mems` smallint(6) NOT NULL DEFAULT 0,
+  `new_mems30` smallint(6) NOT NULL DEFAULT 0,
+  `new_mems_curyr` smallint(6) NOT NULL DEFAULT 0,
+  `mems_past` smallint(6) NOT NULL DEFAULT 0,
+  `hon_mems` smallint(6) NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id_mem_report`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `messages`
 --
 

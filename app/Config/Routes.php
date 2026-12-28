@@ -45,6 +45,12 @@ $routes->post('edit-payment/(:num)', 'Admin::edit_payment/$1');
 
 $routes->get('delete-user/(:num)', 'Master::delete_user/$1');
 $routes->get('payment-report', 'Admin::payment_report');
+$routes->get('admin-mem-rep', 'Admin::mem_rep');
+$routes->get('master-mem-rep', 'Master::mem_rep');
+$routes->get('staff-mem-rep', 'Staff::mem_rep');
+$routes->post('admin-mem-rep-save', 'Admin::save_mem_rep');
+$routes->post('master-mem-rep-save', 'Master::save_mem_rep');
+$routes->post('staff-mem-rep-save', 'Staff::save_mem_rep');
 $routes->post('proc-payments-report', 'Admin::proc_payments_report');
 $routes->get('admin/download_pay_rep', 'Admin::download_pay_rep');
 $routes->get('admin/download_transactions', 'Admin::download_transactions');

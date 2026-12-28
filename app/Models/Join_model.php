@@ -52,6 +52,11 @@ class Join_model extends Model
 
         if ($pendingId > 0) {
             $members->resetQuery();
+            if ($members->where('parent_primary', $pendingId)->countAllResults() > 0) {
+                $member['id_mem_types'] = JoinQuote::TYPE_PRIMARY;
+                $member['mem_type'] = 'Primary';
+            }
+            $members->resetQuery();
             $members->where('id_members', $pendingId)->update($member);
             $db->close();
 
@@ -116,13 +121,11 @@ class Join_model extends Model
             }
         }
 
-        if ((int) $parent['id_mem_types'] === JoinQuote::TYPE_INDIVIDUAL) {
-            $members->resetQuery();
-            $members->where('id_members', $parentId)->update([
-                'id_mem_types' => JoinQuote::TYPE_PRIMARY,
-                'mem_type' => 'Primary',
-            ]);
-        }
+        $members->resetQuery();
+        $members->where('id_members', $parentId)->update([
+            'id_mem_types' => JoinQuote::TYPE_PRIMARY,
+            'mem_type' => 'Primary',
+        ]);
 
         $now = time();
         $members->resetQuery();

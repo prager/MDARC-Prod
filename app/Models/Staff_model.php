@@ -462,4 +462,142 @@ public function unset_silent($id) {
         return $retarr;
   }
 
+  /**
+   * Membership report counts and member lists for admin, master, and staff dashboards.
+   *
+   * @return array<string, mixed>
+   */
+  public function get_membership_report() {
+    $now = \CodeIgniter\I18n\Time::now('America/Los_Angeles');
+    $calendarYear = (int) $now->format('Y');
+    $month = (int) $now->format('n');
+    
+    // As per MDARC bylaws yhrough January 31 the previous membership year is still in effect on the club report.
+    $year = ($month === 1) ? ($calendarYear - 1) : $calendarYear;
+    $nowTs = $now->getTimestamp();
+    $since30 = $nowTs - (30 * 24 * 60 * 60);
+    $yearStart = \CodeIgniter\I18n\Time::parse($year . '-01-01 00:00:00', 'America/Los_Angeles')->getTimestamp();
+
+    $db = \Config\Database::connect();
+    $rows = $db->table('tMembers')
+      ->select('id_mem_types, cur_year, paym_date, mem_since, fname, lname, email, callsign')
+      ->get()
+      ->getResultArray();
+
+    $payingMemberList = [];
+    $allCurrentMemberList = [];
+    $newMembers30List = [];
+    $newMembersYearList = [];
+    $honoraryMemberList = [];
+    $pastDueMemberList = [];
+    $payingTypes = [1, 2, 5]; // Individual, Primary, Student
+
+    foreach ($rows as $row) {
+      $curYear = (int) ($row['cur_year'] ?? 0);
+      $typeId = (int) ($row['id_mem_types'] ?? 0);
+      $payTs = (int) ($row['paym_date'] ?? 0);
+      $memSince = trim((string) ($row['mem_since'] ?? ''));
+      $member = [
+        'fname' => (string) ($row['fname'] ?? ''),
+        'lname' => (string) ($row['lname'] ?? ''),
+        'email' => (string) ($row['email'] ?? ''),
+        'callsign' => (string) ($row['callsign'] ?? ''),
+        'paym_date' => $row['paym_date'] ?? '',
+      ];
+
+      if ($curYear === 9999) {
+        $honoraryMemberList[] = $member;
+      }
+
+      if ($curYear >= $year) {
+        $allCurrentMemberList[] = $member;
+        if ($curYear !== 9999 && in_array($typeId, $payingTypes, true)) {
+          $payingMemberList[] = $member;
+        }
+      }
+
+      if ($curYear === ($year - 1)) {
+        $pastDueMemberList[] = $member;
+      }
+
+      if ($payTs > 0 && $memSince !== '') {
+        $payYear = \CodeIgniter\I18n\Time::createFromTimestamp($payTs, 'America/Los_Angeles')->format('Y');
+        if ($payTs >= $since30 && $payTs <= $nowTs && $memSince === $payYear) {
+          $newMembers30List[] = $member;
+        }
+        if ($memSince === (string) $year && $payTs >= $yearStart && $payYear === (string) $year) {
+          $newMembersYearList[] = $member;
+        }
+      }
+    }
+
+    $sortMembers = static function (array &$members): void {
+      usort($members, static function (array $a, array $b): int {
+        $cmp = strcasecmp($a['lname'], $b['lname']);
+        return $cmp !== 0 ? $cmp : strcasecmp($a['fname'], $b['fname']);
+      });
+    };
+    $sortMembers($payingMemberList);
+    $sortMembers($allCurrentMemberList);
+    $sortMembers($newMembers30List);
+    $sortMembers($newMembersYearList);
+    $sortMembers($honoraryMemberList);
+    $sortMembers($pastDueMemberList);
+
+    return [
+      'paying_members' => count($payingMemberList),
+      'all_current_members' => count($allCurrentMemberList),
+      'new_members_30' => count($newMembers30List),
+      'new_members_year' => count($newMembersYearList),
+      'honorary_members' => count($honoraryMemberList),
+      'past_due_members' => count($pastDueMemberList),
+      'paying_member_list' => $payingMemberList,
+      'all_current_member_list' => $allCurrentMemberList,
+      'new_members_30_list' => $newMembers30List,
+      'new_members_year_list' => $newMembersYearList,
+      'honorary_member_list' => $honoraryMemberList,
+      'past_due_member_list' => $pastDueMemberList,
+      'report_year' => $year,
+    ];
+  }
+
+  /**
+   * Insert or overwrite the membership report row for the current month.
+   *
+   * @param array<string, int> $report Count values from the membership report view.
+   */
+  public function save_membership_report(array $report): bool {
+    $tz = 'America/Los_Angeles';
+    $now = \CodeIgniter\I18n\Time::now($tz);
+    $monthStart = \CodeIgniter\I18n\Time::parse($now->format('Y-m-01 00:00:00'), $tz);
+    $nextMonth = $monthStart->addMonths(1);
+
+    $row = [
+      'rep_date' => time(),
+      'pay_mems' => (int) ($report['pay_mems'] ?? 0),
+      'curr_mems' => (int) ($report['curr_mems'] ?? 0),
+      'new_mems30' => (int) ($report['new_mems30'] ?? 0),
+      'new_mems_curyr' => (int) ($report['new_mems_curyr'] ?? 0),
+      'mems_past' => (int) ($report['mems_past'] ?? 0),
+      'hon_mems' => (int) ($report['hon_mems'] ?? 0),
+    ];
+
+    $db = \Config\Database::connect();
+    $existing = $db->table('mem_report')
+      ->select('id_mem_report')
+      ->where('rep_date >=', $monthStart->getTimestamp())
+      ->where('rep_date <', $nextMonth->getTimestamp())
+      ->orderBy('id_mem_report', 'DESC')
+      ->get()
+      ->getRowArray();
+
+    if ($existing) {
+      return $db->table('mem_report')
+        ->where('id_mem_report', (int) $existing['id_mem_report'])
+        ->update($row);
+    }
+
+    return $db->table('mem_report')->insert($row);
+  }
+
 }

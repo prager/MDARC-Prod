@@ -8,6 +8,7 @@
               <h3 class="mb-3">Welcome Staff Member!</h3>
               <p>Member page: <a href="<?php echo base_url() . 'index.php/member'; ?>" class="text-decoration-none">Member Page</a></p>
               <p>Edit MDARC Members: <a href="<?php echo base_url() . 'index.php/staff-members'; ?>" class="text-decoration-none">MDARC Members</a></p>
+              <p>Membership Report: <a href="<?php echo base_url() . 'index.php/staff-mem-rep'; ?>" class="text-decoration-none">Membership Report</a></p>
               <!-- <p>Add MDARC Member: <a href="<?php echo base_url() . 'index.php/admin-add-mem'; ?>" class="text-decoration-none">Add a Member</a></p> -->
               <p>Print Directory View - <a href="<?php echo base_url() . 'index.php/print-dir'; ?>" class="text-decoration-none">by Last Name</a></p>
               <p>Print Directory View - <a href="<?php echo base_url() . 'index.php/print-callsigns'; ?>" class="text-decoration-none">by Callsign</a></p>

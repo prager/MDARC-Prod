@@ -1088,6 +1088,53 @@ class Admin extends BaseController
 		}
 	}
 
+	public function mem_rep() {
+		if($this->check_admin()) {
+			echo view('template/header_admin');
+			$data = $this->staff_mod->get_membership_report();
+			$data['report_saved'] = (bool) session()->getFlashdata('mem_report_saved');
+			echo view('admin/memrep_view', $data);
+			echo view('template/footer_master');
+		}
+		else {
+			echo view('template/header');
+			$data['title'] = 'Login Error';
+			$data['msg'] = 'There was an error while checking your credentials. Click ' . anchor('Home/reset_password', 'here') .
+			' to reset your password or go to home page ' . anchor('Home', 'here'). '<br><br>';
+			echo view('status/status_view', $data);
+			echo view('template/footer');
+		}
+	}
+
+	public function save_mem_rep() {
+		if($this->check_admin()) {
+			$saved = $this->staff_mod->save_membership_report([
+				'pay_mems' => (int) $this->request->getPost('paying_members'),
+				'curr_mems' => (int) $this->request->getPost('all_current_members'),
+				'new_mems30' => (int) $this->request->getPost('new_members_30'),
+				'new_mems_curyr' => (int) $this->request->getPost('new_members_year'),
+				'mems_past' => (int) $this->request->getPost('past_due_members'),
+				'hon_mems' => (int) $this->request->getPost('honorary_members'),
+			]);
+			if($saved) {
+				return redirect()->to(site_url('admin-mem-rep'))->with('mem_report_saved', true);
+			}
+			echo view('template/header_admin');
+			$data = $this->staff_mod->get_membership_report();
+			$data['report_saved'] = false;
+			echo view('admin/memrep_view', $data);
+			echo view('template/footer_master');
+		}
+		else {
+			echo view('template/header');
+			$data['title'] = 'Login Error';
+			$data['msg'] = 'There was an error while checking your credentials. Click ' . anchor('Home/reset_password', 'here') .
+			' to reset your password or go to home page ' . anchor('Home', 'here'). '<br><br>';
+			echo view('status/status_view', $data);
+			echo view('template/footer');
+		}
+	}
+
 	public function db_backup() {
 		if($this->check_admin()) {
 			@set_time_limit(300);
