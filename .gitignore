@@ -32,6 +32,9 @@ writable/session/*
 !writable/session/index.html
 !writable/session/.htaccess
 writable/exports/*.csv
+writable/debugbar/*
+!writable/debugbar/index.html
+!writable/debugbar/.gitkeep
 docs/backup/
 public/dbtest.php
 public/pay_due.csv
