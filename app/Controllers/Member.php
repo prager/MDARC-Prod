@@ -485,11 +485,14 @@ class Member extends BaseController
 		if($this->check_mem()) {
 			echo view('template/header_member');
         $model = $this->dir_mod;
+        $membershipYear = mdarc_membership_year();
         $rows  = $model->getDirectory($direction);
 
         echo view('members/dir_view', [
             'rows'             => $rows,
             'orderBy'  => $direction,
+            'membershipYear' => $membershipYear,
+            'memberCount' => $model->getCurrentMemberCount(),
         ]);
         echo view ('template/footer_member');
 		}

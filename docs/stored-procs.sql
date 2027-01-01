@@ -664,6 +664,19 @@ DELIMITER ;
 DELIMITER $$
 CREATE OR REPLACE DEFINER=`o4858794`@`%` PROCEDURE `GetDirectory`(IN order_by_last_name TINYINT)
 BEGIN
+  DECLARE v_today DATE;
+  DECLARE v_year SMALLINT;
+
+  -- MDARC membership year ends January 31 of the following calendar year.
+  SET v_today = DATE(CONVERT_TZ(UTC_TIMESTAMP(), 'UTC', 'America/Los_Angeles'));
+  IF v_today IS NULL THEN
+    SET v_today = CURDATE();
+  END IF;
+  SET v_year = YEAR(v_today);
+  IF MONTH(v_today) = 1 THEN
+    SET v_year = v_year - 1;
+  END IF;
+
   SELECT
       rs.id_members,
       rs.parent_primary,
@@ -719,7 +732,7 @@ BEGIN
           'member' AS row_type
       FROM tMembers AS m
       WHERE
-          (m.cur_year >= YEAR(CURDATE()))
+          (m.cur_year >= v_year)
           AND (m.silent_date IS NULL OR m.silent_date = 0)
           AND (LOWER(COALESCE(m.ok_mem_dir, '')) = 'true')
 
@@ -762,10 +775,10 @@ BEGIN
         ON c.parent_primary = p.id_members
       WHERE
           p.id_mem_types = 2
-          AND (p.cur_year >= YEAR(CURDATE()))
+          AND (p.cur_year >= v_year)
           AND (p.silent_date IS NULL OR p.silent_date = 0)
           AND (LOWER(COALESCE(p.ok_mem_dir, '')) = 'true')
-          AND (c.cur_year >= YEAR(CURDATE()))
+          AND (c.cur_year >= v_year)
           AND (c.silent_date IS NULL OR c.silent_date = 0)
           AND (LOWER(COALESCE(c.ok_mem_dir, '')) = 'true')
   ) AS rs

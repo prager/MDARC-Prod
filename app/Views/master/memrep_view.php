@@ -46,7 +46,7 @@
                 <input type="hidden" name="new_members_year" value="<?php echo (int) $new_members_year; ?>">
                 <input type="hidden" name="past_due_members" value="<?php echo (int) $past_due_members; ?>">
                 <input type="hidden" name="honorary_members" value="<?php echo (int) $honorary_members; ?>">
-                <button type="submit" class="btn btn-secondary">Save Report to Database</button>
+                <button type="submit" class="btn btn-secondary">Save Report</button>
               </form>
             </div>
         </div>

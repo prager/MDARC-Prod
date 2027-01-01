@@ -469,11 +469,8 @@ public function unset_silent($id) {
    */
   public function get_membership_report() {
     $now = \CodeIgniter\I18n\Time::now('America/Los_Angeles');
-    $calendarYear = (int) $now->format('Y');
-    $month = (int) $now->format('n');
-    
-    // As per MDARC bylaws yhrough January 31 the previous membership year is still in effect on the club report.
-    $year = ($month === 1) ? ($calendarYear - 1) : $calendarYear;
+    // As per MDARC bylaws, through January 31 the previous membership year is still in effect.
+    $year = mdarc_membership_year($now);
     $nowTs = $now->getTimestamp();
     $since30 = $nowTs - (30 * 24 * 60 * 60);
     $yearStart = \CodeIgniter\I18n\Time::parse($year . '-01-01 00:00:00', 'America/Los_Angeles')->getTimestamp();

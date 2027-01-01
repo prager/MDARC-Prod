@@ -1,7 +1,10 @@
 <div class="container mt-5" >
 
   <div class="d-flex justify-content-between align-items-center mb-3 pt-5">
-    <h1 class="h4 mb-0">Member Directory</h1>
+    <div>
+      <h1 class="h4 mb-1"><?= (int) ($membershipYear ?? mdarc_membership_year()) ?> Member Directory</h1>
+      <p class="text-muted mb-0">Total members: <?= (int) ($memberCount ?? 0) ?></p>
+    </div>
     <!-- <div>
       <a class="btn btn-sm btn-outline-primary <?= $orderBy ? 'active' : '' ?>"
          href="<?= current_url().'?byLastName=1' ?>">Sort by Last Name</a>
