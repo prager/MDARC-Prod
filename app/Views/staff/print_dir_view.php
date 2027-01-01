@@ -3,7 +3,7 @@
         <div class="row">&nbsp;</div>
         <div class="row px-5">
             <div class="col">
-              <h4><?php echo date('Y', time()); ?> Member Directory</h4>
+              <h4><?php echo mdarc_membership_year(); ?> Member Directory</h4>
                 <small>Total members count: <?php echo $dir_cnt; ?></small>
                 <hr>
                 <p style="font-size: 14px;"><span style="font-weight: bold;"> Name, Call Sign, (License Class), Spouse Name, Spouse Call Sign</span>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; E-Mail<br>

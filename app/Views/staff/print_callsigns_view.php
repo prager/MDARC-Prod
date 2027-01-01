@@ -4,7 +4,7 @@
         <div class="row">&nbsp;</div>
         <div class="row px-5">
             <div class="col">
-              <h4><?php echo date('Y', time()); ?> Member Directory per Callsign</h4>
+              <h4><?php echo mdarc_membership_year(); ?> Member Directory per Callsign</h4>
                 <small>Total members count: <?php echo $dir_cnt; ?></small>
                 <hr>
                 <p style="font-size: 14px;"><span style="font-weight: bold;"> Call Sign First Name Last Name</span> (License Class), E-Mail Address<br>
